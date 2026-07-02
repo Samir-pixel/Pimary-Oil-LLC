@@ -373,34 +373,53 @@
                         <p class="panel-desc">Базовые масла являются основой для производства моторных, индустриальных и трансмиссионных масел, а также других смазочных материалов.</p>
                         
                         <div class="companies-section">
-                            <h4>Компании рынка</h4>
-                            <div class="chips-grid">
-                                <span class="company-chip">Chevron Corporation <small>США</small></span>
-                                <span class="company-chip">Exxon Mobil Corporation <small>США</small></span>
-                                <span class="company-chip">S-OIL Corporation <small>Южная Корея</small></span>
-                                <span class="company-chip">Motiva Enterprises LLC <small>США</small></span>
-                                <span class="company-chip">SK Enmove <small>Южная Корея</small></span>
-                                <span class="company-chip">Saudi Aramco <small>Саудовская Аравия</small></span>
-                                <span class="company-chip">ENEOS <small>Япония</small></span>
-                                <span class="company-chip">Shandong Qingyuan Group <small>Китай</small></span>
-                                <span class="company-chip">Hindustan Petroleum <small>Индия</small></span>
-                                <span class="company-chip">Shell <small>Великобритания</small></span>
-                                <span class="company-chip">Avista Oil Deutschland GmbH <small>Германия</small></span>
-                                <span class="company-chip">Nynas AB <small>Швеция</small></span>
-                                <span class="company-chip">Repsol <small>Испания</small></span>
-                                <span class="company-chip">Ergon, Inc. <small>США</small></span>
-                                <span class="company-chip">Calumet, Inc. <small>США</small></span>
-                                <span class="company-chip">Sinopec <small>Китай</small></span>
-                                <span class="company-chip">ADNOC <small>ОАЭ</small></span>
-                                <span class="company-chip">Phillips 66 Company <small>США</small></span>
-                                <span class="company-chip">PETRONAS <small>Малайзия</small></span>
-                                <span class="company-chip">ORLEN <small>Польша</small></span>
-                                <span class="company-chip">GS Caltex Corporation <small>Южная Корея</small></span>
-                                <span class="company-chip">H&R Group <small>Германия</small></span>
-                                <span class="company-chip">PetroChina Company <small>Китай</small></span>
-                                <span class="company-chip">PT Pertamina <small>Индонезия</small></span>
-                                <span class="company-chip">FUCHS <small>Германия</small></span>
-                                <span class="company-chip">Baker Hughes Company <small>США</small></span>
+                            <h4>Компании и ссылки</h4>
+                            <div class="partner-card-grid">
+                                <article class="partner-card">
+                                    <div class="partner-card-mark">
+                                        <span class="brand-wordmark brand-northsea">North Sea</span>
+                                    </div>
+                                    <div class="partner-card-body">
+                                        <strong>North Sea Lubricants</strong>
+                                        <a href="https://www.northsealubricants.com/en/" target="_blank" rel="noopener noreferrer">northsealubricants.com</a>
+                                    </div>
+                                </article>
+                                <article class="partner-card">
+                                    <div class="partner-card-mark">
+                                        <span class="brand-wordmark brand-alco">ALCO</span>
+                                    </div>
+                                    <div class="partner-card-body">
+                                        <strong>ALCO Filters</strong>
+                                        <a href="https://www.alcofilters.com/ru-ru/home/" target="_blank" rel="noopener noreferrer">alcofilters.com</a>
+                                    </div>
+                                </article>
+                                <article class="partner-card">
+                                    <div class="partner-card-mark">
+                                        <span class="brand-wordmark brand-raasm">RAASM</span>
+                                    </div>
+                                    <div class="partner-card-body">
+                                        <strong>RAASM</strong>
+                                        <a href="https://www.raasm.com/eng/" target="_blank" rel="noopener noreferrer">raasm.com</a>
+                                    </div>
+                                </article>
+                                <article class="partner-card">
+                                    <div class="partner-card-mark">
+                                        <span class="brand-wordmark brand-samoa">SAMOA</span>
+                                    </div>
+                                    <div class="partner-card-body">
+                                        <strong>SAMOA Industrial</strong>
+                                        <a href="https://www.samoaindustrial.com/en/" target="_blank" rel="noopener noreferrer">samoaindustrial.com</a>
+                                    </div>
+                                </article>
+                                <article class="partner-card">
+                                    <div class="partner-card-mark">
+                                        <span class="brand-wordmark brand-biaobang">Biaobang</span>
+                                    </div>
+                                    <div class="partner-card-body">
+                                        <strong>Biaobang</strong>
+                                        <a href="https://www.biaobang.cn/blfh?en" target="_blank" rel="noopener noreferrer">biaobang.cn</a>
+                                    </div>
+                                </article>
                             </div>
                         </div>
                     </div>
@@ -544,27 +563,27 @@
                 </div>
                 
                 <div class="cta-form-wrapper">
-                    <form class="lead-form" onsubmit="event.preventDefault();">
+                    <form class="lead-form" id="lead-form">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label>Имя</label>
-                                <input type="text" class="form-control" placeholder="Ваше имя">
+                                <input type="text" class="form-control" name="name" placeholder="Ваше имя">
                             </div>
                             <div class="form-group">
                                 <label>Компания</label>
-                                <input type="text" class="form-control" placeholder="Название организации">
+                                <input type="text" class="form-control" name="company" placeholder="Название организации">
                             </div>
                             <div class="form-group">
                                 <label>Телефон *</label>
-                                <input type="tel" class="form-control" placeholder="+992 ..." required>
+                                <input type="tel" class="form-control" name="phone" placeholder="+992 ..." required>
                             </div>
                             <div class="form-group">
                                 <label>Электронная почта</label>
-                                <input type="email" class="form-control" placeholder="mail@example.com">
+                                <input type="email" class="form-control" name="email" placeholder="mail@example.com">
                             </div>
                             <div class="form-group full-width">
                                 <label>Интересующее направление</label>
-                                <select class="form-control">
+                                <select class="form-control" name="direction">
                                     <option>Моторные масла</option>
                                     <option>Трансмиссионные жидкости</option>
                                     <option>Индустриальные смазочные материалы</option>
@@ -580,11 +599,12 @@
                             </div>
                             <div class="form-group full-width">
                                 <label>Комментарий / объём / техника</label>
-                                <textarea class="form-control" rows="3" placeholder="Дополнительная информация..."></textarea>
+                                <textarea class="form-control" name="comment" rows="3" placeholder="Дополнительная информация..."></textarea>
                             </div>
                         </div>
-                        <button class="btn btn-primary btn-block mt-4">Отправить запрос на подбор</button>
-                        <p class="form-consent">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заявке.</p>
+                        <button class="btn btn-primary btn-block mt-4" type="submit">Отправить запрос на подбор</button>
+                        <p class="form-consent">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заявке. Откроется WhatsApp с готовым текстом заявки.</p>
+                        <p class="form-status" id="form-status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>

@@ -42,6 +42,50 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Lead form: free client-side handoff to WhatsApp.
+    const leadForm = document.getElementById('lead-form');
+    const formStatus = document.getElementById('form-status');
+
+    if (leadForm) {
+        const buildWhatsAppUrl = () => {
+            const formData = new FormData(leadForm);
+            const getValue = (name) => (formData.get(name) || '').toString().trim() || 'Не указано';
+            const requestText = [
+                'Заявка на подбор продукции PRIMARY OIL L.L.C.',
+                '',
+                `Имя: ${getValue('name')}`,
+                `Компания: ${getValue('company')}`,
+                `Телефон: ${getValue('phone')}`,
+                `Электронная почта: ${getValue('email')}`,
+                `Интересующее направление: ${getValue('direction')}`,
+                `Комментарий / объём / техника: ${getValue('comment')}`,
+                '',
+                `Страница: ${window.location.href}`
+            ].join('\n');
+
+            const whatsappNumber = '992918613500';
+
+            return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(requestText)}`;
+        };
+
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!leadForm.checkValidity()) {
+                leadForm.reportValidity();
+                return;
+            }
+
+            const whatsappUrl = buildWhatsAppUrl();
+
+            if (formStatus) {
+                formStatus.textContent = 'Открываем WhatsApp с готовым текстом заявки...';
+            }
+
+            window.location.assign(whatsappUrl);
+        });
+    }
+
     // Convert market/company chips into richer visual cards.
     const brandMap = {
         'exxonmobil corporation': { label: 'ExxonMobil', className: 'brand-exxon' },
