@@ -1561,6 +1561,13 @@ label {
   .tabs-content {
     padding: 28px 18px;
   }
+  .tab-btn {
+    min-width: 150px;
+    max-width: 210px;
+    min-height: 58px;
+    padding: 14px 16px 12px;
+    font-size: 15px;
+  }
   .panel-header h3 {
     font-size: 25px;
     overflow-wrap: break-word;
@@ -1711,10 +1718,11 @@ label {
 }
 
 .tab-btn {
-  width: 100%;
-  min-width: 0;
+  flex: 0 0 auto;
+  min-width: 170px;
+  max-width: 260px;
   min-height: 68px;
-  padding: 22px 24px 14px;
+  padding: 18px 20px 14px;
   font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 600;
@@ -1729,7 +1737,7 @@ label {
   word-break: normal;
   transition: var(--transition);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-start;
 }
 
@@ -2127,6 +2135,10 @@ label {
     border-right: 1px solid rgba(217, 154, 18, 0.24);
   }
   .tab-btn {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 0 0 auto;
     min-height: 74px;
     align-items: center;
     padding: 22px 30px 18px;
