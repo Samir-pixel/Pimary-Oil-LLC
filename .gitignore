@@ -1,0 +1,10 @@
+# Локальные навыки редактора, к сайту не относятся
+.agents/
+skills-lock.json
+
+# Секреты деплоя
+.env
+deploy/.env
+
+.DS_Store
+*.pem

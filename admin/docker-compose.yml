@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: primary_oil_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-primary_oil}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-primary_oil_local_pwd}
+      POSTGRES_DB: ${POSTGRES_DB:-primary_oil_db}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - primary_oil_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-primary_oil} -d ${POSTGRES_DB:-primary_oil_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  primary_oil_pgdata:

@@ -2,43 +2,40 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRIMARY OIL L.L.C. | Смазочные материалы и промышленные решения</title>
-    <meta name="description" content="PRIMARY OIL L.L.C. — компания, основанная в 2005 году в Таджикистане. Поставка и дистрибуция промышленных и автомобильных смазочных материалов, присадок, специальных химикатов и технических продуктов.">
-    <meta name="keywords" content="смазочные материалы в Таджикистане, моторные масла Душанбе, индустриальные масла, трансмиссионные жидкости, пластичные смазки, технические жидкости, присадки, специальные химикаты, промышленная химия, горнодобывающая промышленность, металлургия, сельское хозяйство, коммерческий транспорт, PRIMARY OIL L.L.C.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Primary Oil L.L.C. — Смазочные материалы, фильтрация и автохимия в Таджикистане</title>
+    <meta name="description" content="PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») — импорт и дистрибуция моторных и индустриальных масел, фильтров и автохимии со склада 1 000 м² в Душанбе с 2005 года.">
+    <meta name="crm-api-base" content="http://localhost:3000">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.320.0/font/lucide.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=counter4">
 </head>
 <body>
 
     <!-- Header -->
     <header class="header" id="header">
         <div class="container header-container">
-            <a href="#" class="logo-area" aria-label="PRIMARY OIL L.L.C.">
-                <span class="brand-mark"><img src="assets/logoil.webp" alt=""></span>
+            <a href="#" class="logo-area" aria-label="Primary Oil L.L.C.">
+                <img src="assets/logo-mark.webp?v=2" alt="" class="brand-mark" width="86" height="50">
                 <span class="brand-copy">
-                    <span class="logo">PRIMARY OIL L.L.C.</span>
-                    <span class="logo-subtitle">Смазочные материалы<br>и технические жидкости</span>
+                    <span class="logo">Primary Oil</span>
+                    <span class="logo-subtitle">Таджикистан · с 2005</span>
                 </span>
             </a>
-            
-            <nav class="nav-menu">
-                <a href="#activities" class="nav-link">Виды деятельности</a>
+
+            <nav class="nav-menu" aria-label="Основная навигация">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#activities" class="nav-link">Направления</a>
+                <a href="#niches" class="nav-link">Сегменты</a>
                 <a href="#about" class="nav-link">О компании</a>
                 <a href="#contacts" class="nav-link">Контакты</a>
             </nav>
 
             <div class="header-actions">
-                <div class="lang-switcher">
-                    <a href="#" class="lang active">RU</a>
-                </div>
-                <a href="#contact-form" class="btn btn-primary btn-sm">Подбор продукции</a>
-                <button class="burger-menu" id="burger-menu">
-                    <i class="lucide-menu"></i>
-                </button>
+                <a href="tel:+992918613500" class="header-phone">+992 918 61 35 00</a>
+                <a href="#contact-form" class="btn btn-amber btn-sm header-cta">Запросить расчёт</a>
+                <button class="burger-menu" id="burger-menu" type="button" aria-label="Открыть меню навигации"></button>
             </div>
         </div>
     </header>
@@ -47,199 +44,298 @@
     <div class="mobile-menu-overlay" id="mobile-menu">
         <div class="mobile-menu-content">
             <div class="mobile-menu-header">
-                <a href="#" class="logo-area mobile-logo-area" aria-label="PRIMARY OIL L.L.C.">
-                    <span class="brand-mark"><img src="assets/logoil.webp" alt=""></span>
-                    <span class="brand-copy">
-                        <span class="logo">PRIMARY OIL L.L.C.</span>
-                    </span>
-                </a>
-                <button class="close-menu" id="close-menu"><i class="lucide-x"></i></button>
+                <span class="mobile-menu-brand">
+                    <img src="assets/logo-mark.webp?v=2" alt="" class="brand-mark" width="64" height="37">
+                    <span class="logo">Primary Oil L.L.C.</span>
+                </span>
+                <button class="close-menu" id="close-menu" type="button" aria-label="Закрыть меню навигации"></button>
             </div>
-            <nav class="mobile-nav">
-                <a href="#activities">Виды деятельности</a>
+            <nav class="mobile-nav" aria-label="Мобильная навигация">
+                <a href="#catalog">Каталог и цены</a>
+                <a href="#activities">Направления поставок</a>
+                <a href="#niches">Сегменты рынка</a>
                 <a href="#about">О компании</a>
-                <a href="#contacts">Контакты</a>
+                <a href="#contacts">Склад и контакты</a>
             </nav>
             <div class="mobile-actions">
-                <a href="#contact-form" class="btn btn-primary btn-block">Запросить подбор продукции</a>
+                <a href="#contact-form" class="btn btn-amber btn-block">Подобрать под технику</a>
             </div>
         </div>
     </div>
 
-    <!-- Hero Section -->
+    <!-- Architectural Hero -->
     <section class="hero">
-        <div class="hero-bg">
-            <div class="hero-overlay"></div>
-            <div class="hero-grid"></div>
-        </div>
-        <div class="container hero-content">
-            <span class="eyebrow">PRIMARY OIL L.L.C. &middot; Душанбе</span>
-            <h1 class="hero-title">
-                <span>Импорт и</span>
-                <span>дистрибуция</span>
-                <span>смазочных</span>
-                <span>материалов</span>
-            </h1>
-            <p class="hero-subtitle">Поставка и дистрибуция промышленных и автомобильных смазочных материалов, присадок, специальных химикатов и технических продуктов для бизнеса в Таджикистане.</p>
-            
-            <div class="hero-ctas">
-                <a href="#contact-form" class="btn btn-primary btn-lg">Запросить подбор продукции</a>
+        <div class="container">
+            <div class="hero-topbar">
+                <span>Душанбе, ул. Дж. Расулова, 45</span>
+                <span>ҶДММ «Равғанҳои Хушсифат»</span>
+                <span>Собственный склад 1 000 м²</span>
+            </div>
+
+            <div class="hero-split">
+                <div class="hero-main">
+                    <h1 class="hero-title" id="crm-hero-title">Импорт и дистрибуция смазочных материалов в Таджикистане</h1>
+                    <p class="hero-subtitle" id="crm-hero-subtitle">Моторные и индустриальные масла, фильтры и технические жидкости для автопарков, СТО и промышленных предприятий с прямой отгрузкой со склада в Душанбе.</p>
+
+                    <div class="hero-ctas">
+                        <a href="#catalog" class="btn btn-amber btn-lg">Открыть каталог</a>
+                        <a href="#contact-form" class="btn btn-ghost-light btn-lg">Подобрать по технике</a>
+                    </div>
+                </div>
+
+                <aside class="hero-spec-board" aria-label="Быстрый выбор по классу вязкости">
+                    <div class="spec-board-header">
+                        <div>
+                            <span class="spec-board-caption">Складской индекс · Душанбе</span>
+                            <strong class="spec-board-title">Фильтр по вязкости SAE / ISO</strong>
+                        </div>
+                        <span class="spec-live-pill" id="hero-live-stock-count">В наличии</span>
+                    </div>
+
+                    <div class="spec-sae-grid" id="hero-sae-grid">
+                        <button type="button" class="spec-sae-btn" data-sae="0W-20">0W-20</button>
+                        <button type="button" class="spec-sae-btn" data-sae="5W-30">5W-30</button>
+                        <button type="button" class="spec-sae-btn" data-sae="5W-40">5W-40</button>
+                        <button type="button" class="spec-sae-btn" data-sae="10W-40">10W-40</button>
+                        <button type="button" class="spec-sae-btn" data-sae="15W-40">15W-40</button>
+                        <button type="button" class="spec-sae-btn" data-sae="ATF Dexron VI">ATF VI</button>
+                        <button type="button" class="spec-sae-btn" data-sae="ISO VG 46">ISO VG 46</button>
+                        <a href="#catalog" class="spec-sae-btn spec-sae-all">Весь склад</a>
+                    </div>
+
+                    <div class="spec-board-meta">
+                        <div class="spec-meta-row">
+                            <span>Тара на складе</span>
+                            <strong>450 мл · 1 л · 4 л · 5 л · 20 л · Бочка 200 л</strong>
+                        </div>
+                        <div class="spec-meta-row">
+                            <span>Валюта расчёта</span>
+                            <strong>Сомони (TJS) · Опт и розница</strong>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </section>
 
-    <!-- Core Activities Section -->
-    <section class="section products-section bg-light" id="activities">
+    <!-- Dynamic Banners & Promotions from CRM -->
+    <section class="crm-promos-section" id="crm-promos-section" hidden>
         <div class="container">
-            <div class="section-header">
-                <h2>Основные виды деятельности</h2>
-                <p class="section-subtitle text-dark">PRIMARY OIL L.L.C. работает в ключевых направлениях рынка смазочных материалов, технических жидкостей, присадок, специальных химикатов и технических продуктов для промышленности и транспорта.</p>
+            <div class="crm-banners-list" id="crm-banners-list"></div>
+            <div class="crm-promotions-grid" id="crm-promotions-grid"></div>
+        </div>
+    </section>
+
+    <!-- Dynamic Product Catalog -->
+    <section class="section catalog-section" id="catalog">
+        <div class="container">
+            <div class="section-head-split">
+                <div>
+                    <h2>Каталог продукции на складе</h2>
+                    <p class="section-lead" id="crm-delivery-info">Оригинальные моторные и индустриальные масла, фильтры и автохимия в наличии и под заказ.</p>
+                </div>
+                <div class="catalog-currency-tag">Расчёт в сомони · TJS</div>
             </div>
-            
-            <div class="products-grid">
-                <!-- Card 1 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-globe"></i></div>
-                    <h3>Импорт и дистрибуция смазочных материалов</h3>
-                    <p>Поставка и распределение смазочных материалов для автомобильного, коммерческого и промышленного применения.</p>
+
+            <div class="catalog-toolbar">
+                <div class="catalog-categories" id="catalog-categories" role="tablist" aria-label="Категории товаров">
+                    <button type="button" class="catalog-cat-btn active" data-category="">Все позиции</button>
                 </div>
-                <!-- Card 2 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-droplet"></i></div>
-                    <h3>Продажа моторных масел</h3>
-                    <p>Моторные масла для легкового, коммерческого, грузового транспорта и техники.</p>
+
+                <div class="catalog-filters-row">
+                    <div class="catalog-search-wrap">
+                        <input type="search" id="catalog-search" aria-label="Поиск по каталогу" class="form-control catalog-input" placeholder="Поиск по названию, вязкости, допуску или марке авто...">
+                    </div>
+                    <select id="catalog-brand" aria-label="Фильтр по бренду" class="form-control catalog-input">
+                        <option value="">Все бренды</option>
+                    </select>
+                    <select id="catalog-viscosity" aria-label="Фильтр по вязкости" class="form-control catalog-input">
+                        <option value="">Любая вязкость</option>
+                    </select>
+                    <label class="catalog-stock-check">
+                        <input type="checkbox" id="catalog-instock">
+                        <span>В наличии</span>
+                    </label>
                 </div>
-                <!-- Card 3 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-factory"></i></div>
-                    <h3>Продажа индустриальных смазочных материалов</h3>
-                    <p>Решения для промышленного оборудования, гидравлики, редукторов, компрессоров и производственных линий.</p>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid" aria-live="polite">
+                <div class="catalog-loading">Загрузка складской номенклатуры...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Activities & Industrial Sectors (Architectural Hairline Grid) -->
+    <section class="section stone-section" id="activities">
+        <div class="container">
+            <div class="editorial-grid">
+                <div class="editorial-aside">
+                    <span class="section-index">Профиль поставок</span>
+                    <h2>Ключевые направления дистрибуции</h2>
+                    <p>Работаем с СТО, розничными магазинами, грузовыми автопарками, строительными подрядчиками и добывающими предприятиями по всему Таджикистану.</p>
                 </div>
-                <!-- Card 4 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-wrench"></i></div>
-                    <h3>Продажа фильтров и запасных частей</h3>
-                    <p>Комплектующие для сервисного обслуживания, ремонта и эксплуатации транспорта и техники.</p>
+
+                <div class="hairline-matrix">
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 3.6 9A14 14 0 0 1 12 21a14 14 0 0 1-3.6-9A14 14 0 0 1 12 3z"/></svg>
+                        </div>
+                        <h3>Импорт и дистрибуция</h3>
+                        <p>Прямые поставки смазочных материалов для автомобильного, коммерческого и промышленного применения.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5l5.2 5.5a7.4 7.4 0 1 1-10.4 0L12 3.5z"/></svg>
+                        </div>
+                        <h3>Моторные масла</h3>
+                        <p>Синтетические и полусинтетические составы для легкового, грузового транспорта и тяжёлой дизельной техники.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18V9l-6 4V9l-6 4V5H3v15z"/></svg>
+                        </div>
+                        <h3>Индустриальные масла</h3>
+                        <p>Решения для гидравлических систем, редукторов, компрессоров, прессов и производственных линий.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="21 4 3 4 10 12.4 10 19 14 21 14 12.4 21 4"/></svg>
+                        </div>
+                        <h3>Фильтры и комплектующие</h3>
+                        <p>Масляные, воздушные и салонные фильтры европейского качества для регламентного ТО и защиты двигателей от пыли.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8L12 12.8 20.7 8"/><path d="M12 21v-8.2"/></svg>
+                        </div>
+                        <h3>Опт и розница</h3>
+                        <p>Гибкие объёмы отгрузки от штучной сервисной упаковки до партий в 200-литровых бочках со склада в Душанбе.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3v6.5L5.5 18A2 2 0 0 0 7.2 21h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M8.5 3h7"/></svg>
+                        </div>
+                        <h3>Технологические жидкости</h3>
+                        <p>Жидкости АКПП (ATF), антифризы, тормозные и охлаждающие составы для коммерческих парков и заводов.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        </div>
+                        <h3>Присадки и спецхимия</h3>
+                        <p>Смазочные присадки и специализированные химические составы для металлургической и производственной отраслей.</p>
+                    </article>
+
+                    <article class="matrix-cell">
+                        <div class="cell-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </div>
+                        <h3>Инженерный подбор</h3>
+                        <p>Подбор масел и аналогов по OEM-допускам производителей под жару, высокогорье и тяжёлые режимы эксплуатации.</p>
+                    </article>
                 </div>
-                <!-- Card 5 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-package"></i></div>
-                    <h3>Оптовая и розничная торговля</h3>
-                    <p>Гибкие условия поставок для бизнеса, СТО, магазинов, автопарков и промышленных клиентов.</p>
+            </div>
+
+            <!-- Industrial Sectors Strip -->
+            <div class="sectors-strip">
+                <div class="sector-cell">
+                    <span>01</span>
+                    <strong>Горнодобывающая отрасль</strong>
                 </div>
-                <!-- Card 6 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-beaker"></i></div>
-                    <h3>Промышленные технологические жидкости</h3>
-                    <p>Технические и технологические жидкости для автомобильной, производственной и промышленной техники: ATF, гидравлические жидкости, антифризы, тормозные жидкости и другие решения.</p>
+                <div class="sector-cell">
+                    <span>02</span>
+                    <strong>Металлургия</strong>
                 </div>
-                <!-- Card 7 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-flask-conical"></i></div>
-                    <h3>Присадки и специальные химикаты</h3>
-                    <p>Смазочные присадки, специальные химикаты и технические продукты для металлургической, химической и производственной отраслей.</p>
+                <div class="sector-cell">
+                    <span>03</span>
+                    <strong>Коммерческий транспорт</strong>
                 </div>
-                <!-- Card 8 -->
-                <div class="product-card">
-                    <div class="product-icon-wrap"><i class="lucide-headphones"></i></div>
-                    <h3>Техническая поддержка</h3>
-                    <p>Консультации по подбору смазочных материалов, технических жидкостей и сопутствующих продуктов под условия эксплуатации техники и оборудования.</p>
+                <div class="sector-cell">
+                    <span>04</span>
+                    <strong>Сельское хозяйство</strong>
+                </div>
+                <div class="sector-cell">
+                    <span>05</span>
+                    <strong>Химическая индустрия</strong>
+                </div>
+                <div class="sector-cell">
+                    <span>06</span>
+                    <strong>Производственные линии</strong>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Industries Served Section -->
-    <section class="section served-industries-section bg-white">
+    <!-- Market Niches Directory -->
+    <section class="section niches-section" id="niches">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Отрасли, с которыми работает компания</h2>
-                <p class="section-subtitle text-dark max-w-800 mx-auto">Информация из профиля компании показывает, что PRIMARY OIL L.L.C. ориентируется на отрасли, где важны стабильные поставки, правильный подбор материалов и надёжная эксплуатация техники.</p>
-            </div>
-            <div class="served-industries-grid">
-                <div class="served-industry-card">Горнодобывающая промышленность</div>
-                <div class="served-industry-card">Металлургия</div>
-                <div class="served-industry-card">Химическая промышленность</div>
-                <div class="served-industry-card">Сельское хозяйство</div>
-                <div class="served-industry-card">Коммерческий транспорт</div>
-                <div class="served-industry-card">Производство</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Market Niches Section -->
-    <section class="section niches-section bg-white" id="niches">
-        <div class="container">
-            <div class="section-header text-center">
-                <h2>Ключевые ниши рынка</h2>
-                <p class="section-subtitle text-dark max-w-800 mx-auto">Ниже представлены ключевые сегменты рынка смазочных материалов и связанные с ними международные компании. Информация помогает клиентам лучше понимать структуру рынка и направления, в которых работает отрасль.</p>
-            </div>
-            
-            <div class="tabs-container">
-                <div class="tabs-header">
-                    <button class="tab-btn active" data-tab="tab-motor">Моторные масла</button>
-                    <button class="tab-btn" data-tab="tab-transmission">Трансмиссионные жидкости</button>
-                    <button class="tab-btn" data-tab="tab-antifreeze">Антифризы</button>
-                    <button class="tab-btn" data-tab="tab-hydraulic">Гидравлическое масло</button>
-                    <button class="tab-btn" data-tab="tab-brake">Тормозные жидкости</button>
-                    <button class="tab-btn" data-tab="tab-grease">Смазки</button>
-                    <button class="tab-btn" data-tab="tab-heavy">Смазочные материалы для<br>горных условий</button>
-                    <button class="tab-btn" data-tab="tab-autochem">Автохимия</button>
-                    <button class="tab-btn" data-tab="tab-aero">Авиационные масла</button>
+            <div class="section-head-split">
+                <div>
+                    <span class="section-index">Номенклатурный справочник</span>
+                    <h2>Товарные сегменты и производители</h2>
                 </div>
-                
+                <p class="section-lead-compact">Коммерческие направления поставок Primary Oil и справочный обзор ключевых мировых сегментов отрасли.</p>
+            </div>
+
+            <div class="tabs-directory">
+                <div class="tabs-header" role="tablist" aria-label="Сегменты рынка">
+                    <button class="tab-btn active" type="button" data-tab="tab-motor">Моторные масла</button>
+                    <button class="tab-btn" type="button" data-tab="tab-transmission">Трансмиссионные жидкости</button>
+                    <button class="tab-btn" type="button" data-tab="tab-hydraulic">Гидравлическое масло</button>
+                    <button class="tab-btn" type="button" data-tab="tab-heavy">Горная и карьерная техника</button>
+                    <button class="tab-btn" type="button" data-tab="tab-antifreeze">Антифризы</button>
+                    <button class="tab-btn" type="button" data-tab="tab-brake">Тормозные жидкости</button>
+                    <button class="tab-btn" type="button" data-tab="tab-grease">Пластичные смазки</button>
+                    <button class="tab-btn" type="button" data-tab="tab-autochem">Автохимия</button>
+                    <button class="tab-btn" type="button" data-tab="tab-aero">Авиационные составы</button>
+                </div>
+
                 <div class="tabs-content">
-                    <!-- Tab 1 -->
                     <div class="tab-panel active" id="tab-motor">
                         <div class="panel-header">
                             <h3>Моторные масла</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Моторные масла для легкового, коммерческого, грузового транспорта и техники, работающей в разных режимах нагрузки.</p>
-                        
+                        <p class="panel-desc">Моторные масла для легкового, коммерческого, грузового транспорта и спецтехники, работающей в различных режимах нагрузки.</p>
                         <div class="companies-section">
-                            <h4>Компании и ссылки</h4>
+                            <h4>Партнёрские бренды и производители</h4>
                             <div class="partner-card-grid">
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-northsea">North Sea</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">North Sea</span></div>
                                     <div class="partner-card-body">
                                         <strong>North Sea Lubricants</strong>
                                         <a href="https://www.northsealubricants.com/en/" target="_blank" rel="noopener noreferrer">northsealubricants.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-alco">ALCO</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">ALCO</span></div>
                                     <div class="partner-card-body">
                                         <strong>ALCO Filters</strong>
                                         <a href="https://www.alcofilters.com/ru-ru/home/" target="_blank" rel="noopener noreferrer">alcofilters.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-raasm">RAASM</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">RAASM</span></div>
                                     <div class="partner-card-body">
                                         <strong>RAASM</strong>
                                         <a href="https://www.raasm.com/eng/" target="_blank" rel="noopener noreferrer">raasm.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-samoa">SAMOA</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">SAMOA</span></div>
                                     <div class="partner-card-body">
                                         <strong>SAMOA Industrial</strong>
                                         <a href="https://www.samoaindustrial.com/en/" target="_blank" rel="noopener noreferrer">samoaindustrial.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-biaobang">Biaobang</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">Biaobang</span></div>
                                     <div class="partner-card-body">
                                         <strong>Biaobang</strong>
                                         <a href="https://www.biaobang.cn/blfh?en" target="_blank" rel="noopener noreferrer">biaobang.cn</a>
@@ -248,49 +344,45 @@
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Tab 2 -->
+
                     <div class="tab-panel" id="tab-heavy">
                         <div class="panel-header">
                             <h3>Смазочные материалы для горных условий</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Смазочные материалы для горной техники, карьерного транспорта, строительных машин и промышленного оборудования, работающих под высокой нагрузкой, пылью, перепадами температур и сложным рельефом.</p>
-                        
+                        <p class="panel-desc">Высоконагруженные масла и смазки для карьерных самосвалов, буровых установок и строительных машин при запылённости и перепадах высот.</p>
                         <div class="companies-section">
-                            <h4>Поднаправления</h4>
+                            <h4>Применение</h4>
                             <div class="chips-grid">
                                 <span class="company-chip">Горная техника</span>
                                 <span class="company-chip">Карьерный транспорт</span>
-                                <span class="company-chip">Строительная техника</span>
-                                <span class="company-chip">Промышленное оборудование</span>
+                                <span class="company-chip">Строительная спецтехника</span>
+                                <span class="company-chip">Дробильно-сортировочные комплексы</span>
                             </div>
-                            <h4 class="mt-4">Указанные бренды рынка</h4>
+                            <h4 class="mt-4">Бренды направления</h4>
                             <div class="chips-grid">
                                 <span class="company-chip">North Sea Lubricants</span>
                                 <span class="company-chip highlight">PRIMARY OIL L.L.C.</span>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Tab 3 -->
+
                     <div class="tab-panel" id="tab-grease">
                         <div class="panel-header">
                             <h3>Пластичные смазки</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Пластичные смазки для подшипников, шасси, шарниров, узлов трения, деталей, контактирующих с водой, и высоконагруженных механизмов.</p>
-                        
+                        <p class="panel-desc">Консистентные смазки для ступичных подшипников, шасси, крестовин, шарниров и узлов, работающих в контакте с водой и ударными нагрузками.</p>
                         <div class="companies-section">
-                            <h4>Типы смазок</h4>
+                            <h4>Классификация смазок</h4>
                             <ul class="type-list">
-                                <li><strong>Синяя смазка</strong> — подшипники и двигатель</li>
-                                <li><strong>Жёлтая смазка</strong> — тросы и петли</li>
-                                <li><strong>Красная смазка</strong> — шасси и подшипники</li>
-                                <li><strong>Зелёная смазка</strong> — детали, контактирующие с водой</li>
-                                <li><strong>Чёрная смазка</strong> — шарниры и высокие нагрузки</li>
+                                <li><strong>Синяя высокотемпературная</strong> — ступичные подшипники и нагруженные узлы</li>
+                                <li><strong>Литиевая многоцелевая</strong> — тросы, направляющие и механизмы</li>
+                                <li><strong>Рубиновая водостойкая</strong> — шасси и внедорожная техника</li>
+                                <li><strong>Морская / кальциевая</strong> — узлы в прямом контакте с влагой</li>
+                                <li><strong>Молибденовая EP-2</strong> — шарниры равных угловых скоростей и ударные нагрузки</li>
                             </ul>
-                            <h4 class="mt-4">Компании рынка</h4>
+                            <h4 class="mt-4">Компании мирового рынка</h4>
                             <div class="chips-grid">
                                 <span class="company-chip">Axel Americas LLC</span>
                                 <span class="company-chip">BP PLC</span>
@@ -301,138 +393,66 @@
                         </div>
                     </div>
 
-                    <!-- Tab 4 -->
                     <div class="tab-panel" id="tab-autochem">
                         <div class="panel-header">
-                            <h3>Автохимия</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <h3>Сервисная автохимия</h3>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Автохимия для обслуживания транспорта, ухода за деталями, очистки систем и подготовки техники к эксплуатации.</p>
-                        
+                        <p class="panel-desc">Профессиональные аэрозоли и составы для очистки дроссельных заслонок, топливной аппаратуры, тормозных механизмов и ухода за шинами.</p>
                         <div class="companies-section">
-                            <h4>Продукты</h4>
+                            <h4>Позиции на складе</h4>
                             <div class="chips-grid">
-                                <span class="company-chip">Пенный чернитель шин</span>
-                                <span class="company-chip">Carb Cleaner</span>
-                            </div>
-                            <h4 class="mt-4">Компания</h4>
-                            <div class="chips-grid">
-                                <span class="company-chip highlight">PRIMARY OIL L.L.C.</span>
+                                <span class="company-chip">Carb &amp; Throttle Cleaner 450 мл</span>
+                                <span class="company-chip">Active Tire Foam 450 мл</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tab 5 -->
                     <div class="tab-panel" id="tab-transmission">
                         <div class="panel-header">
                             <h3>Трансмиссионные жидкости</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Жидкости и масла для автоматических и механических коробок передач, мостов, редукторов и тяжёлых условий эксплуатации.</p>
-                        
+                        <p class="panel-desc">Синтетические и минеральные жидкости для АКПП, вариаторов, МКПП, ведущих мостов и бортовых редукторов.</p>
                         <div class="companies-section">
-                            <h4>Компании и ссылки</h4>
+                            <h4>Партнёрские бренды</h4>
                             <div class="partner-card-grid">
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-northsea">North Sea</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">North Sea</span></div>
                                     <div class="partner-card-body">
                                         <strong>North Sea Lubricants</strong>
                                         <a href="https://www.northsealubricants.com/en/" target="_blank" rel="noopener noreferrer">northsealubricants.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-alco">ALCO</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">ALCO</span></div>
                                     <div class="partner-card-body">
                                         <strong>ALCO Filters</strong>
                                         <a href="https://www.alcofilters.com/ru-ru/home/" target="_blank" rel="noopener noreferrer">alcofilters.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-raasm">RAASM</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>RAASM</strong>
-                                        <a href="https://www.raasm.com/eng/" target="_blank" rel="noopener noreferrer">raasm.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-samoa">SAMOA</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>SAMOA Industrial</strong>
-                                        <a href="https://www.samoaindustrial.com/en/" target="_blank" rel="noopener noreferrer">samoaindustrial.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-biaobang">Biaobang</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>Biaobang</strong>
-                                        <a href="https://www.biaobang.cn/blfh?en" target="_blank" rel="noopener noreferrer">biaobang.cn</a>
                                     </div>
                                 </article>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tab 6 -->
                     <div class="tab-panel" id="tab-antifreeze">
                         <div class="panel-header">
-                            <h3>Антифризы</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <h3>Антифризы и охлаждающие жидкости</h3>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Охлаждающие жидкости и антифризы для легкового, коммерческого, грузового транспорта, спецтехники и промышленного оборудования.</p>
-                        
+                        <p class="panel-desc">Карбоксилатные и гибридные охлаждающие жидкости G11 / G12+ для защиты систем охлаждения при круглогодичной эксплуатации.</p>
                         <div class="companies-section">
-                            <h4>Компании и ссылки</h4>
+                            <h4>Партнёрские бренды</h4>
                             <div class="partner-card-grid">
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-northsea">North Sea</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">North Sea</span></div>
                                     <div class="partner-card-body">
                                         <strong>North Sea Lubricants</strong>
                                         <a href="https://www.northsealubricants.com/en/" target="_blank" rel="noopener noreferrer">northsealubricants.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-alco">ALCO</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>ALCO Filters</strong>
-                                        <a href="https://www.alcofilters.com/ru-ru/home/" target="_blank" rel="noopener noreferrer">alcofilters.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-raasm">RAASM</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>RAASM</strong>
-                                        <a href="https://www.raasm.com/eng/" target="_blank" rel="noopener noreferrer">raasm.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-samoa">SAMOA</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>SAMOA Industrial</strong>
-                                        <a href="https://www.samoaindustrial.com/en/" target="_blank" rel="noopener noreferrer">samoaindustrial.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-biaobang">Biaobang</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">Biaobang</span></div>
                                     <div class="partner-card-body">
                                         <strong>Biaobang</strong>
                                         <a href="https://www.biaobang.cn/blfh?en" target="_blank" rel="noopener noreferrer">biaobang.cn</a>
@@ -442,117 +462,58 @@
                         </div>
                     </div>
 
-                    <!-- Tab 7 -->
                     <div class="tab-panel" id="tab-hydraulic">
                         <div class="panel-header">
-                            <h3>Гидравлическое масло</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <h3>Гидравлические масла HLP / HVLP</h3>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Гидравлические масла для строительной, горной, промышленной и сельскохозяйственной техники, работающей под нагрузкой.</p>
-                        
+                        <p class="panel-desc">Противоизносные гидравлические жидкости классов ISO VG 32 / 46 / 68 для экскаваторов, погрузчиков и станочного парка.</p>
                         <div class="companies-section">
-                            <h4>Компании и ссылки</h4>
+                            <h4>Партнёрские бренды и оборудование</h4>
                             <div class="partner-card-grid">
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-northsea">North Sea</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">North Sea</span></div>
                                     <div class="partner-card-body">
                                         <strong>North Sea Lubricants</strong>
                                         <a href="https://www.northsealubricants.com/en/" target="_blank" rel="noopener noreferrer">northsealubricants.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-alco">ALCO</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>ALCO Filters</strong>
-                                        <a href="https://www.alcofilters.com/ru-ru/home/" target="_blank" rel="noopener noreferrer">alcofilters.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-raasm">RAASM</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">RAASM</span></div>
                                     <div class="partner-card-body">
                                         <strong>RAASM</strong>
                                         <a href="https://www.raasm.com/eng/" target="_blank" rel="noopener noreferrer">raasm.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-samoa">SAMOA</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">SAMOA</span></div>
                                     <div class="partner-card-body">
                                         <strong>SAMOA Industrial</strong>
                                         <a href="https://www.samoaindustrial.com/en/" target="_blank" rel="noopener noreferrer">samoaindustrial.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-biaobang">Biaobang</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>Biaobang</strong>
-                                        <a href="https://www.biaobang.cn/blfh?en" target="_blank" rel="noopener noreferrer">biaobang.cn</a>
                                     </div>
                                 </article>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tab 8 -->
                     <div class="tab-panel" id="tab-brake">
                         <div class="panel-header">
-                            <h3>Тормозные жидкости</h3>
-                            <span class="status-badge status-commercial">Коммерческое направление PRIMARY OIL</span>
+                            <h3>Тормозные жидкости DOT 4</h3>
+                            <span class="status-badge status-commercial">Поставки Primary Oil</span>
                         </div>
-                        <p class="panel-desc">Тормозные жидкости для легкового, коммерческого и грузового транспорта, сервисного обслуживания и автопарков.</p>
-                        
+                        <p class="panel-desc">Тормозные жидкости с высокой температурой кипения для безопасной эксплуатации на затяжных горных перевалах Таджикистана.</p>
                         <div class="companies-section">
-                            <h4>Компании и ссылки</h4>
+                            <h4>Партнёрские бренды</h4>
                             <div class="partner-card-grid">
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-northsea">North Sea</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">North Sea</span></div>
                                     <div class="partner-card-body">
                                         <strong>North Sea Lubricants</strong>
                                         <a href="https://www.northsealubricants.com/en/" target="_blank" rel="noopener noreferrer">northsealubricants.com</a>
                                     </div>
                                 </article>
                                 <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-alco">ALCO</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>ALCO Filters</strong>
-                                        <a href="https://www.alcofilters.com/ru-ru/home/" target="_blank" rel="noopener noreferrer">alcofilters.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-raasm">RAASM</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>RAASM</strong>
-                                        <a href="https://www.raasm.com/eng/" target="_blank" rel="noopener noreferrer">raasm.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-samoa">SAMOA</span>
-                                    </div>
-                                    <div class="partner-card-body">
-                                        <strong>SAMOA Industrial</strong>
-                                        <a href="https://www.samoaindustrial.com/en/" target="_blank" rel="noopener noreferrer">samoaindustrial.com</a>
-                                    </div>
-                                </article>
-                                <article class="partner-card">
-                                    <div class="partner-card-mark">
-                                        <span class="brand-wordmark brand-biaobang">Biaobang</span>
-                                    </div>
+                                    <div class="partner-card-mark"><span class="brand-wordmark">Biaobang</span></div>
                                     <div class="partner-card-body">
                                         <strong>Biaobang</strong>
                                         <a href="https://www.biaobang.cn/blfh?en" target="_blank" rel="noopener noreferrer">biaobang.cn</a>
@@ -562,220 +523,201 @@
                         </div>
                     </div>
 
-                    <!-- Tab 9 -->
                     <div class="tab-panel" id="tab-aero">
                         <div class="panel-header">
-                            <h3>Авиационные смазочные материалы</h3>
-                            <span class="status-badge status-reference">Справочный обзор рынка</span>
+                            <h3>Авиационные и специальные составы</h3>
+                            <span class="status-badge status-reference">Справочный обзор отрасли</span>
                         </div>
-                        <p class="panel-desc">Специализированные смазочные материалы и жидкости для авиационной техники, обслуживания узлов, двигателей и вспомогательных систем.</p>
-                        
+                        <p class="panel-desc">Специализированные смазочные материалы и рабочие жидкости для авиационных узлов, турбин и высокоточных промышленных систем.</p>
                         <div class="companies-section">
-                            <h4>Компании, указанные в справочных материалах</h4>
+                            <h4>Международные производители сегмента</h4>
                             <div class="chips-grid">
-                                <span class="company-chip">Veolia <small>Франция</small></span>
-                                <span class="company-chip">Xylem Inc. <small>США</small></span>
-                                <span class="company-chip">Ecolab Inc. <small>США</small></span>
-                                <span class="company-chip">Thermax Limited <small>Индия</small></span>
-                                <span class="company-chip">Solenis <small>США</small></span>
-                                <span class="company-chip">Pentair <small>США</small></span>
-                                <span class="company-chip">WOG Technologies <small>Канада</small></span>
-                                <span class="company-chip">Golder Associates <small>Канада</small></span>
-                                <span class="company-chip">SWA Water Australia <small>Австралия</small></span>
-                                <span class="company-chip">Italmatch Chemicals S.p.A <small>Италия</small></span>
-                                <span class="company-chip">The Chemours Company <small>США</small></span>
                                 <span class="company-chip">TotalEnergies <small>Франция</small></span>
                                 <span class="company-chip">Exxon Mobil Corporation <small>США</small></span>
+                                <span class="company-chip">Shell <small>Великобритания</small></span>
+                                <span class="company-chip">Phillips 66 Company <small>США</small></span>
                                 <span class="company-chip">Nye Lubricants Inc. <small>США</small></span>
                                 <span class="company-chip">Eastman Chemical Company <small>США</small></span>
-                                <span class="company-chip">Phillips 66 Company <small>США</small></span>
-                                <span class="company-chip">Shell <small>Великобритания</small></span>
-                                <span class="company-chip">Park Electrochemical Corp <small>США</small></span>
-                                <span class="company-chip">Zodiac Aerospace <small>Франция</small></span>
+                                <span class="company-chip">The Chemours Company <small>США</small></span>
                             </div>
-                            <p class="reference-note text-muted-dark mt-3">Информация представлена как справочный обзор рыночных направлений и не является заявлением о партнёрстве или официальной дистрибуции указанных брендов.</p>
+                            <p class="reference-note">Справочный перечень мировых производителей сегмента; не является заявлением об эксклюзивном представительстве указанных марок.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="legal-disclaimer mt-5 p-4 bg-light rounded text-center text-muted-dark text-sm">
-                <p>Указанные международные компании представлены в качестве справочной информации о мировом рынке смазочных материалов. Размещение названий не означает партнёрство, официальную дистрибуцию или коммерческое представительство, если это не подтверждено отдельно.</p>
-            </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section about-section" id="about">
+    <!-- About & Key Figures (Annual Report Editorial Layout) -->
+    <section class="section stone-section" id="about">
         <div class="container">
-            <div class="about-layout">
-                <div class="about-content">
-                    <h2>О компании PRIMARY OIL L.L.C.</h2>
-                    <p class="about-text"><strong>PRIMARY OIL L.L.C.</strong> — частная компания, основанная в 2005 году в Республике Таджикистан. Компания специализируется на поставке и дистрибуции промышленных смазочных материалов, автомобильных масел, смазочных присадок, специальных химикатов и технических продуктов.</p>
-                    
-                    <div class="company-card">
-                        <ul>
-                            <li><strong>Юридическое наименование:</strong> PRIMARY OIL Limited Liability Company</li>
-                            <li><strong>Таджикское наименование:</strong> ҶДММ «Равғанҳои Хушсифат»</li>
-                            <li><strong>Адрес:</strong> 45 J. Rasulov Street, Dushanbe, Republic of Tajikistan</li>
-                        </ul>
+            <div class="about-grid">
+                <div class="about-narrative">
+                    <span class="section-index">Профиль компании</span>
+                    <h2 id="crm-about-title">О компании Primary Oil L.L.C.</h2>
+                    <p class="about-text" id="crm-about-text">PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») основана в 2005 году в Республике Таджикистан. Компания специализируется на импорте и оптово-розничной поставке автомобильных и индустриальных смазочных материалов, фильтров, присадок и специальной химии.</p>
+                    <div class="crm-wholesale-note" id="crm-wholesale-note" hidden></div>
+
+                    <dl class="requisites-list">
+                        <div>
+                            <dt>Юридическое лицо</dt>
+                            <dd>PRIMARY OIL Limited Liability Company</dd>
+                        </div>
+                        <div>
+                            <dt>Наименование в РТ</dt>
+                            <dd>ҶДММ «Равғанҳои Хушсифат»</dd>
+                        </div>
+                        <div>
+                            <dt>Центральный склад и офис</dt>
+                            <dd>г. Душанбе, ул. Дж. Расулова, 45</dd>
+                        </div>
+                        <div>
+                            <dt>Сервисный и брендовый опыт</dt>
+                            <dd>Поставки для официального сервиса Mercedes-Benz (2018–2023), линейки North Sea Lubricants, Mobil 1, Liqui Moly, Motul и ALCO Filters</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="about-figures">
+                    <div class="figure-cell">
+                        <strong>2005</strong>
+                        <span>год основания компании в Душанбе</span>
                     </div>
-
-                    <div class="company-facts-grid">
-                        <div class="company-fact">
-                            <strong>2005</strong>
-                            <span>год основания</span>
-                        </div>
-                        <div class="company-fact">
-                            <strong>18</strong>
-                            <span>сотрудников</span>
-                        </div>
-                        <div class="company-fact">
-                            <strong>1 000 м²</strong>
-                            <span>складская площадь</span>
-                        </div>
-                        <div class="company-fact">
-                            <strong>Вся страна</strong>
-                            <span>зона продаж</span>
-                        </div>
+                    <div class="figure-cell">
+                        <strong>1 000 м²</strong>
+                        <span>площадь собственного складского комплекса</span>
+                    </div>
+                    <div class="figure-cell">
+                        <strong>18</strong>
+                        <span>штатных специалистов логистики и подбора</span>
+                    </div>
+                    <div class="figure-cell">
+                        <strong>Весь РТ</strong>
+                        <span>регулярные отгрузки по регионам страны</span>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section experience-section bg-light">
-        <div class="container">
-            <div class="section-header text-center">
-                <h2>Опыт и проекты</h2>
-                <p class="section-subtitle text-dark max-w-800 mx-auto">Профиль компании отмечает опыт работы с промышленными предприятиями, добывающими проектами, транспортным сервисом и международными брендами смазочных материалов.</p>
-            </div>
-            <div class="experience-grid">
-                <div class="experience-card">
-                    <h3>Сервисный опыт</h3>
-                    <p>В профиле компании указан опыт работы с официальным сервисным центром Mercedes-Benz в период 2018–2023 годов.</p>
-                    <p>Также отмечен опыт с продуктами Mobil 1, Liqui Moly, Motul и North Sea Lubricants.</p>
-                </div>
-                <div class="experience-card">
-                    <h3>Цель партнёрства</h3>
-                    <p>PRIMARY OIL L.L.C. открыта к долгосрочному сотрудничеству с международными производителями и поставщиками смазочных материалов, смазочных присадок и специальных химикатов.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pre-CTA Block -->
-    <section class="section pre-cta-section bg-light text-center">
-        <div class="container max-w-800 mx-auto">
-            <h2>Какие направления актуальны для вашего бизнеса?</h2>
-            <p class="section-subtitle text-dark mt-3">Если вы работаете с автопарком, строительной техникой, промышленным оборудованием, СТО, магазином или производством, PRIMARY OIL поможет подобрать подходящие смазочные материалы, технические жидкости и сопутствующие товары под вашу задачу.</p>
-            <div class="mt-4">
-                <a href="#contact-form" class="btn btn-primary btn-lg mx-2 my-2">Запросить подбор продукции</a>
             </div>
         </div>
     </section>
 
     <!-- Lead Generation Section -->
-    <section class="section cta-section bg-navy text-white" id="contact-form">
+    <section class="section cta-section" id="contact-form">
         <div class="container">
             <div class="cta-layout">
                 <div class="cta-text">
-                    <h2>Подбор продукции под вашу технику</h2>
-                    <p>Укажите тип техники, направление и объём — мы подберём подходящие смазочные материалы, технические жидкости и сопутствующие товары под вашу задачу.</p>
-                    
+                    <span class="section-index section-index-light">Отдел продаж и техподбора</span>
+                    <h2>Запросить расчёт партии или подбор под технику</h2>
+                    <p>Оставьте выбранные позиции из каталога или укажите модель техники, требуемый класс вязкости и объём — менеджер подготовит расчёт в сомони и подтвердит наличие на складе.</p>
+
                     <div class="quick-contacts">
-                        <a href="tel:+992918613500" class="contact-btn"><i class="lucide-phone"></i> Позвонить</a>
-                        <a href="mailto:lubricants.tj@gmail.com" class="contact-btn"><i class="lucide-mail"></i> Электронная почта</a>
+                        <a href="tel:+992918613500" class="contact-btn" id="crm-quick-phone">
+                            <span class="contact-btn-label">Прямой телефон отдела продаж</span>
+                            <strong id="crm-quick-phone-text">+992 918 61 35 00</strong>
+                        </a>
+                        <a href="mailto:lubricants.tj@gmail.com" class="contact-btn" id="crm-quick-email">
+                            <span class="contact-btn-label">Для коммерческих запросов и реквизитов</span>
+                            <strong id="crm-quick-email-text">lubricants.tj@gmail.com</strong>
+                        </a>
                     </div>
                 </div>
-                
+
                 <div class="cta-form-wrapper">
                     <form class="lead-form" id="lead-form">
+                        <div class="hp-field-wrap" aria-hidden="true">
+                            <label for="lead-website-hp">Ваш сайт</label>
+                            <input type="text" id="lead-website-hp" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="selected-lead-box" id="selected-lead-box" hidden>
+                            <div class="selected-lead-header">
+                                <strong>Спецификация заявки</strong>
+                                <button type="button" class="clear-selected-btn" id="clear-selected-btn">Очистить список</button>
+                            </div>
+                            <div class="selected-lead-list" id="selected-lead-list"></div>
+                            <div class="selected-lead-total" id="selected-lead-total"></div>
+                        </div>
+
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>Имя</label>
-                                <input type="text" class="form-control" name="name" placeholder="Ваше имя">
+                                <label for="lead-name">Контактное лицо *</label>
+                                <input id="lead-name" type="text" class="form-control" name="name" placeholder="Имя и фамилия" required minlength="2">
                             </div>
                             <div class="form-group">
-                                <label>Компания</label>
-                                <input type="text" class="form-control" name="company" placeholder="Название организации">
+                                <label for="lead-company">Организация / СТО</label>
+                                <input id="lead-company" type="text" class="form-control" name="company" placeholder="Необязательно">
                             </div>
                             <div class="form-group">
-                                <label>Телефон *</label>
-                                <input type="tel" class="form-control" name="phone" placeholder="+992 ..." required>
+                                <label for="lead-phone">Телефон для связи *</label>
+                                <input id="lead-phone" type="tel" class="form-control" name="phone" placeholder="+992 ..." required>
                             </div>
                             <div class="form-group">
-                                <label>Электронная почта</label>
-                                <input type="email" class="form-control" name="email" placeholder="mail@example.com">
+                                <label for="lead-email">Электронная почта</label>
+                                <input id="lead-email" type="email" class="form-control" name="email" placeholder="mail@company.tj">
                             </div>
                             <div class="form-group full-width">
-                                <label>Интересующее направление</label>
-                                <select class="form-control" name="direction">
+                                <label for="lead-direction">Товарное направление</label>
+                                <select id="lead-direction" class="form-control" name="direction">
                                     <option>Моторные масла</option>
                                     <option>Трансмиссионные жидкости</option>
-                                    <option>Антифризы</option>
                                     <option>Гидравлическое масло</option>
-                                    <option>Тормозные жидкости</option>
-                                    <option>Смазки</option>
-                                    <option>Смазочные материалы для горных условий</option>
-                                    <option>Автохимия</option>
-                                    <option>Авиационные смазочные материалы</option>
-                                    <option>Другое</option>
+                                    <option>Фильтры ALCO</option>
+                                    <option>Антифризы и тормозные жидкости</option>
+                                    <option>Пластичные смазки</option>
+                                    <option>Смазочные материалы для горной техники</option>
+                                    <option>Сервисная автохимия</option>
                                 </select>
                             </div>
                             <div class="form-group full-width">
-                                <label>Комментарий / объём / техника</label>
-                                <textarea class="form-control" name="comment" rows="3" placeholder="Дополнительная информация..."></textarea>
+                                <label for="lead-comment">Марка техники, допуск или комментарий</label>
+                                <textarea id="lead-comment" class="form-control" name="comment" rows="3" placeholder="Например: 2 бочки 15W-40 для HOWO и комплект фильтров..."></textarea>
                             </div>
                         </div>
-                        <button class="btn btn-primary btn-block mt-4" type="submit">Отправить запрос на подбор</button>
-                        <p class="form-consent">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заявке. Откроется WhatsApp с готовым текстом заявки.</p>
-                        <p class="form-status" id="form-status" aria-live="polite"></p>
+
+                        <button class="btn btn-carbon btn-block mt-3" type="submit" id="lead-submit-btn">Отправить заявку в отдел продаж</button>
+                        <p class="form-consent">Заявка поступает напрямую в систему учёта Primary Oil и дежурному менеджеру.</p>
+
+                        <div class="form-result-box" id="form-result-box" hidden aria-live="polite">
+                            <p class="form-result-text" id="form-status"></p>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block" id="lead-whatsapp-btn" hidden>Продублировать заявку в WhatsApp</a>
+                        </div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contacts Section -->
+    <!-- Contacts & Warehouses -->
     <section class="section contacts-section" id="contacts">
         <div class="container">
-            <div class="section-header text-center">
-                <h2>Свяжитесь с нами</h2>
+            <div class="section-head-split">
+                <div>
+                    <span class="section-index">География и контакты</span>
+                    <h2>Склады, точки выдачи и связь</h2>
+                </div>
             </div>
-            
-            <div class="contact-cards">
-                <div class="contact-info-card">
-                    <div class="icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.31 1.85.53 2.81.66A2 2 0 0 1 22 16.92z"></path>
-                        </svg>
+
+            <div class="contact-strip">
+                <div class="contact-cell">
+                    <span class="contact-cell-label">Телефоны</span>
+                    <div id="crm-contact-phones" class="contact-links-stack">
+                        <a href="tel:+992918613500">+992 918 61 35 00</a>
                     </div>
-                    <h3>Телефон</h3>
-                    <a href="tel:+992918613500">+992 918 61 35 00</a>
                 </div>
-                <div class="contact-info-card">
-                    <div class="icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                            <path d="m3 7 9 6 9-6"></path>
-                        </svg>
+                <div class="contact-cell">
+                    <span class="contact-cell-label">Электронная почта</span>
+                    <div id="crm-contact-emails" class="contact-links-stack">
+                        <a href="mailto:lubricants.tj@gmail.com">lubricants.tj@gmail.com</a>
+                        <a href="mailto:primaryoil@outlook.com">primaryoil@outlook.com</a>
                     </div>
-                    <h3>Электронная почта</h3>
-                    <a href="mailto:lubricants.tj@gmail.com">lubricants.tj@gmail.com</a>
-                    <a href="mailto:primaryoil@outlook.com">primaryoil@outlook.com</a>
                 </div>
-                <div class="contact-info-card">
-                    <div class="icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                    </div>
-                    <h3>Адрес</h3>
-                    <p>45 J. Rasulov Street, Dushanbe, Republic of Tajikistan</p>
+                <div class="contact-cell">
+                    <span class="contact-cell-label">Центральный адрес</span>
+                    <p id="crm-main-address" class="contact-address-text">г. Душанбе, ул. Дж. Расулова, 45</p>
                 </div>
+            </div>
+
+            <div class="crm-locations-wrap" id="crm-locations-wrap" hidden>
+                <div class="crm-locations-grid" id="crm-locations-grid"></div>
             </div>
         </div>
     </section>
@@ -785,30 +727,48 @@
         <div class="container">
             <div class="footer-layout">
                 <div class="footer-brand">
-                    <div class="logo">PRIMARY OIL L.L.C.</div>
-                    <p class="footer-desc">Смазочные материалы, специальные химикаты и промышленные решения.</p>
+                    <img src="assets/logo-full-dark.webp?v=2" alt="Primary Oil L.L.C." class="footer-logo" width="210" height="185">
+                    <p class="footer-desc">ҶДММ «Равғанҳои Хушсифат» — поставка смазочных материалов, фильтров и технических жидкостей в Республике Таджикистан с 2005 года.</p>
                 </div>
                 <div class="footer-nav">
-                    <h4>Навигация</h4>
+                    <h4>Разделы</h4>
                     <ul>
-                        <li><a href="#activities">Виды деятельности</a></li>
+                        <li><a href="#catalog">Каталог и цены</a></li>
+                        <li><a href="#activities">Направления</a></li>
+                        <li><a href="#niches">Сегменты рынка</a></li>
                         <li><a href="#about">О компании</a></li>
-                        <li><a href="#contacts">Контакты</a></li>
+                        <li><a href="#contacts">Контакты и склады</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
+                <div class="footer-contact" id="crm-footer-contacts">
                     <h4>Контакты</h4>
-                    <p>+992 918 61 35 00</p>
+                    <p><a href="tel:+992918613500">+992 918 61 35 00</a></p>
                     <p><a href="mailto:lubricants.tj@gmail.com">lubricants.tj@gmail.com</a></p>
                     <p><a href="mailto:primaryoil@outlook.com">primaryoil@outlook.com</a></p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 PRIMARY OIL L.L.C. Все права защищены.</p>
+                <p>&copy; 2026 PRIMARY OIL L.L.C. Республика Таджикистан, г. Душанбе.</p>
             </div>
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <!-- Floating Lead Bar -->
+    <div class="floating-lead-bar" id="floating-lead-bar" hidden>
+        <div class="container floating-lead-inner">
+            <div class="floating-lead-summary" id="floating-lead-summary">В заявке: 0 поз.</div>
+            <a href="#contact-form" class="btn btn-amber btn-sm">Оформить заявку</a>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="catalog-modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+        <div class="catalog-modal-card">
+            <button type="button" class="catalog-modal-close" id="product-modal-close" aria-label="Закрыть">&times;</button>
+            <div class="catalog-modal-body" id="product-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js?v=swiss2"></script>
 </body>
 </html>

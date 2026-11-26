@@ -1,0 +1,23 @@
+:root {
+  --c-carbon: #0A0C0F;
+  --c-carbon-elevated: #11151B;
+  --c-paper: #FFFFFF;
+  --c-stone: #F4F4F1;
+  --c-stage: #F2F2EF;
+  --c-ink: #0F1318;
+  --c-muted: #525A65;
+  --c-rule: #DFE2E7;
+  --c-rule-strong: #C5CAD3;
+  --c-amber: #D89B22;
+  --c-amber-hover: #E5AC38;
+  --c-amber-ink: #8A5A00;
+  --c-ok: #15803D;
+  --c-err: #B91C1C;
+
+  --f-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mono: 'JetBrains Mono', monospace;
+
+  --r-xs: 2px;
+  --r-sm: 4px;
+}
