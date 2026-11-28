@@ -36,8 +36,8 @@ const createLeadSchema = z.object({
   _hp: z.string().optional(),
 });
 
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: getCorsHeaders() });
+export async function OPTIONS(req: NextRequest) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(req) });
 }
 
 export async function POST(req: NextRequest) {
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
         error:
           'Вы уже отправили несколько заявок подряд. Пожалуйста, подождите пару минут или позвоните нам напрямую.',
       },
-      { status: 429 }
+      { status: 429, request: req }
     );
   }
 
@@ -60,14 +60,14 @@ export async function POST(req: NextRequest) {
   try {
     rawBody = await req.json();
   } catch {
-    return corsJson({ error: 'Некорректный формат запроса' }, { status: 400 });
+    return corsJson({ error: 'Некорректный формат запроса' }, { status: 400, request: req });
   }
 
   const parsed = createLeadSchema.safeParse(rawBody);
   if (!parsed.success) {
     return corsJson(
       { error: parsed.error.issues[0]?.message || 'Пожалуйста, проверьте поля формы' },
-      { status: 400 }
+      { status: 400, request: req }
     );
   }
 
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     (data.company_url && data.company_url.trim().length > 0) ||
     (data._hp && data._hp.trim().length > 0)
   ) {
-    return corsJson({ ok: true, message: 'Заявка принята' }, { status: 200 });
+    return corsJson({ ok: true, message: 'Заявка принята' }, { status: 200, request: req });
   }
 
   // 3. Подготовка выбранных товаров и фасовок (с подгрузкой актуальных названий и цен из БД)
@@ -176,6 +176,6 @@ export async function POST(req: NextRequest) {
       leadId: createdLead.id,
       message: 'Спасибо! Ваша заявка принята. Менеджер свяжется с вами в ближайшее время.',
     },
-    { status: 201 }
+    { status: 201, request: req }
   );
 }

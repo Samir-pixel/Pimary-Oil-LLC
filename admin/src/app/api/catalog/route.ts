@@ -5,8 +5,8 @@ import { corsJson, getCorsHeaders } from '@/lib/cors';
 
 export const dynamic = 'force-dynamic';
 
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: getCorsHeaders() });
+export async function OPTIONS(req: NextRequest) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(req) });
 }
 
 export async function GET(req: NextRequest) {
@@ -153,5 +153,5 @@ export async function GET(req: NextRequest) {
       brands,
       viscosities: viscosities.map((v) => v.value),
     },
-  });
+  }, { request: req });
 }

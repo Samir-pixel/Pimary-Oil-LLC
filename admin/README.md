@@ -122,10 +122,10 @@ npm run admin:create -- owner StrongPass2026! "Директор Primary Oil"
 
 ## 6. Деплой на сервер
 
-На сервере нужны Docker и Docker Compose. Сайт, админка и API открываются с одного адреса: nginx отдаёт лендинг, а `/api`, `/admin` и `/login` отправляет в приложение.
+На сервере нужны Docker и Docker Compose. Сейчас на `169.58.211.212` смотрит `primary-oil.com`, поэтому сайт, каталог и админка открываются по `https://primary-oil.com`. Caddy сам получает сертификат. Имя `api.primary-oil.com` в DNS всё ещё ведёт на Vercel, не на этот сервер. Когда в Vercel у `api` останется только запись A на `169.58.211.212`, тот же контейнер начнёт отвечать и по этому имени.
 
 1. Скопируйте `deploy/.env.example` в `deploy/.env`.
-2. Подставьте пароль базы (только буквы и цифры), `AUTH_SECRET`, `ENCRYPTION_KEY`, пароль администратора и публичный адрес в `NEXTAUTH_URL` (например `https://primaryoil.example`).
+2. Подставьте пароль базы (только буквы и цифры), `AUTH_SECRET`, `ENCRYPTION_KEY` и пароль администратора. `NEXTAUTH_URL` уже равен `https://primary-oil.com`.
 3. Секреты сгенерируйте так:
    ```bash
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -139,6 +139,6 @@ npm run admin:create -- owner StrongPass2026! "Директор Primary Oil"
    ```bash
    docker compose --env-file deploy/.env -f docker-compose.prod.yml exec app npm run db:seed
    ```
-6. Откройте сайт по `NEXTAUTH_URL`, админку — по тому же адресу с путём `/login`.
+6. Сайт: `https://primary-oil.com`. Админка: `https://primary-oil.com/login`.
 
-Файл `deploy/.env` и `admin/.env` в git не входят. Токен Telegram сохраняйте в админке после запуска, не в репозитории. HTTPS ставьте перед nginx (Caddy, Nginx на хосте или панель хостинга) и укажите в `NEXTAUTH_URL` адрес с `https://`.
+Файл `deploy/.env` и `admin/.env` в git не входят. Токен Telegram сохраняйте в админке после запуска, не в репозитории. Сертификат выпустится только если порты 80 и 443 на `169.58.211.212` открыты с интернета.

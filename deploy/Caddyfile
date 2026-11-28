@@ -1,0 +1,45 @@
+{
+	email lubricants.tj@gmail.com
+}
+
+(site) {
+	encode gzip
+	request_body {
+		max_size 12MB
+	}
+
+	handle /api/* {
+		reverse_proxy app:3000
+	}
+	handle /admin* {
+		reverse_proxy app:3000
+	}
+	handle /login* {
+		reverse_proxy app:3000
+	}
+	handle /_next/* {
+		reverse_proxy app:3000
+	}
+	handle /uploads/* {
+		reverse_proxy app:3000
+	}
+	handle /logo-mark.webp {
+		reverse_proxy app:3000
+	}
+	handle /logo-full.webp {
+		reverse_proxy app:3000
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+primary-oil.com {
+	import site
+}
+
+api.primary-oil.com {
+	import site
+}

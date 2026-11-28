@@ -181,13 +181,18 @@ document.addEventListener('DOMContentLoaded', () => {
             return window.PRIMARY_OIL_API_URL.replace(/\/+$/, '');
         }
         const metaUrl = document.querySelector('meta[name="crm-api-base"]')?.getAttribute('content')?.trim();
+        const productionUrl = document.querySelector('meta[name="crm-api-production"]')?.getAttribute('content')?.trim();
         const isLocalPage =
             window.location.protocol === 'file:' ||
             window.location.hostname === 'localhost' ||
             window.location.hostname === '127.0.0.1';
 
-        if (!isLocalPage && metaUrl === 'http://localhost:3000') {
-            return window.location.origin;
+        if (!isLocalPage) {
+            const host = window.location.hostname;
+            if (host === 'primary-oil.com' || host === 'www.primary-oil.com' || host === 'api.primary-oil.com') {
+                return window.location.origin;
+            }
+            return (productionUrl || 'https://primary-oil.com').replace(/\/+$/, '');
         }
         return (metaUrl || 'http://localhost:3000').replace(/\/+$/, '');
     };

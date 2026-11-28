@@ -4,12 +4,12 @@ import { corsJson, getCorsHeaders } from '@/lib/cors';
 
 export const dynamic = 'force-dynamic';
 
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: getCorsHeaders() });
+export async function OPTIONS(req: NextRequest) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(req) });
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await context.params;
@@ -31,7 +31,7 @@ export async function GET(
   if (!product) {
     return corsJson(
       { error: 'Товар не найден или временно скрыт с сайта' },
-      { status: 404 }
+      { status: 404, request: req }
     );
   }
 
@@ -77,5 +77,5 @@ export async function GET(
       isPrimary: img.isPrimary,
     })),
     variants,
-  });
+  }, { request: req });
 }
