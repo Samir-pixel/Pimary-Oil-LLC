@@ -1,27 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, Inter, JetBrains_Mono } from 'next/font/google';
+// Шрифты хостятся локально (из npm-пакетов @fontsource-variable),
+// чтобы сборка не зависела от доступности Google Fonts.
+import '@fontsource-variable/manrope/index.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
 import './globals.css';
-
-const manrope = Manrope({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['500', '600', '700'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['500', '600'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Primary Oil — Консоль управления складом и сайтом',
@@ -42,10 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="ru"
-      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="ru">
       <body>{children}</body>
     </html>
   );
