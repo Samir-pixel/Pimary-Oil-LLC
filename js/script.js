@@ -207,6 +207,16 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
 
+    const renderContactEmail = (value) => {
+        const text = String(value ?? '').trim();
+        const email = text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/)?.[0] || '';
+        if (!email) return `<span>${escapeHtml(text)}</span>`;
+        const link = `<a href="${escapeHtml(safeHref(`mailto:${email}`))}">${escapeHtml(email)}</a>`;
+        const writtenLabel = text.replace(email, '').replace(/\s+/g, ' ').trim();
+        const label = writtenLabel || (email.toLowerCase() === 'primaryoil@outlook.com' ? 'корпоративная почта' : '');
+        return label ? `<span>${escapeHtml(label)} ${link}</span>` : link;
+    };
+
     const safeHref = (rawUrl, fallback = '#') => {
         if (!rawUrl) return fallback;
         const trimmed = String(rawUrl).trim();
@@ -332,9 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const emailsWrap = document.getElementById('crm-contact-emails');
                 if (emailsWrap) {
-                    emailsWrap.innerHTML = emails
-                        .map((em) => `<a href="${escapeHtml(safeHref(`mailto:${em}`))}">${escapeHtml(em)}</a>`)
-                        .join('');
+                    emailsWrap.innerHTML = emails.map((em) => renderContactEmail(em)).join('');
                 }
             }
 
@@ -344,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     footerContacts.innerHTML = [
                         '<h4>Контакты</h4>',
                         ...phones.map((p) => `<p><a href="tel:${escapeHtml(p.replace(/[^\d+]/g, ''))}">${escapeHtml(p)}</a></p>`),
-                        ...emails.map((em) => `<p><a href="mailto:${escapeHtml(em)}">${escapeHtml(em)}</a></p>`)
+                        ...emails.map((em) => `<p>${renderContactEmail(em)}</p>`)
                     ].join('');
                 }
             }
