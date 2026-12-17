@@ -1,165 +1,678 @@
 document.addEventListener('DOMContentLoaded', () => {
     // =========================================================
-    // 1. Существующая навигация, скролл и вкладки ниш рынка
+    // 0. Двуязычная локализация (RU / EN)
+    // =========================================================
+    const LANG_STORAGE_KEY = 'primary_oil_lang';
+
+    const I18N = {
+        ru: {
+            'meta.title': 'Primary Oil L.L.C. — Индустриальные и моторные масла, спецхимия и фильтрация в Таджикистане',
+            'meta.desc': 'PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») — импортёр и поставщик индустриальных и автомобильных смазочных материалов, спецхимии, химических присадок и фильтров в Республике Таджикистан с 2005 года.',
+            'header.subtitle': 'Таджикистан · с 2005',
+            'header.cta': 'Запросить счёт',
+            'header.openMenu': 'Открыть меню',
+            'header.closeMenu': 'Закрыть меню',
+            'nav.mainAria': 'Основная навигация',
+            'nav.mobileAria': 'Мобильная навигация',
+            'nav.catalog': 'Каталог',
+            'nav.calculator': 'Калькулятор тары',
+            'nav.standards': 'Стандарты и сферы',
+            'nav.assortment': 'Ассортимент',
+            'nav.contacts': 'Контакты',
+            'mobile.catalog': 'Каталог склада',
+            'mobile.calculator': 'Калькулятор вязкости и тары',
+            'mobile.standards': 'Стандарты и сферы',
+            'mobile.assortment': 'Ассортиментная матрица',
+            'mobile.about': 'О компании',
+            'mobile.contacts': 'Склады и контакты',
+            'mobile.cta': 'Запросить коммерческое предложение',
+
+            'hero.kicker': 'ҶДММ «Равғанҳои Хушсифат» · Душанбе, ул. Дж. Расулова, 45',
+            'hero.defaultTitle': 'Импорт и дистрибуция смазочных материалов и спецхимии в Таджикистане',
+            'hero.defaultSubtitle': 'Местный импортёр и поставщик индустриальных и моторных масел, специальных смазочных материалов, химических присадок и фильтров. Прямые поставки от канистры до партий в бочках 200 л со склада 1 000 м² в Душанбе.',
+            'hero.ctaCatalog': 'Открыть каталог',
+            'hero.ctaCalc': 'Калькулятор партии',
+            'hero.railLabel': 'Быстрый подбор по SAE / ISO',
+            'hero.inStockFallback': 'В наличии',
+            'hero.inStockCount': '{n} поз. в наличии',
+
+            'calc.title': 'Калькулятор партии',
+            'calc.lead': 'Быстрый расчёт стоимости по классу вязкости и формату тары.',
+            'calc.viscosity': 'Вязкость',
+            'calc.viscosityAria': 'Класс вязкости',
+            'calc.packaging': 'Тара',
+            'calc.packagingAria': 'Формат тары',
+            'calc.inStock': 'На складе',
+            'calc.qtyAria': 'Количество единиц тары',
+            'calc.qtyMinus': 'Уменьшить количество',
+            'calc.qtyPlus': 'Увеличить количество',
+            'calc.addBtn': 'Добавить в заявку',
+            'calc.addedBtn': 'Добавлено в заявку ✓',
+            'calc.filterBtn': 'Показать в каталоге',
+            'pack.1l': '1 л',
+            'pack.4lRange': '4–5 л',
+            'pack.20l': '20 л',
+            'pack.200l': 'Бочка 200 л',
+
+            'crm.bannerCta': 'Перейти к линейке',
+
+            'catalog.title': 'Каталог склада в Душанбе',
+            'catalog.defaultDelivery': 'Оригинальные моторные и индустриальные масла, фильтры и автохимия с доставкой по Таджикистану.',
+            'catalog.catsAria': 'Категории товаров',
+            'catalog.allItems': 'Все товары',
+            'catalog.searchAria': 'Поиск по каталогу',
+            'catalog.searchPlaceholder': 'Поиск по названию, SAE, допуску или марке авто...',
+            'catalog.brandAria': 'Фильтр по бренду',
+            'catalog.allBrands': 'Все бренды',
+            'catalog.viscAria': 'Фильтр по вязкости',
+            'catalog.allVisc': 'Любая вязкость',
+            'catalog.inStockOnly': 'Только в наличии',
+            'catalog.loading': 'Загрузка актуального прайса со склада...',
+            'catalog.empty': 'По выбранным параметрам товары не найдены. Сбросьте фильтры или оставьте заявку на подбор ниже.',
+            'catalog.offline': 'Каталог обновляется. Выберите вязкость и тару в калькуляторе выше или оставьте заявку ниже.',
+            'catalog.inStockBadge': 'В наличии',
+            'catalog.outStockBadge': 'Нет в наличии',
+            'catalog.discount': 'Скидка',
+            'catalog.selectPack': 'Выберите фасовку:',
+            'catalog.addBtn': 'В заявку',
+            'catalog.addedBtn': 'Добавлено ✓',
+
+            'currency.label': 'сомони',
+            'unit.pcs': 'шт.',
+            'unit.liters': 'л',
+
+            'dossier.imgAlt': 'Терминал хранения и отгрузки смазочных материалов Primary Oil в Душанбе',
+            'dossier.statFounded': 'год основания',
+            'dossier.statAreaVal': '1 000 м²',
+            'dossier.statArea': 'крытый склад',
+            'dossier.statTeam': 'специалистов',
+            'dossier.title': 'Опыт поставок для официального сервиса Mercedes-Benz (2018–2023)',
+            'dossier.lead': 'Пять лет обеспечения дилерской сервисной зоны маслами и расходниками по спецификациям MB-Approval 229.5, 229.51 и 236.14. Этот же входной контроль партий действует для всех клиентов Primary Oil.',
+            'dir.autoTitle': 'Легковой и коммерческий транспорт',
+            'dir.autoDesc': 'Синтетические моторные масла, жидкости АКПП, антифризы G12+ и тормозные составы DOT 4 для автопарков и СТО.',
+            'dir.autoBtn': 'Смотреть 5W-30',
+            'dir.miningTitle': 'Горная и карьерная техника',
+            'dir.miningDesc': 'Дизельные масла увеличенного интервала и молибденовые смазки для самосвалов, буровых и дробильных комплексов.',
+            'dir.miningBtn': 'Смотреть 15W-40',
+            'dir.indCode': 'HLP / HVLP · ISO VG 32–68 · Хим. присадки · 200 л',
+            'dir.indTitle': 'Промышленные предприятия, гидравлика и химприсадки',
+            'dir.indDesc': 'Поставки промышленным предприятиям и цехам Таджикистана индустриальных, гидравлических и редукторных масел, компонентов СОЖ и специальных химических присадок в бочках 200 л.',
+            'dir.indBtn': 'Смотреть VG 46',
+            'dir.filtCode': 'ALCO Filters · Biaobang · 450 мл',
+            'dir.filtTitle': 'Фильтрация и сервисная автохимия',
+            'dir.filtDesc': 'Европейские масляные, воздушные и салонные фильтры для пылевых условий региона и аэрозольная химия.',
+            'dir.filtBtn': 'Открыть фильтры',
+
+            'brands.aria': 'Портфель брендов',
+            'brands.germany': 'Германия',
+            'brands.france': 'Франция',
+            'brands.industrial': 'Индустрия',
+            'brands.netherlands': 'Нидерланды',
+            'brands.filtration': 'Фильтрация',
+            'brands.italy': 'Италия',
+            'brands.spain': 'Испания',
+            'brands.carCare': 'Автохимия',
+
+            'tabs.heading': 'Товарные группы',
+            'tabs.aria': 'Товарные сегменты',
+            'tabs.motor': 'Моторные масла',
+            'tabs.heavy': 'Спецтехника и карьеры',
+            'tabs.transmission': 'Трансмиссионные',
+            'tabs.hydraulic': 'Индустрия и гидравлика',
+            'tabs.grease': 'Пластичные смазки',
+            'tabs.antifreeze': 'Антифризы',
+            'tabs.brake': 'Тормозные жидкости',
+            'tabs.autochem': 'Спецхимия и присадки',
+            'tabs.aero': 'Сервисные аэрозоли',
+
+            'panel.motorTitle': 'Моторные масла и фильтры',
+            'panel.motorSpec': 'API SP/SN · ACEA C3/A3/B4 · 1 л / 4 л / 5 л / 200 л',
+            'panel.motorCard5Sub': 'Нидерланды · Wave Power',
+            'panel.motorCard6Sub': 'Масляные, воздушные, салонные',
+            'panel.heavyTitle': 'Коммерческий и карьерный транспорт',
+            'panel.heavySpec': 'API CI-4 / CK-4 · ACEA E7/E9 · Бочки 200 л',
+            'panel.heavy1Title': 'Дизельные масла UHPD',
+            'panel.heavy1Sub': '15W-40, 10W-40 для HOWO, Shacman, CAT',
+            'panel.heavy2Title': 'Смазки для горных машин',
+            'panel.heavy2Sub': 'Молибденовые EP-2 для высоких нагрузок',
+            'panel.heavy3Title': 'Трансмиссионные мостовые',
+            'panel.heavy4Title': 'Оборудование RAASM / SAMOA',
+            'panel.heavy4Sub': 'Насосы, катушки, счётчики раздачи',
+            'panel.transTitle': 'Трансмиссионные жидкости',
+            'panel.trans1Title': 'Жидкости АКПП (ATF)',
+            'panel.trans2Title': 'Вариаторы и роботы',
+            'panel.trans3Title': 'МКПП и дифференциалы',
+            'panel.hydTitle': 'Индустриальные масла и гидравлика',
+            'panel.hyd1Sub': 'Стационарные прессы и станки',
+            'panel.hyd2Title': 'HVLP Всесезонные',
+            'panel.hyd2Sub': 'Экскаваторы и погрузчики в горах',
+            'panel.hyd3Title': 'Редукторные и компрессорные',
+            'panel.hyd4Title': 'Технологические масла и СОЖ',
+            'panel.hyd4Sub': 'Металлообработка и производственные линии',
+            'panel.greaseTitle': 'Пластичные смазки и пасты',
+            'panel.greaseSpec': 'NLGI 00 / 2 / 3 · Тубы 400 г / Вёдра 18 кг',
+            'panel.grease1Title': 'Литиевые EP-2 / EP-3',
+            'panel.grease1Sub': 'Ступичные подшипники и шасси',
+            'panel.grease2Title': 'Молибденовые (MoS2)',
+            'panel.grease2Sub': 'ШРУС, карданы и пальцы ковшей',
+            'panel.grease3Title': 'Высокотемпературные',
+            'panel.grease3Sub': 'Полимочевинные и комплексные до +220 °C',
+            'panel.antiTitle': 'Охлаждающие жидкости',
+            'panel.antiSpec': 'G11 · G12+ · G12++ · G13 · Концентрат и готовый',
+            'panel.anti1Title': 'Карбоксилатные G12+ / G12++',
+            'panel.anti1Sub': 'Защита алюминиевых ГБЦ и радиаторов',
+            'panel.anti2Title': 'Лобридные G13',
+            'panel.anti2Sub': 'Современные моторы VAG и Mercedes',
+            'panel.anti3Sub': 'Для тяжёлых дизелей с мокрыми гильзами',
+            'panel.brakeTitle': 'Тормозные жидкости',
+            'panel.brake1Sub': 'Для систем с ABS и ESP',
+            'panel.brake2Sub': 'Повышенная точка кипения для горных спусков',
+            'panel.chemTitle': 'Специальная химия и промышленные присадки',
+            'panel.chemSpec': 'Промышленные присадки · Компоненты СОЖ · СТО-химия · Бочки 200 л',
+            'panel.chemInd1Title': 'Промышленные присадки и СОЖ',
+            'panel.chemInd1Sub': 'Ингибиторы коррозии, эмульгаторы и пакеты EP/AW',
+            'panel.chemInd2Title': 'Специальные технические продукты',
+            'panel.chemInd2Sub': 'Поставки в бочках 200 л по спецификациям производителей',
+            'panel.chem1Title': 'Очистители инжектора и DPF',
+            'panel.chem1Sub': 'Восстановление распыла и регенерация',
+            'panel.chem2Title': 'Промывки масляной системы',
+            'panel.chem2Sub': 'Безопасная очистка перед заменой масла',
+            'panel.aeroTitle': 'Сервисные аэрозоли Biaobang',
+            'panel.aeroSpec': 'Баллоны 450 мл · Упаковки для СТО',
+            'panel.aero1Title': 'Очистители тормозов и дросселя',
+            'panel.aero1Sub': 'Быстрое испарение без остатка',
+            'panel.aero2Title': 'Проникающие и силиконовые',
+            'panel.aero2Sub': 'Резьбовые соединения и уплотнители',
+
+            'about.defaultTitle': 'О компании PRIMARY OIL L.L.C.',
+            'about.defaultText': 'PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») основана в 2005 году в Республике Таджикистан и выступает местным импортёром и поставщиком индустриальных и автомобильных смазочных материалов, специальных смазок, химических присадок и систем фильтрации. Собственный склад 1 000 м² в Душанбе обеспечивает поставки промышленным предприятиям, горнодобывающим и строительным организациям, производственным цехам, автопаркам и СТО в соответствии с техническими спецификациями производителей. В портфеле компании — Mobil 1, Liqui Moly, Motul, North Sea Lubricants и ALCO Filters.',
+            'about.salesPhone': 'Телефон отдела продаж',
+            'about.salesEmail': 'Электронная почта',
+
+            'lead.specTitle': 'Спецификация к заявке',
+            'lead.clear': 'Очистить',
+            'lead.approxTotal': 'Итого ориентировочно: {sum} сомони',
+
+            'form.title': 'Запрос коммерческого предложения',
+            'form.intro': 'Укажите предприятие, технику, спецификацию или объём — менеджер проверит наличие и подготовит коммерческое предложение.',
+            'form.nameLabel': 'Имя и фамилия *',
+            'form.namePh': 'Например: Фаррух Рахимов',
+            'form.companyLabel': 'Компания / промпредприятие / автопарк',
+            'form.companyPh': 'Название организации',
+            'form.phoneLabel': 'Телефон *',
+            'form.emailLabel': 'Email',
+            'form.dirLabel': 'Направление',
+            'form.optIndChem': 'Индустриальные масла и химические присадки',
+            'form.optMotor': 'Моторные масла',
+            'form.optTrans': 'Трансмиссионные жидкости',
+            'form.optHyd': 'Гидравлическое масло',
+            'form.optFilters': 'Фильтры ALCO',
+            'form.optAnti': 'Антифризы и тормозные жидкости',
+            'form.optGrease': 'Пластичные смазки',
+            'form.optMining': 'Смазочные материалы для горной техники',
+            'form.optChem': 'Сервисная автохимия',
+            'form.commentLabel': 'Спецификация, техника или комментарий',
+            'form.commentPh': 'Например: спецификация индустриального масла или присадок в бочках 200 л, техника или допуск...',
+            'form.submit': 'Отправить заявку',
+            'form.submitting': 'Отправка заявки...',
+            'form.consent': 'Заявка поступает напрямую дежурному менеджеру Primary Oil.',
+            'form.whatsapp': 'Продублировать в WhatsApp',
+            'form.success': 'Спасибо! Ваша заявка сохранена — менеджер свяжется с вами в ближайшее время.',
+            'form.errorFallback': 'Связь с сервером недоступна. Нажмите кнопку ниже, чтобы отправить готовую заявку в WhatsApp:',
+            'form.errorWithWa': '{msg}. Вы также можете сразу отправить готовую заявку в WhatsApp:',
+
+            'contacts.phones': 'Телефоны',
+            'contacts.emails': 'Электронная почта',
+            'contacts.corpBadge': 'корпоративная почта',
+            'contacts.warehouse': 'Центральный склад',
+            'contacts.defaultAddr': 'г. Душанбе, ул. Дж. Расулова, 45',
+            'loc.warehouse': 'Склад',
+            'loc.store': 'Магазин',
+            'loc.office': 'Офис продаж',
+            'loc.point': 'Точка продаж',
+            'loc.addrLabel': 'Адрес:',
+            'loc.hoursLabel': 'Режим работы:',
+            'loc.telLabel': 'Тел.:',
+            'loc.openMap': 'Открыть на карте',
+
+            'footer.desc': 'ҶДММ «Равғанҳои Хушсифат» — импортёр и поставщик индустриальных и автомобильных смазочных материалов, спецхимии и фильтрации в Республике Таджикистан с 2005 года.',
+            'footer.sections': 'Разделы',
+            'footer.catalog': 'Каталог склада',
+            'footer.calc': 'Калькулятор тары',
+            'footer.standards': 'Стандарты и сферы',
+            'footer.assortment': 'Ассортиментная матрица',
+            'footer.about': 'О компании',
+            'footer.contactsLink': 'Контакты',
+            'footer.contactsTitle': 'Контакты',
+            'footer.copy': '© 2026 PRIMARY OIL L.L.C. Республика Таджикистан, г. Душанбе.',
+
+            'dock.summary': 'В заявке: {qty} шт. · {sum} сомони',
+            'dock.cta': 'Оформить заявку',
+
+            'modal.closeAria': 'Закрыть',
+            'modal.approvals': 'Допуски:',
+            'modal.suitableFor': 'Подходит для техники и авто:',
+            'modal.addBtn': 'Добавить в заявку'
+        },
+
+        en: {
+            'meta.title': 'Primary Oil L.L.C. — Industrial & Automotive Lubricants, Specialty Chemicals & Filtration in Tajikistan',
+            'meta.desc': 'PRIMARY OIL L.L.C. — established importer and supplier of industrial and automotive lubricants, specialty chemicals, chemical additives, and filtration in the Republic of Tajikistan since 2005.',
+            'header.subtitle': 'Tajikistan · est. 2005',
+            'header.cta': 'Request Quote',
+            'header.openMenu': 'Open menu',
+            'header.closeMenu': 'Close menu',
+            'nav.mainAria': 'Primary navigation',
+            'nav.mobileAria': 'Mobile navigation',
+            'nav.catalog': 'Catalog',
+            'nav.calculator': 'Batch Calculator',
+            'nav.standards': 'Standards & Sectors',
+            'nav.assortment': 'Product Range',
+            'nav.contacts': 'Contacts',
+            'mobile.catalog': 'Warehouse Catalog',
+            'mobile.calculator': 'Viscosity & Batch Calculator',
+            'mobile.standards': 'Standards & Sectors',
+            'mobile.assortment': 'Product Matrix',
+            'mobile.about': 'About Company',
+            'mobile.contacts': 'Warehouses & Contacts',
+            'mobile.cta': 'Request Commercial Quote',
+
+            'hero.kicker': 'PRIMARY OIL L.L.C. · 45 J. Rasulov St., Dushanbe',
+            'hero.defaultTitle': 'Industrial & Automotive Lubricants and Specialty Chemicals in Tajikistan',
+            'hero.defaultSubtitle': 'Established local importer and supplier of industrial oils, specialty chemical additives, OEM motor lubricants, and filtration. Direct B2B dispatch from canisters to 200 L drums from our 1,000 m² Dushanbe warehouse.',
+            'hero.ctaCatalog': 'Browse Catalog',
+            'hero.ctaCalc': 'Batch Calculator',
+            'hero.railLabel': 'Quick filter by SAE / ISO',
+            'hero.inStockFallback': 'In stock',
+            'hero.inStockCount': '{n} items in stock',
+
+            'calc.title': 'Batch Calculator',
+            'calc.lead': 'Instant cost estimate by viscosity grade and packaging size.',
+            'calc.viscosity': 'Viscosity',
+            'calc.viscosityAria': 'Viscosity grade',
+            'calc.packaging': 'Packaging',
+            'calc.packagingAria': 'Packaging size',
+            'calc.inStock': 'In stock',
+            'calc.qtyAria': 'Package quantity',
+            'calc.qtyMinus': 'Decrease quantity',
+            'calc.qtyPlus': 'Increase quantity',
+            'calc.addBtn': 'Add to quote',
+            'calc.addedBtn': 'Added to quote ✓',
+            'calc.filterBtn': 'View in catalog',
+            'pack.1l': '1 L',
+            'pack.4lRange': '4–5 L',
+            'pack.20l': '20 L',
+            'pack.200l': '200 L Drum',
+
+            'crm.bannerCta': 'View product line',
+
+            'catalog.title': 'Dushanbe Warehouse Catalog',
+            'catalog.defaultDelivery': 'Same-day dispatch from our Dushanbe warehouse. Regional delivery across Tajikistan.',
+            'catalog.catsAria': 'Product categories',
+            'catalog.allItems': 'All products',
+            'catalog.searchAria': 'Search catalog',
+            'catalog.searchPlaceholder': 'Search by product name, SAE, OEM approval, or vehicle...',
+            'catalog.brandAria': 'Filter by brand',
+            'catalog.allBrands': 'All brands',
+            'catalog.viscAria': 'Filter by viscosity',
+            'catalog.allVisc': 'Any viscosity',
+            'catalog.inStockOnly': 'In stock only',
+            'catalog.loading': 'Loading live warehouse stock...',
+            'catalog.empty': 'No products match the selected filters. Reset filters or submit a custom request below.',
+            'catalog.offline': 'Catalog is refreshing. Use the batch calculator above or submit your specification below.',
+            'catalog.inStockBadge': 'In stock',
+            'catalog.outStockBadge': 'Out of stock',
+            'catalog.discount': 'Sale',
+            'catalog.selectPack': 'Select packaging:',
+            'catalog.addBtn': 'Add to quote',
+            'catalog.addedBtn': 'Added ✓',
+
+            'currency.label': 'TJS',
+            'unit.pcs': 'pcs',
+            'unit.liters': 'L',
+
+            'dossier.imgAlt': 'Primary Oil lubricant storage and dispatch warehouse in Dushanbe',
+            'dossier.statFounded': 'established',
+            'dossier.statAreaVal': '1,000 m²',
+            'dossier.statArea': 'indoor warehouse',
+            'dossier.statTeam': 'specialists',
+            'dossier.title': 'Official Mercedes-Benz Service Supplier (2018–2023)',
+            'dossier.lead': 'Five years supplying authorized dealer service bays with genuine lubricants and consumables under MB-Approval 229.5, 229.51, and 236.14. The same batch verification applies to every Primary Oil client.',
+            'dir.autoTitle': 'Passenger & Commercial Vehicles',
+            'dir.autoDesc': 'Synthetic motor oils, ATF fluids, G12+ coolants, and high-boiling DOT 4 brake fluids for fleets and workshops.',
+            'dir.autoBtn': 'View 5W-30',
+            'dir.miningTitle': 'Mining & Quarry Equipment',
+            'dir.miningDesc': 'Extended-drain UHPD diesel oils and molybdenum EP-2 greases for dump trucks, rigs, and crushers.',
+            'dir.miningBtn': 'View 15W-40',
+            'dir.indCode': 'HLP / HVLP · ISO VG 32–68 · Specialty Additives · 200 L',
+            'dir.indTitle': 'Industrial Enterprises, Hydraulics & Chemical Additives',
+            'dir.indDesc': 'Supplying industrial plants and workshops in Tajikistan with hydraulic, gear, and compressor oils, metalworking fluid components, corrosion inhibitors, and specialty chemical additives in 200 L drums.',
+            'dir.indBtn': 'View VG 46',
+            'dir.filtCode': 'ALCO Filters · Biaobang · 450 ml',
+            'dir.filtTitle': 'Filtration & Service Aerosols',
+            'dir.filtDesc': 'European oil, air, and cabin filters engineered for dusty mountain conditions, plus workshop sprays.',
+            'dir.filtBtn': 'Browse filters',
+
+            'brands.aria': 'Brand portfolio',
+            'brands.germany': 'Germany',
+            'brands.france': 'France',
+            'brands.industrial': 'Industrial',
+            'brands.netherlands': 'Netherlands',
+            'brands.filtration': 'Filtration',
+            'brands.italy': 'Italy',
+            'brands.spain': 'Spain',
+            'brands.carCare': 'Car Care',
+
+            'tabs.heading': 'Product Groups',
+            'tabs.aria': 'Product segments',
+            'tabs.motor': 'Engine Oils',
+            'tabs.heavy': 'Mining & Heavy-Duty',
+            'tabs.transmission': 'Transmission Fluids',
+            'tabs.hydraulic': 'Industrial & Hydraulics',
+            'tabs.grease': 'Greases & Pastes',
+            'tabs.antifreeze': 'Coolants & Antifreeze',
+            'tabs.brake': 'Brake Fluids',
+            'tabs.autochem': 'Specialty Chemicals & Additives',
+            'tabs.aero': 'Service Aerosols',
+
+            'panel.motorTitle': 'Engine Oils & Filters',
+            'panel.motorSpec': 'API SP/SN · ACEA C3/A3/B4 · 1 L / 4 L / 5 L / 200 L',
+            'panel.motorCard5Sub': 'Netherlands · Wave Power',
+            'panel.motorCard6Sub': 'Oil, air & cabin filtration',
+            'panel.heavyTitle': 'Commercial & Quarry Fleets',
+            'panel.heavySpec': 'API CI-4 / CK-4 · ACEA E7/E9 · 200 L Drums',
+            'panel.heavy1Title': 'UHPD Diesel Oils',
+            'panel.heavy1Sub': '15W-40, 10W-40 for HOWO, Shacman, CAT',
+            'panel.heavy2Title': 'Mining Equipment Greases',
+            'panel.heavy2Sub': 'Heavy-load molybdenum EP-2 greases',
+            'panel.heavy3Title': 'Axle & Gear Oils',
+            'panel.heavy4Title': 'RAASM / SAMOA Equipment',
+            'panel.heavy4Sub': 'Pumps, hose reels & digital meters',
+            'panel.transTitle': 'Transmission Fluids',
+            'panel.trans1Title': 'Automatic Transmission (ATF)',
+            'panel.trans2Title': 'CVT & Dual-Clutch (DSG)',
+            'panel.trans3Title': 'Manual Gear & Differentials',
+            'panel.hydTitle': 'Industrial Lubricants & Hydraulics',
+            'panel.hyd1Sub': 'Stationary presses & machine tools',
+            'panel.hyd2Title': 'All-Season HVLP',
+            'panel.hyd2Sub': 'Excavators & loaders in mountain climates',
+            'panel.hyd3Title': 'Industrial Gear & Compressor',
+            'panel.hyd4Title': 'Metalworking & Process Oils',
+            'panel.hyd4Sub': 'Machining workshops & industrial production lines',
+            'panel.greaseTitle': 'Lubricating Greases & Pastes',
+            'panel.greaseSpec': 'NLGI 00 / 2 / 3 · 400 g Cartridges / 18 kg Pails',
+            'panel.grease1Title': 'Lithium Complex EP-2 / EP-3',
+            'panel.grease1Sub': 'Wheel bearings & chassis points',
+            'panel.grease2Title': 'Molybdenum (MoS2)',
+            'panel.grease2Sub': 'CV joints, driveshafts & bucket pins',
+            'panel.grease3Title': 'High-Temperature Greases',
+            'panel.grease3Sub': 'Polyurea & complex formulas up to +220 °C',
+            'panel.antiTitle': 'Coolants & Antifreeze',
+            'panel.antiSpec': 'G11 · G12+ · G12++ · G13 · Concentrate & Ready-Mix',
+            'panel.anti1Title': 'OAT Carboxylate G12+ / G12++',
+            'panel.anti1Sub': 'Protection for aluminum heads & radiators',
+            'panel.anti2Title': 'Lobrid G13',
+            'panel.anti2Sub': 'Modern VAG & Mercedes-Benz engines',
+            'panel.anti3Sub': 'For heavy-duty wet-liner diesel engines',
+            'panel.brakeTitle': 'Brake Fluids',
+            'panel.brake1Sub': 'For ABS & ESP braking systems',
+            'panel.brake2Sub': 'High boiling point for mountain descents',
+            'panel.chemTitle': 'Specialty Chemicals & Industrial Additives',
+            'panel.chemSpec': 'Industrial Additives · Metalworking · Service Chemistry · 200 L Drums',
+            'panel.chemInd1Title': 'Industrial & Metalworking Additives',
+            'panel.chemInd1Sub': 'Corrosion inhibitors, emulsifiers & EP/AW packages',
+            'panel.chemInd2Title': 'Specialty Technical Products',
+            'panel.chemInd2Sub': 'Drum-lot industrial supply per manufacturer specs',
+            'panel.chem1Title': 'Injector & DPF Cleaners',
+            'panel.chem1Sub': 'Spray restoration & filter regeneration',
+            'panel.chem2Title': 'Engine Oil System Flushes',
+            'panel.chem2Sub': 'Safe pre-change deposit removal',
+            'panel.aeroTitle': 'Biaobang Service Aerosols',
+            'panel.aeroSpec': '450 ml Cans · Workshop Case Packs',
+            'panel.aero1Title': 'Brake & Throttle Cleaners',
+            'panel.aero1Sub': 'Rapid residue-free evaporation',
+            'panel.aero2Title': 'Penetrating & Silicone Sprays',
+            'panel.aero2Sub': 'Threaded fasteners & rubber seals',
+
+            'about.defaultTitle': 'About PRIMARY OIL L.L.C.',
+            'about.defaultText': 'Founded in 2005 in the Republic of Tajikistan, PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») is an established local importer and B2B supplier of industrial lubricants, specialty chemicals, chemical additives, automotive oils, and filtration products. Operating a 1,000 m² indoor warehouse in Dushanbe, the company supplies industrial enterprises, mining and quarry operations, manufacturing workshops, commercial fleets, and service centers across Tajikistan in accordance with manufacturer technical specifications. Our portfolio includes Mobil 1, Liqui Moly, Motul, North Sea Lubricants, and ALCO Filters.',
+            'about.salesPhone': 'Sales department phone',
+            'about.salesEmail': 'Email address',
+
+            'lead.specTitle': 'Quote specification',
+            'lead.clear': 'Clear',
+            'lead.approxTotal': 'Estimated total: {sum} TJS',
+
+            'form.title': 'Request a Commercial Quote',
+            'form.intro': 'Specify your enterprise, equipment, technical specification, or volume — our specialist will confirm availability and prepare a quote.',
+            'form.nameLabel': 'Full name *',
+            'form.namePh': 'e.g. Farrukh Rakhimov',
+            'form.companyLabel': 'Company / Industrial Enterprise / Fleet',
+            'form.companyPh': 'Organization name',
+            'form.phoneLabel': 'Phone number *',
+            'form.emailLabel': 'Email',
+            'form.dirLabel': 'Product line',
+            'form.optIndChem': 'Industrial lubricants & chemical additives',
+            'form.optMotor': 'Engine oils',
+            'form.optTrans': 'Transmission fluids',
+            'form.optHyd': 'Hydraulic oils',
+            'form.optFilters': 'ALCO Filters',
+            'form.optAnti': 'Coolants & brake fluids',
+            'form.optGrease': 'Lubricating greases',
+            'form.optMining': 'Mining & quarry lubricants',
+            'form.optChem': 'Service car care',
+            'form.commentLabel': 'Equipment, technical specification, or note',
+            'form.commentPh': 'e.g. Industrial oil / chemical additive specification, 200 L drums, or fleet requirements...',
+            'form.submit': 'Send Request',
+            'form.submitting': 'Sending request...',
+            'form.consent': 'Sent directly to the Primary Oil sales desk.',
+            'form.whatsapp': 'Send copy via WhatsApp',
+            'form.success': 'Thank you! Your request has been saved — our manager will contact you shortly.',
+            'form.errorFallback': 'Server is unreachable. Click below to send your prepared quote directly via WhatsApp:',
+            'form.errorWithWa': '{msg}. You can also send your prepared quote via WhatsApp:',
+
+            'contacts.phones': 'Phones',
+            'contacts.emails': 'Email',
+            'contacts.corpBadge': 'corporate email',
+            'contacts.warehouse': 'Central Warehouse',
+            'contacts.defaultAddr': '45 J. Rasulov St., Dushanbe',
+            'loc.warehouse': 'Warehouse',
+            'loc.store': 'Retail Store',
+            'loc.office': 'Sales Office',
+            'loc.point': 'Branch',
+            'loc.addrLabel': 'Address:',
+            'loc.hoursLabel': 'Hours:',
+            'loc.telLabel': 'Tel:',
+            'loc.openMap': 'Open in Maps',
+
+            'footer.desc': 'PRIMARY OIL L.L.C. — established importer and supplier of industrial & automotive lubricants, specialty chemicals, and filtration in the Republic of Tajikistan since 2005.',
+            'footer.sections': 'Sections',
+            'footer.catalog': 'Warehouse Catalog',
+            'footer.calc': 'Batch Calculator',
+            'footer.standards': 'Standards & Sectors',
+            'footer.assortment': 'Product Matrix',
+            'footer.about': 'About Company',
+            'footer.contactsLink': 'Contacts',
+            'footer.contactsTitle': 'Contacts',
+            'footer.copy': '© 2026 PRIMARY OIL L.L.C. Dushanbe, Republic of Tajikistan.',
+
+            'dock.summary': 'In quote: {qty} pcs · {sum} TJS',
+            'dock.cta': 'Request quote',
+
+            'modal.closeAria': 'Close',
+            'modal.approvals': 'Approvals:',
+            'modal.suitableFor': 'Suitable for vehicles & equipment:',
+            'modal.addBtn': 'Add to quote'
+        }
+    };
+
+    const CATEGORY_EN = {
+        oils: 'Oils',
+        filters: 'Filters',
+        autochemistry: 'Car Care'
+    };
+
+    const PRODUCT_EN = {
+        'north-sea-wave-power-sm-5w-30': {
+            description:
+                'Fully synthetic Dutch passenger car motor oil for modern turbocharged petrol and diesel engines. Reliable protection in hot climates and mountain driving.',
+            suitableFor: ['Toyota', 'Hyundai', 'Kia', 'Mercedes-Benz', 'Volkswagen']
+        },
+        'north-sea-wave-power-sl-10w-40': {
+            description:
+                'Dependable semi-synthetic motor oil for passenger cars and high-mileage light commercial vehicles. Maintains oil pressure and engine cleanliness.',
+            suitableFor: ['Opel', 'Daewoo', 'Lada / VAZ', 'Mercedes-Benz', 'Light Commercial Vehicles']
+        },
+        'north-sea-tidal-power-uhpd-15w-40': {
+            description:
+                'Heavy-duty UHPD diesel engine oil for dump trucks, quarry fleets, and construction machinery operating under severe dust and steep gradients.',
+            suitableFor: ['HOWO / Shacman Trucks', 'Volvo Trucks', 'MAN', 'Excavators & Heavy Equipment']
+        },
+        'liqui-moly-optimal-synth-5w-40': {
+            description:
+                'German HC-synthetic all-season motor oil delivering fast cold starts in winter and stable lubrication film above +40 °C.',
+            suitableFor: ['BMW', 'Mercedes-Benz', 'Audi', 'Toyota', 'Lexus']
+        },
+        'mobil-1-advanced-fuel-economy-0w-20': {
+            description:
+                'Fuel-saving full synthetic motor oil engineered for hybrid vehicles and modern Japanese and Korean petrol engines.',
+            suitableFor: ['Toyota Hybrid (Prius, Camry)', 'Lexus Hybrid', 'Honda', 'Hyundai / Kia GDI']
+        },
+        'motul-8100-x-cess-gen2-5w-40': {
+            description:
+                '100% synthetic high-performance motor oil designed for modern high-output petrol and diesel engines.',
+            suitableFor: ['BMW', 'Porsche', 'Mercedes-Benz AMG', 'Subaru']
+        },
+        'north-sea-atf-power-dexron-vi': {
+            description:
+                'Premium synthetic automatic transmission fluid for 6- to 8-speed automatic gearboxes. Smooth, shudder-free shifting.',
+            suitableFor: ['Toyota / Lexus AT', 'Hyundai / Kia AT', 'Chevrolet', 'Mercedes-Benz']
+        },
+        'north-sea-hydra-power-hlp-46': {
+            description:
+                'Industrial anti-wear hydraulic oil for construction, quarry machinery, and stationary factory hydraulic presses.',
+            suitableFor: ['Excavators', 'Wheel Loaders', 'Industrial Presses & Machine Tools']
+        },
+        'alco-oil-filter-sp-989': {
+            name: 'ALCO Oil Filter SP-989 (Toyota / Lexus)',
+            description:
+                'Genuine European spin-on oil filter with anti-drainback valve and reinforced pleat media for clean engine protection.',
+            suitableFor: ['Toyota Camry', 'Toyota Land Cruiser Prado', 'Toyota Hilux', 'Lexus RX / GX']
+        },
+        'alco-air-filter-md-8268': {
+            name: 'ALCO Engine Air Filter MD-8268 (Hyundai / Kia)',
+            description:
+                'High-efficiency engine air filter capturing up to 99.8% of fine road and mountain dust.',
+            suitableFor: ['Hyundai Tucson / ix35', 'Hyundai Sonata', 'Kia Sportage']
+        },
+        'biaobang-carb-throttle-cleaner': {
+            name: 'Biaobang Carb & Throttle Body Cleaner',
+            description:
+                'Fast-acting aerosol cleaner removing carbon, varnish, and oil deposits from throttle bodies, idle valves, and carburetors.',
+            suitableFor: ['Passenger Cars', 'Workshops & Service Bays']
+        },
+        'biaobang-tire-foam-cleaner': {
+            name: 'Biaobang Active Tire Foam & Shine',
+            description:
+                'Active foam that cleans and restores deep black finish on tire sidewalls while protecting rubber against UV cracking.',
+            suitableFor: ['Passenger & SUV Tires', 'Car Washes & Detailing']
+        }
+    };
+
+    const COUNTRY_EN = {
+        Нидерланды: 'Netherlands',
+        Германия: 'Germany',
+        Франция: 'France',
+        США: 'USA',
+        Италия: 'Italy',
+        Испания: 'Spain',
+        Китай: 'China',
+        Европа: 'Europe'
+    };
+
+    const detectInitialLang = () => {
+        const urlLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+        if (urlLang === 'en' || urlLang === 'ru') return urlLang;
+        try {
+            const saved = localStorage.getItem(LANG_STORAGE_KEY);
+            if (saved === 'en' || saved === 'ru') return saved;
+        } catch {
+            // ignore storage errors
+        }
+        return 'en';
+    };
+
+    let currentLang = detectInitialLang();
+
+    const t = (key, vars = {}) => {
+        const dict = I18N[currentLang] || I18N.ru;
+        let str = dict[key] ?? I18N.ru[key] ?? key;
+        Object.entries(vars).forEach(([k, v]) => {
+            str = str.replace(`{${k}}`, String(v));
+        });
+        return str;
+    };
+
+    const formatVolume = (vol) => {
+        const raw = String(vol ?? '').trim();
+        if (currentLang === 'ru') return raw;
+        return raw
+            .replace(/Бочка\s*200\s*л/gi, '200 L Drum')
+            .replace(/(\d+(?:[.,–-]\d+)?)\s*мл(?![а-яё])/gi, '$1 ml')
+            .replace(/(\d+(?:[.,–-]\d+)?)\s*л(?![а-яё])/gi, '$1 L')
+            .replace(/(\d+)\s*шт\.?/gi, '$1 pc');
+    };
+
+    const localizeProduct = (product) => {
+        if (!product || currentLang === 'ru') return product;
+        const over = PRODUCT_EN[product.slug];
+        if (!over) return product;
+        return {
+            ...product,
+            name: over.name || product.name,
+            description: over.description || product.description,
+            suitableFor: over.suitableFor || product.suitableFor
+        };
+    };
+
+    const localizeCountry = (country) => {
+        if (!country || currentLang === 'ru') return country || '';
+        return COUNTRY_EN[country] || country;
+    };
+
+    // =========================================================
+    // 1. Навигация, мобильное меню и вкладки сегментов
     // =========================================================
     const header = document.getElementById('header');
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    });
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!header) return;
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        },
+        { passive: true }
+    );
 
     const burgerBtn = document.getElementById('burger-menu');
     const closeBtn = document.getElementById('close-menu');
     const mobileMenu = document.getElementById('mobile-menu');
-    const mobileLinks = mobileMenu.querySelectorAll('a');
+    const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
 
-    burgerBtn.addEventListener('click', () => {
-        mobileMenu.classList.add('active');
+    burgerBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.add('active');
         document.body.style.overflow = 'hidden';
     });
 
     const closeMenu = () => {
-        mobileMenu.classList.remove('active');
+        mobileMenu?.classList.remove('active');
         document.body.style.overflow = '';
     };
 
-    closeBtn.addEventListener('click', closeMenu);
+    closeBtn?.addEventListener('click', closeMenu);
     mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
-    const langLinks = document.querySelectorAll('.lang');
-    langLinks.forEach((link) => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            document.querySelector('.lang.active')?.classList.remove('active');
-            e.target.classList.add('active');
-        });
-    });
-
-    // Преобразование справочных карточек брендов рынка
-    const brandMap = {
-        'exxonmobil corporation': { label: 'ExxonMobil', className: 'brand-exxon' },
-        'exxon mobil corporation': { label: 'ExxonMobil', className: 'brand-exxon' },
-        'shell plc': { label: 'Shell', className: 'brand-shell' },
-        'shell': { label: 'Shell', className: 'brand-shell' },
-        'bp plc': { label: 'bp', className: 'brand-bp' },
-        'bp': { label: 'bp', className: 'brand-bp' },
-        'totalenergies se': { label: 'TotalEnergies', className: 'brand-total' },
-        'totalenergies': { label: 'TotalEnergies', className: 'brand-total' },
-        'chevron corporation': { label: 'Chevron', className: 'brand-chevron' },
-        'petronas': { label: 'PETRONAS', className: 'brand-petronas' },
-        'fuchs se': { label: 'FUCHS', className: 'brand-fuchs' },
-        'fuchs petrolub se': { label: 'FUCHS', className: 'brand-fuchs' },
-        'fuchs': { label: 'FUCHS', className: 'brand-fuchs' },
-        'valvoline inc.': { label: 'Valvoline', className: 'brand-valvoline' },
-        'lukoil': { label: 'LUKOIL', className: 'brand-lukoil' },
-        'motul': { label: 'Motul', className: 'brand-motul' },
-        'primary oil l.l.c.': { label: 'PRIMARY OIL', className: 'brand-primary' },
-        'north sea lubricants': { label: 'North Sea', className: 'brand-northsea' },
-        'axel americas llc': { label: 'AXEL', className: 'brand-axel' },
-        's-oil corporation': { label: 'S-OIL', className: 'brand-soil' },
-        'motiva enterprises llc': { label: 'Motiva', className: 'brand-motiva' },
-        'sk enmove': { label: 'SK enmove', className: 'brand-sk' },
-        'saudi aramco': { label: 'aramco', className: 'brand-aramco' },
-        'eneos': { label: 'ENEOS', className: 'brand-eneos' },
-        'shandong qingyuan group': { label: 'Qingyuan', className: 'brand-generic' },
-        'hindustan petroleum': { label: 'HP', className: 'brand-hp' },
-        'avista oil deutschland gmbh': { label: 'AVISTA', className: 'brand-avista' },
-        'nynas ab': { label: 'Nynas', className: 'brand-nynas' },
-        'repsol': { label: 'Repsol', className: 'brand-repsol' },
-        'ergon, inc.': { label: 'Ergon', className: 'brand-ergon' },
-        'calumet, inc.': { label: 'Calumet', className: 'brand-calumet' },
-        'sinopec': { label: 'Sinopec', className: 'brand-sinopec' },
-        'adnoc': { label: 'ADNOC', className: 'brand-adnoc' },
-        'phillips 66 company': { label: 'Phillips 66', className: 'brand-phillips' },
-        'orlen': { label: 'ORLEN', className: 'brand-orlen' },
-        'gs caltex corporation': { label: 'GS Caltex', className: 'brand-gs' },
-        'h&r group': { label: 'H&R', className: 'brand-hr' },
-        'petrochina company': { label: 'PetroChina', className: 'brand-petrochina' },
-        'pt pertamina': { label: 'Pertamina', className: 'brand-pertamina' },
-        'baker hughes company': { label: 'Baker Hughes', className: 'brand-baker' },
-        'veolia': { label: 'Veolia', className: 'brand-veolia' },
-        'xylem inc.': { label: 'Xylem', className: 'brand-xylem' },
-        'ecolab inc.': { label: 'Ecolab', className: 'brand-ecolab' },
-        'thermax limited': { label: 'Thermax', className: 'brand-thermax' },
-        'solenis': { label: 'Solenis', className: 'brand-solenis' },
-        'pentair': { label: 'Pentair', className: 'brand-pentair' },
-        'wog technologies': { label: 'WOG', className: 'brand-wog' },
-        'golder associates': { label: 'Golder', className: 'brand-golder' },
-        'swa water australia': { label: 'SWA', className: 'brand-swa' },
-        'italmatch chemicals s.p.a': { label: 'Italmatch', className: 'brand-italmatch' },
-        'the chemours company': { label: 'Chemours', className: 'brand-chemours' },
-        'nye lubricants inc.': { label: 'Nye', className: 'brand-nye' },
-        'eastman chemical company': { label: 'Eastman', className: 'brand-eastman' },
-        'park electrochemical corp': { label: 'Park', className: 'brand-park' },
-        'zodiac aerospace': { label: 'Zodiac', className: 'brand-zodiac' }
-    };
-
-    const normalizeName = (name) => name.toLowerCase().replace(/\s+/g, ' ').trim();
-    const getBrand = (name) => {
-        const normalized = normalizeName(name);
-        return brandMap[normalized] || {
-            label: name.length > 16 ? name.split(/\s+/).slice(0, 2).join(' ') : name,
-            className: 'brand-generic'
-        };
-    };
-
-    const createMarketCard = (name, meta = '', highlighted = false) => {
-        const brand = getBrand(name);
-        const card = document.createElement('article');
-        card.className = `market-card${highlighted ? ' market-card-highlight' : ''}`;
-
-        const mark = document.createElement('div');
-        mark.className = 'market-card-mark';
-        const span = document.createElement('span');
-        span.className = `brand-wordmark ${brand.className}`;
-        span.textContent = brand.label;
-        mark.appendChild(span);
-
-        const body = document.createElement('div');
-        body.className = 'market-card-body';
-        const strong = document.createElement('strong');
-        strong.textContent = name;
-        body.appendChild(strong);
-        if (meta) {
-            const metaSpan = document.createElement('span');
-            metaSpan.textContent = meta;
-            body.appendChild(metaSpan);
-        }
-
-        card.append(mark, body);
-        return card;
-    };
-
-    document.querySelectorAll('.market-card').forEach((card) => {
-        const name = card.querySelector('.market-card-body strong')?.textContent.trim();
-        const meta = card.querySelector('.market-card-body span')?.textContent.trim() || '';
-        if (!name) return;
-        card.replaceWith(createMarketCard(name, meta, card.classList.contains('market-card-highlight')));
-    });
-
-    document.querySelectorAll('.chips-grid').forEach((grid) => {
-        const heading = grid.previousElementSibling;
-        const headingText = heading?.tagName === 'H4' ? heading.textContent.toLowerCase() : '';
-        const shouldUseCards = headingText.includes('компан') || headingText.includes('бренд');
-        if (!shouldUseCards) return;
-
-        const nextGrid = document.createElement('div');
-        nextGrid.className = 'market-card-grid';
-
-        grid.querySelectorAll('.company-chip').forEach((chip) => {
-            const metaNode = chip.querySelector('small');
-            const meta = metaNode?.textContent.trim() || '';
-            if (metaNode) metaNode.remove();
-            const name = chip.textContent.trim();
-            if (name) nextGrid.appendChild(createMarketCard(name, meta, chip.classList.contains('highlight')));
-        });
-
-        grid.replaceWith(nextGrid);
-    });
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
@@ -174,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================
-    // 2. Интеграция лендинга с CRM / Админ-панелью
+    // 2. Интеграция лендинга с CRM, почтовые метки и утилиты
     // =========================================================
     const detectApiBase = () => {
         if (window.PRIMARY_OIL_API_URL) {
@@ -207,16 +720,6 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
 
-    const renderContactEmail = (value) => {
-        const text = String(value ?? '').trim();
-        const email = text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/)?.[0] || '';
-        if (!email) return `<span>${escapeHtml(text)}</span>`;
-        const link = `<a href="${escapeHtml(safeHref(`mailto:${email}`))}">${escapeHtml(email)}</a>`;
-        const writtenLabel = text.replace(email, '').replace(/\s+/g, ' ').trim();
-        const label = writtenLabel || (email.toLowerCase() === 'primaryoil@outlook.com' ? 'корпоративная почта' : '');
-        return label ? `<span>${escapeHtml(label)} ${link}</span>` : link;
-    };
-
     const safeHref = (rawUrl, fallback = '#') => {
         if (!rawUrl) return fallback;
         const trimmed = String(rawUrl).trim();
@@ -232,6 +735,39 @@ document.addEventListener('DOMContentLoaded', () => {
         return fallback;
     };
 
+    const renderContactEmail = (value) => {
+        const text = String(value ?? '').trim();
+        const email = text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/)?.[0] || '';
+        if (!email) return `<span>${escapeHtml(text)}</span>`;
+        const link = `<a href="${escapeHtml(safeHref(`mailto:${email}`))}">${escapeHtml(email)}</a>`;
+        const isPrimaryCorp = email.toLowerCase() === 'primaryoil@outlook.com';
+        const writtenLabel = text.replace(email, '').replace(/\s+/g, ' ').trim();
+        const label = isPrimaryCorp ? t('contacts.corpBadge') : writtenLabel;
+        return label
+            ? `<span class="corp-mail-row"><span class="corp-mail-badge">${escapeHtml(label)}</span> ${link}</span>`
+            : link;
+    };
+
+    const ensureCorporateEmailCaption = () => {
+        const badgeLabel = t('contacts.corpBadge');
+        document.querySelectorAll('a[href*="primaryoil@outlook.com"]').forEach((anchor) => {
+            if (anchor.closest('.contact-btn')) return;
+            const parent = anchor.parentElement;
+            if (!parent) return;
+            const existingBadge = parent.querySelector('.corp-mail-badge');
+            if (existingBadge) {
+                existingBadge.textContent = badgeLabel;
+                return;
+            }
+            const badge = document.createElement('span');
+            badge.className = 'corp-mail-badge';
+            badge.textContent = badgeLabel;
+            parent.classList.add('corp-mail-row');
+            parent.insertBefore(badge, anchor);
+            parent.insertBefore(document.createTextNode(' '), anchor);
+        });
+    };
+
     const resolveMediaUrl = (url) => {
         if (!url) return 'assets/logoil.webp';
         if (/^https?:\/\//i.test(url)) return url;
@@ -239,11 +775,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let crmWhatsappNumber = '992918613500';
+    let siteContentCache = null;
+    let catalogFiltersCache = null;
     let catalogItemsCache = [];
+    let catalogLoadedOk = false;
     let activeCategorySlug = '';
-    let filtersInitialized = false;
+    let openModalProductId = null;
 
-    // Состояние выбранных товаров для заявки
     const STORAGE_KEY = 'primary_oil_selected_lead_items';
     let selectedLeadItems = [];
     try {
@@ -253,194 +791,594 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedLeadItems = [];
     }
 
-    const persistSelectedItems = () => {
+    const persistSelectedItems = (animateDock = false) => {
         try {
             sessionStorage.setItem(STORAGE_KEY, JSON.stringify(selectedLeadItems));
         } catch {
             // ignore storage errors
         }
-        renderSelectedLeadItems();
+        renderSelectedLeadItems(animateDock);
     };
 
-    // ---------------------------------------------------------
-    // 2.1. Загрузка контента сайта из CRM (GET /api/site-content)
-    // ---------------------------------------------------------
-    const locationTypeLabels = {
-        WAREHOUSE: 'Склад',
-        STORE: 'Магазин',
-        OFFICE: 'Офис продаж'
+    // =========================================================
+    // 2.0. Интерактивный калькулятор партии
+    // =========================================================
+    const CONFIG_PROFILES = {
+        '0W-20': {
+            brand: { ru: 'Mobil 1 · США', en: 'Mobil 1 · USA' },
+            name: 'Mobil 1 Advanced Fuel Economy 0W-20',
+            specs: 'API SP · ILSAC GF-6A · GM dexos1 Gen 3',
+            hint: {
+                ru: 'Энергосберегающая синтетика для современных ДВС и гибридов',
+                en: 'Fuel-economy full synthetic for hybrids & modern engines'
+            },
+            prices: { '1l': 145, '4l': 540, '20l': 2560, '200l': 23900 }
+        },
+        '5W-30': {
+            brand: { ru: 'North Sea Lubricants · Нидерланды', en: 'North Sea Lubricants · Netherlands' },
+            name: 'Wave Power SM 5W-30',
+            specs: 'API SP/SN · ACEA C3 · MB 229.51 · VW 504/507',
+            hint: {
+                ru: 'Всесезонная синтетика для легковых и коммерческих авто',
+                en: 'All-season synthetic for passenger & light commercial vehicles'
+            },
+            prices: { '1l': 95, '4l': 340, '20l': 1620, '200l': 15200 }
+        },
+        '5W-40': {
+            brand: { ru: 'Liqui Moly / Motul · Европа', en: 'Liqui Moly / Motul · Europe' },
+            name: 'Optimal Synth 5W-40 / 8100 X-cess 5W-40',
+            specs: 'API SN/CF · ACEA A3/B4 · MB-Approval 229.5 · BMW LL-01',
+            hint: {
+                ru: 'Усиленная плёнка для жары и горного рельефа',
+                en: 'High-temperature film strength for summer heat & mountains'
+            },
+            prices: { '1l': 125, '4l': 460, '20l': 2180, '200l': 20400 }
+        },
+        '10W-40': {
+            brand: { ru: 'North Sea Lubricants · Нидерланды', en: 'North Sea Lubricants · Netherlands' },
+            name: 'Wave Power SL 10W-40',
+            specs: 'API SL/CF · ACEA A3/B4 · MB 229.1',
+            hint: {
+                ru: 'Полусинтетика для сервисных парков и авто с пробегом',
+                en: 'Reliable semi-synthetic for service fleets & high-mileage engines'
+            },
+            prices: { '1l': 78, '4l': 285, '20l': 1340, '200l': 12600 }
+        },
+        '15W-40': {
+            brand: { ru: 'North Sea Lubricants · Нидерланды', en: 'North Sea Lubricants · Netherlands' },
+            name: 'Tidal Power UHPD 15W-40',
+            specs: 'API CI-4/SL · ACEA E7 · Volvo VDS-3 · Cummins CES 20078',
+            hint: {
+                ru: 'Тяжёлый дизельный класс для самосвалов, тягачей и спецтехники',
+                en: 'Heavy-duty UHPD diesel grade for dump trucks & tractors'
+            },
+            prices: { '1l': 82, '4l': 310, '20l': 1420, '200l': 13400 }
+        },
+        'ATF Dexron VI': {
+            brand: { ru: 'North Sea Lubricants · Нидерланды', en: 'North Sea Lubricants · Netherlands' },
+            name: 'ATF Power Dexron VI',
+            specs: 'GM Dexron VI · Ford Mercon LV · MB 236.14 · Toyota WS',
+            hint: {
+                ru: 'Полносинтетическая жидкость для 6–9 ступенчатых АКПП',
+                en: 'Full synthetic fluid for 6- to 9-speed automatic transmissions'
+            },
+            prices: { '1l': 110, '4l': 410, '20l': 1920, '200l': 18100 }
+        },
+        'ISO VG 46': {
+            brand: { ru: 'North Sea Lubricants · Нидерланды', en: 'North Sea Lubricants · Netherlands' },
+            name: 'Hydra Power HLP 46',
+            specs: 'DIN 51524 Part 2 (HLP) · ISO 11158 HM · Bosch Rexroth',
+            hint: {
+                ru: 'Противоизносное гидравлическое масло для экскаваторов и прессов',
+                en: 'Anti-wear hydraulic oil for excavators & industrial presses'
+            },
+            prices: { '1l': 68, '4l': 250, '20l': 1180, '200l': 10900 }
+        }
     };
 
-    async function loadSiteContent() {
-        try {
-            const res = await fetch(`${API_BASE}/api/site-content`, { cache: 'no-store' });
-            if (!res.ok) return;
-            const data = await res.json();
+    const PACK_META = {
+        '1l': {
+            label: { ru: '1 л', en: '1 L' },
+            hint: { ru: 'Доливка и индивидуальное ТО', en: 'Top-up & single service' },
+            liters: 1
+        },
+        '4l': {
+            label: { ru: '4 л', en: '4 L' },
+            hint: { ru: 'Для регламентного ТО', en: 'Standard oil change' },
+            liters: 4
+        },
+        '20l': {
+            label: { ru: '20 л', en: '20 L' },
+            hint: { ru: 'Для СТО, грузовиков и гидросистем', en: 'Workshops, trucks & hydraulics' },
+            liters: 20
+        },
+        '200l': {
+            label: { ru: 'Бочка 200 л', en: '200 L Drum' },
+            hint: { ru: 'Оптовая цена за литр для автопарков', en: 'Best per-liter rate for fleets & quarries' },
+            liters: 200
+        }
+    };
 
-            // Тексты первого экрана, доставки и блока «О компании»
-            if (data.texts?.homeHeroTitle) {
-                const heroTitleEl = document.getElementById('crm-hero-title');
-                if (heroTitleEl) heroTitleEl.textContent = data.texts.homeHeroTitle;
+    let cfgState = {
+        visc: '5W-30',
+        pack: '4l',
+        qty: 1
+    };
+
+    const updateSegGlider = (track) => {
+        if (!track) return;
+        const glider = track.querySelector('.seg-glider');
+        const activeBtn = track.querySelector('.seg-btn.active');
+        if (!glider || !activeBtn) return;
+
+        const buttons = Array.from(track.querySelectorAll('.seg-btn'));
+        const firstTop = buttons[0]?.offsetTop ?? 0;
+        const multiRow = buttons.some((b) => Math.abs(b.offsetTop - firstTop) > 8);
+
+        if (multiRow) {
+            track.classList.remove('glider-ready');
+            glider.style.opacity = '0';
+            return;
+        }
+
+        track.classList.add('glider-ready');
+        glider.style.width = `${activeBtn.offsetWidth}px`;
+        glider.style.height = `${activeBtn.offsetHeight}px`;
+        glider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+        glider.style.opacity = '1';
+    };
+
+    const findCatalogMatchForConfig = (visc, packKey) => {
+        if (!catalogItemsCache.length) return null;
+        const normalizedVisc = visc.toLowerCase();
+        const product = catalogItemsCache.find((item) => {
+            const itemVisc = (item.viscosity || '').toLowerCase();
+            if (itemVisc === normalizedVisc) return true;
+            const hay = `${item.name || ''} ${item.specifications?.approvals || ''}`.toLowerCase();
+            return hay.includes(normalizedVisc) || (visc === 'ISO VG 46' && hay.includes('hlp'));
+        });
+        if (!product) return null;
+
+        const variants = product.variants || [];
+        const matchVariant = variants.find((v) => {
+            const vol = String(v.volume || '').toLowerCase();
+            if (packKey === '200l') return vol.includes('200');
+            if (packKey === '20l') return /\b20\b/.test(vol);
+            if (packKey === '4l') return /\b[45]\b/.test(vol);
+            if (packKey === '1l') return /\b1\b/.test(vol);
+            return false;
+        });
+
+        return { product, variant: matchVariant || null };
+    };
+
+    const renderConfigurator = () => {
+        const profile = CONFIG_PROFILES[cfgState.visc] || CONFIG_PROFILES['5W-30'];
+        const packMeta = PACK_META[cfgState.pack] || PACK_META['4l'];
+        const liveMatch = findCatalogMatchForConfig(cfgState.visc, cfgState.pack);
+        const localizedProd = liveMatch?.product ? localizeProduct(liveMatch.product) : null;
+
+        const brandText = localizedProd?.brand?.name
+            ? `${localizedProd.brand.name}${
+                  localizedProd.brand.country ? `, ${localizeCountry(localizedProd.brand.country)}` : ''
+              }`
+            : profile.brand[currentLang] || profile.brand.ru;
+        const productName = localizedProd?.name || profile.name;
+        const specsList = localizedProd
+            ? [
+                  localizedProd.specifications?.api,
+                  localizedProd.specifications?.acea,
+                  localizedProd.specifications?.approvals
+              ]
+                  .filter(Boolean)
+                  .join(' · ') || profile.specs
+            : profile.specs;
+
+        const unitPrice = liveMatch?.variant ? Number(liveMatch.variant.price) : profile.prices[cfgState.pack];
+        const rawVol = liveMatch?.variant?.volume || packMeta.label.ru;
+        const volumeLabel = formatVolume(rawVol);
+        const totalSum = Math.round(unitPrice * cfgState.qty * 100) / 100;
+        const curr = t('currency.label');
+        const pcs = t('unit.pcs');
+
+        const el = (id) => document.getElementById(id);
+        if (el('cfg-temp-hint')) el('cfg-temp-hint').textContent = profile.hint[currentLang] || profile.hint.ru;
+        if (el('cfg-pack-hint')) el('cfg-pack-hint').textContent = packMeta.hint[currentLang] || packMeta.hint.ru;
+        if (el('cfg-product-brand')) el('cfg-product-brand').textContent = brandText;
+        if (el('cfg-product-name')) el('cfg-product-name').textContent = productName;
+        if (el('cfg-product-specs')) el('cfg-product-specs').textContent = specsList;
+        if (el('cfg-qty-val')) el('cfg-qty-val').textContent = String(cfgState.qty);
+        if (el('cfg-unit-price')) {
+            el('cfg-unit-price').textContent = `${volumeLabel} · ${unitPrice} ${curr} × ${cfgState.qty} ${pcs}`;
+        }
+        if (el('cfg-total-price')) {
+            el('cfg-total-price').innerHTML = `${escapeHtml(totalSum)} <small>${escapeHtml(curr)}</small>`;
+        }
+        if (el('cfg-total-liters')) {
+            el('cfg-total-liters').textContent = `${packMeta.liters * cfgState.qty} ${t('unit.liters')}`;
+        }
+
+        const viscTrack = el('cfg-viscosity-track');
+        viscTrack?.querySelectorAll('.seg-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-cfg-visc') === cfgState.visc);
+        });
+        const packTrack = el('cfg-pack-track');
+        packTrack?.querySelectorAll('.seg-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-cfg-pack') === cfgState.pack);
+        });
+
+        updateSegGlider(viscTrack);
+        updateSegGlider(packTrack);
+    };
+
+    const viscTrackEl = document.getElementById('cfg-viscosity-track');
+    const packTrackEl = document.getElementById('cfg-pack-track');
+
+    viscTrackEl?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cfg-visc]');
+        if (!btn) return;
+        cfgState.visc = btn.getAttribute('data-cfg-visc') || '5W-30';
+        renderConfigurator();
+    });
+
+    packTrackEl?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cfg-pack]');
+        if (!btn) return;
+        cfgState.pack = btn.getAttribute('data-cfg-pack') || '4l';
+        renderConfigurator();
+    });
+
+    document.getElementById('cfg-qty-minus')?.addEventListener('click', () => {
+        cfgState.qty = Math.max(1, cfgState.qty - 1);
+        renderConfigurator();
+    });
+
+    document.getElementById('cfg-qty-plus')?.addEventListener('click', () => {
+        cfgState.qty = Math.min(99, cfgState.qty + 1);
+        renderConfigurator();
+    });
+
+    document.getElementById('cfg-add-btn')?.addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        const profile = CONFIG_PROFILES[cfgState.visc] || CONFIG_PROFILES['5W-30'];
+        const packMeta = PACK_META[cfgState.pack] || PACK_META['4l'];
+        const liveMatch = findCatalogMatchForConfig(cfgState.visc, cfgState.pack);
+
+        const productObj = liveMatch?.product || {
+            id: `cfg-${cfgState.visc}`,
+            slug: '',
+            name: profile.name
+        };
+        const variantObj = liveMatch?.variant || {
+            id: `cfg-${cfgState.visc}-${cfgState.pack}`,
+            volume: packMeta.label.ru,
+            price: profile.prices[cfgState.pack]
+        };
+
+        addProductToLead(productObj, variantObj, cfgState.qty);
+
+        if (btn instanceof HTMLElement) {
+            btn.textContent = t('calc.addedBtn');
+            setTimeout(() => {
+                btn.textContent = t('calc.addBtn');
+            }, 1300);
+        }
+    });
+
+    const applyCatalogViscosityJump = (saeValue, scrollTargetId = 'catalog') => {
+        const viscositySelectEl = document.getElementById('catalog-viscosity');
+        if (viscositySelectEl) {
+            const exists = Array.from(viscositySelectEl.options).some((opt) => opt.value === saeValue);
+            if (!exists && saeValue) {
+                const opt = document.createElement('option');
+                opt.value = saeValue;
+                opt.textContent = saeValue;
+                viscositySelectEl.appendChild(opt);
             }
-            if (data.texts?.homeHeroSubtitle) {
-                const heroSubEl = document.getElementById('crm-hero-subtitle');
-                if (heroSubEl) heroSubEl.textContent = data.texts.homeHeroSubtitle;
+            viscositySelectEl.value = saeValue;
+            loadCatalog();
+        }
+        document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    document.getElementById('cfg-filter-btn')?.addEventListener('click', () => {
+        applyCatalogViscosityJump(cfgState.visc, 'catalog');
+    });
+
+    window.addEventListener('resize', () => {
+        updateSegGlider(viscTrackEl);
+        updateSegGlider(packTrackEl);
+    });
+
+    // Переходы из секции направлений и полосы брендов в каталог
+    document.addEventListener('click', (e) => {
+        const viscBtn = e.target.closest('[data-jump-visc]');
+        if (viscBtn) {
+            e.preventDefault();
+            const v = viscBtn.getAttribute('data-jump-visc') || '';
+            if (CONFIG_PROFILES[v]) {
+                cfgState.visc = v;
+                renderConfigurator();
             }
-            if (data.texts?.deliveryInfo) {
-                const delivEl = document.getElementById('crm-delivery-info');
-                if (delivEl) delivEl.textContent = data.texts.deliveryInfo;
-            }
-            if (data.texts?.aboutTitle) {
-                const aboutTitleEl = document.getElementById('crm-about-title');
-                if (aboutTitleEl) aboutTitleEl.textContent = data.texts.aboutTitle;
-            }
-            if (data.texts?.aboutText) {
-                const aboutTextEl = document.getElementById('crm-about-text');
-                if (aboutTextEl) aboutTextEl.textContent = data.texts.aboutText;
-            }
-            const wholesaleEl = document.getElementById('crm-wholesale-note');
-            if (wholesaleEl) {
-                if (data.texts?.wholesaleInfo) {
-                    wholesaleEl.textContent = data.texts.wholesaleInfo;
-                    wholesaleEl.hidden = false;
-                } else {
-                    wholesaleEl.hidden = true;
+            applyCatalogViscosityJump(v, 'catalog');
+            return;
+        }
+
+        const catBtn = e.target.closest('[data-jump-cat]');
+        if (catBtn) {
+            e.preventDefault();
+            const cat = catBtn.getAttribute('data-jump-cat') || '';
+            activeCategorySlug = cat;
+            document.querySelectorAll('#catalog-categories .catalog-cat-btn').forEach((b) => {
+                b.classList.toggle('active', (b.getAttribute('data-category') || '') === cat);
+            });
+            loadCatalog();
+            document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        const brandTile = e.target.closest('[data-brand-filter]');
+        if (brandTile) {
+            const slug = brandTile.getAttribute('data-brand-filter') || '';
+            const brandSel = document.getElementById('catalog-brand');
+            if (brandSel && slug) {
+                const matchOpt = Array.from(brandSel.options).find((opt) => opt.value.includes(slug));
+                if (matchOpt) {
+                    e.preventDefault();
+                    brandSel.value = matchOpt.value;
+                    loadCatalog();
+                    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
                 }
             }
+        }
+    });
 
-            // Контакты: телефоны, WhatsApp, почта
-            const phones = Array.isArray(data.contacts?.phones) ? data.contacts.phones : [];
-            const emails = Array.isArray(data.contacts?.emails) ? data.contacts.emails : [];
-            if (data.contacts?.whatsappPhone) {
-                crmWhatsappNumber = String(data.contacts.whatsappPhone).replace(/\D/g, '') || crmWhatsappNumber;
+    // ---------------------------------------------------------
+    // 2.1. Загрузка и локализация контента сайта из CRM
+    // ---------------------------------------------------------
+    const translateBanner = (b) => {
+        if (currentLang === 'ru') return b;
+        let title = b.title || '';
+        let subtitle = b.subtitle || '';
+        if (/North Sea Lubricants/i.test(title)) {
+            title = 'Genuine North Sea Lubricants (Netherlands)';
+        }
+        if (/Полная линейка/i.test(subtitle)) {
+            subtitle = 'Full 5W-30, 10W-40 & 200 L drum range in stock in Dushanbe';
+        }
+        return { ...b, title, subtitle };
+    };
+
+    const translatePromo = (p) => {
+        if (currentLang === 'ru') return p;
+        let title = p.title || '';
+        let description = p.description || '';
+        let badgeText = formatVolume(p.badgeText || '');
+        if (/Выгода 10%/i.test(title)) {
+            title = 'Save 10% on 4 L North Sea Wave Power 5W-30';
+            description = 'Seasonal online price: 324 TJS instead of 360 TJS.';
+        } else if (/Спеццена на бочки 200/i.test(title)) {
+            title = 'Fleet pricing on 200 L drums for workshops & operators';
+            description = 'Discounted wholesale rates on heavy-duty diesel and hydraulic oils in 200 L drums.';
+            badgeText = '200 L Drums';
+        }
+        return { ...p, title, description, badgeText };
+    };
+
+    const translateAddress = (loc) => {
+        if (currentLang === 'ru') return { ...loc, displayLine: `г. ${loc.city}, ${loc.address}` };
+        let name = loc.name || '';
+        let city = loc.city === 'Душанбе' ? 'Dushanbe' : loc.city;
+        let address = loc.address || '';
+        let workingHours = loc.workingHours || '';
+
+        if (/Центральный склад/i.test(name)) name = 'Central Warehouse & Sales Desk (Dushanbe)';
+        if (/Фирменный пункт выдачи/i.test(name)) name = 'Brand Pickup Counter & Store';
+        if (/Расулова/i.test(address)) address = '45 J. Rasulov St.';
+        if (/Кушониён/i.test(address)) address = 'Kushoniyon Auto Market, Sector A, Pavilion 14';
+
+        workingHours = workingHours
+            .replace(/Пн–Сб/g, 'Mon–Sat')
+            .replace(/Вс:\s*выходной/gi, 'Sun: closed')
+            .replace(/Ежедневно/gi, 'Daily');
+
+        return {
+            ...loc,
+            name,
+            city,
+            address,
+            workingHours,
+            displayLine: `${address}, ${city}`
+        };
+    };
+
+    function applySiteContent() {
+        const data = siteContentCache;
+        const heroTitleEl = document.getElementById('crm-hero-title');
+        const heroSubEl = document.getElementById('crm-hero-subtitle');
+        const delivEl = document.getElementById('crm-delivery-info');
+        const aboutTitleEl = document.getElementById('crm-about-title');
+        const aboutTextEl = document.getElementById('crm-about-text');
+        const wholesaleEl = document.getElementById('crm-wholesale-note');
+
+        if (currentLang === 'en') {
+            if (heroTitleEl) heroTitleEl.textContent = t('hero.defaultTitle');
+            if (heroSubEl) heroSubEl.textContent = t('hero.defaultSubtitle');
+            if (delivEl) delivEl.textContent = t('catalog.defaultDelivery');
+            if (aboutTitleEl) aboutTitleEl.textContent = t('about.defaultTitle');
+            if (aboutTextEl) aboutTextEl.textContent = t('about.defaultText');
+        } else {
+            if (heroTitleEl) heroTitleEl.textContent = data?.texts?.homeHeroTitle || t('hero.defaultTitle');
+            if (heroSubEl) heroSubEl.textContent = data?.texts?.homeHeroSubtitle || t('hero.defaultSubtitle');
+            if (delivEl) delivEl.textContent = data?.texts?.deliveryInfo || t('catalog.defaultDelivery');
+            if (aboutTitleEl) aboutTitleEl.textContent = data?.texts?.aboutTitle || t('about.defaultTitle');
+            if (aboutTextEl) aboutTextEl.textContent = data?.texts?.aboutText || t('about.defaultText');
+        }
+
+        if (wholesaleEl) {
+            if (data?.texts?.wholesaleInfo && currentLang === 'ru') {
+                wholesaleEl.textContent = data.texts.wholesaleInfo;
+                wholesaleEl.hidden = false;
+            } else {
+                wholesaleEl.hidden = true;
             }
+        }
 
-            if (phones.length > 0) {
-                const primaryPhone = phones[0];
-                const cleanTel = primaryPhone.replace(/[^\d+]/g, '');
-                const quickPhone = document.getElementById('crm-quick-phone');
-                const quickPhoneText = document.getElementById('crm-quick-phone-text');
-                if (quickPhone) quickPhone.setAttribute('href', `tel:${cleanTel}`);
-                if (quickPhoneText) quickPhoneText.textContent = primaryPhone;
+        const phones = Array.isArray(data?.contacts?.phones) ? data.contacts.phones : [];
+        const emails = (Array.isArray(data?.contacts?.emails) ? data.contacts.emails : []).filter(
+            (em) => !/primaryoil@outlook\.com/i.test(String(em))
+        );
+        if (data?.contacts?.whatsappPhone) {
+            crmWhatsappNumber = String(data.contacts.whatsappPhone).replace(/\D/g, '') || crmWhatsappNumber;
+        }
 
-                const phonesWrap = document.getElementById('crm-contact-phones');
-                if (phonesWrap) {
-                    phonesWrap.innerHTML = phones
-                        .map((p) => {
-                            const tel = p.replace(/[^\d+]/g, '');
-                            return `<a href="${escapeHtml(safeHref(`tel:${tel}`))}">${escapeHtml(p)}</a>`;
-                        })
-                        .join('');
-                }
+        if (phones.length > 0) {
+            const primaryPhone = phones[0];
+            const cleanTel = primaryPhone.replace(/[^\d+]/g, '');
+            const quickPhone = document.getElementById('crm-quick-phone');
+            const quickPhoneText = document.getElementById('crm-quick-phone-text');
+            if (quickPhone) quickPhone.setAttribute('href', `tel:${cleanTel}`);
+            if (quickPhoneText) quickPhoneText.textContent = primaryPhone;
+
+            const phonesWrap = document.getElementById('crm-contact-phones');
+            if (phonesWrap) {
+                phonesWrap.innerHTML = phones
+                    .map((p) => {
+                        const tel = p.replace(/[^\d+]/g, '');
+                        return `<a href="${escapeHtml(safeHref(`tel:${tel}`))}">${escapeHtml(p)}</a>`;
+                    })
+                    .join('');
             }
+        }
 
-            if (emails.length > 0) {
-                const quickEmail = document.getElementById('crm-quick-email');
-                const quickEmailText = document.getElementById('crm-quick-email-text');
-                if (quickEmail) quickEmail.setAttribute('href', `mailto:${emails[0]}`);
-                if (quickEmailText) quickEmailText.textContent = emails[0];
+        const effectiveEmails = emails.length > 0 ? emails : ['lubricants.tj@gmail.com'];
+        if (effectiveEmails.length > 0) {
+            const firstMail =
+                effectiveEmails[0].match(/[^\s@]+@[^\s@]+\.[^\s@]+/)?.[0] || effectiveEmails[0];
+            const quickEmail = document.getElementById('crm-quick-email');
+            const quickEmailText = document.getElementById('crm-quick-email-text');
+            if (quickEmail) quickEmail.setAttribute('href', `mailto:${firstMail}`);
+            if (quickEmailText) quickEmailText.textContent = firstMail;
 
-                const emailsWrap = document.getElementById('crm-contact-emails');
-                if (emailsWrap) {
-                    emailsWrap.innerHTML = emails.map((em) => renderContactEmail(em)).join('');
-                }
+            const emailsWrap = document.getElementById('crm-contact-emails');
+            if (emailsWrap) {
+                emailsWrap.innerHTML = effectiveEmails.map((em) => renderContactEmail(em)).join('');
             }
+        }
 
-            if (phones.length > 0 || emails.length > 0) {
-                const footerContacts = document.getElementById('crm-footer-contacts');
-                if (footerContacts) {
-                    footerContacts.innerHTML = [
-                        '<h4>Контакты</h4>',
-                        ...phones.map((p) => `<p><a href="tel:${escapeHtml(p.replace(/[^\d+]/g, ''))}">${escapeHtml(p)}</a></p>`),
-                        ...emails.map((em) => `<p>${renderContactEmail(em)}</p>`)
-                    ].join('');
-                }
-            }
+        const footerContacts = document.getElementById('crm-footer-contacts');
+        const effectivePhones = phones.length > 0 ? phones : ['+992 918 61 35 00', '+992 900 00 35 00'];
+        if (footerContacts) {
+            footerContacts.innerHTML = [
+                `<h4>${escapeHtml(t('footer.contactsTitle'))}</h4>`,
+                ...effectivePhones.map(
+                    (p) => `<p><a href="tel:${escapeHtml(p.replace(/[^\d+]/g, ''))}">${escapeHtml(p)}</a></p>`
+                ),
+                ...effectiveEmails.map((em) => `<p>${renderContactEmail(em)}</p>`)
+            ].join('');
+        }
 
-            // Баннеры и акции
-            const banners = Array.isArray(data.banners) ? data.banners : [];
-            const promotions = Array.isArray(data.promotions) ? data.promotions : [];
-            const promosSection = document.getElementById('crm-promos-section');
-            const bannersList = document.getElementById('crm-banners-list');
-            const promosGrid = document.getElementById('crm-promotions-grid');
+        const banners = Array.isArray(data?.banners) ? data.banners : [];
+        const promotions = Array.isArray(data?.promotions) ? data.promotions : [];
+        const promosSection = document.getElementById('crm-promos-section');
+        const bannersList = document.getElementById('crm-banners-list');
+        const promosGrid = document.getElementById('crm-promotions-grid');
 
-            if (promosSection && bannersList && promosGrid) {
-                if (banners.length === 0 && promotions.length === 0) {
-                    promosSection.hidden = true;
-                } else {
-                    promosSection.hidden = false;
-                    bannersList.innerHTML = banners
-                        .map((b) => {
-                            const imgSrc = resolveMediaUrl(b.imageUrl);
-                            const btnHtml = b.linkUrl
-                                ? `<a href="${escapeHtml(safeHref(b.linkUrl, '#catalog'))}" class="btn btn-amber btn-sm">Перейти к линейке</a>`
-                                : '';
-                            return `
-                                <article class="crm-banner-card">
-                                    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(b.title)}" class="crm-banner-bg" loading="lazy">
-                                    <div class="crm-banner-overlay"></div>
-                                    <div class="crm-banner-content">
-                                        <h3>${escapeHtml(b.title)}</h3>
-                                        ${b.subtitle ? `<p>${escapeHtml(b.subtitle)}</p>` : ''}
-                                        ${btnHtml}
-                                    </div>
-                                </article>
-                            `;
-                        })
-                        .join('');
+        if (promosSection && bannersList && promosGrid) {
+            if (banners.length === 0 && promotions.length === 0) {
+                promosSection.hidden = true;
+            } else {
+                promosSection.hidden = false;
+                bannersList.innerHTML = banners
+                    .map((rawB) => {
+                        const b = translateBanner(rawB);
+                        const imgSrc = resolveMediaUrl(b.imageUrl);
+                        const btnHtml = b.linkUrl
+                            ? `<a href="${escapeHtml(safeHref(b.linkUrl, '#catalog'))}" class="btn btn-amber btn-sm">${escapeHtml(t('crm.bannerCta'))}</a>`
+                            : '';
+                        return `
+                            <article class="crm-banner-card">
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(b.title)}" class="crm-banner-bg" loading="lazy">
+                                <div class="crm-banner-overlay"></div>
+                                <div class="crm-banner-content">
+                                    <h3>${escapeHtml(b.title)}</h3>
+                                    ${b.subtitle ? `<p>${escapeHtml(b.subtitle)}</p>` : ''}
+                                    ${btnHtml}
+                                </div>
+                            </article>
+                        `;
+                    })
+                    .join('');
 
-                    promosGrid.innerHTML = promotions
-                        .map(
-                            (p) => `
+                promosGrid.innerHTML = promotions
+                    .map((rawP) => {
+                        const p = translatePromo(rawP);
+                        return `
                             <article class="crm-promo-card">
                                 ${p.badgeText ? `<span class="crm-promo-badge">${escapeHtml(p.badgeText)}</span>` : ''}
                                 <h4>${escapeHtml(p.title)}</h4>
                                 <p>${escapeHtml(p.description)}</p>
                             </article>
-                        `
-                        )
-                        .join('');
-                }
+                        `;
+                    })
+                    .join('');
+            }
+        }
+
+        const addresses = Array.isArray(data?.addresses) ? data.addresses : [];
+        const mainAddrEl = document.getElementById('crm-main-address');
+        if (addresses.length > 0) {
+            const firstLoc = translateAddress(addresses[0]);
+            if (mainAddrEl) {
+                mainAddrEl.textContent = `${firstLoc.displayLine} (${firstLoc.workingHours})`;
             }
 
-            // Адреса складов и магазинов с часами работы
-            const addresses = Array.isArray(data.addresses) ? data.addresses : [];
-            if (addresses.length > 0) {
-                const mainAddrEl = document.getElementById('crm-main-address');
-                if (mainAddrEl) {
-                    mainAddrEl.textContent = `г. ${addresses[0].city}, ${addresses[0].address} (${addresses[0].workingHours})`;
-                }
-
-                const locWrap = document.getElementById('crm-locations-wrap');
-                const locGrid = document.getElementById('crm-locations-grid');
-                if (locWrap && locGrid) {
-                    locWrap.hidden = false;
-                    locGrid.innerHTML = addresses
-                        .map((loc) => {
-                            const typeLabel = locationTypeLabels[loc.type] || 'Точка продаж';
-                            const phonesLine =
-                                Array.isArray(loc.phones) && loc.phones.length > 0
-                                    ? `<div class="crm-location-meta"><strong>Тел.:</strong> ${escapeHtml(loc.phones.join(', '))}</div>`
-                                    : '';
-                            const mapHtml = loc.mapLink
-                                ? `<a href="${escapeHtml(safeHref(loc.mapLink))}" target="_blank" rel="noopener noreferrer" class="crm-location-map">Открыть на карте</a>`
+            const locWrap = document.getElementById('crm-locations-wrap');
+            const locGrid = document.getElementById('crm-locations-grid');
+            if (locWrap && locGrid) {
+                locWrap.hidden = false;
+                const typeMap = {
+                    WAREHOUSE: t('loc.warehouse'),
+                    STORE: t('loc.store'),
+                    OFFICE: t('loc.office')
+                };
+                locGrid.innerHTML = addresses
+                    .map((rawLoc) => {
+                        const loc = translateAddress(rawLoc);
+                        const typeLabel = typeMap[loc.type] || t('loc.point');
+                        const phonesLine =
+                            Array.isArray(loc.phones) && loc.phones.length > 0
+                                ? `<div class="crm-location-meta"><strong>${escapeHtml(t('loc.telLabel'))}</strong> ${escapeHtml(loc.phones.join(', '))}</div>`
                                 : '';
-                            return `
-                                <article class="crm-location-card">
-                                    <span class="crm-location-type">${escapeHtml(typeLabel)}</span>
-                                    <h4>${escapeHtml(loc.name)}</h4>
-                                    <div class="crm-location-meta"><strong>Адрес:</strong> г. ${escapeHtml(loc.city)}, ${escapeHtml(loc.address)}</div>
-                                    <div class="crm-location-meta"><strong>Режим работы:</strong> ${escapeHtml(loc.workingHours)}</div>
-                                    ${phonesLine}
-                                    ${mapHtml}
-                                </article>
-                            `;
-                        })
-                        .join('');
-                }
+                        const mapHtml = loc.mapLink
+                            ? `<a href="${escapeHtml(safeHref(loc.mapLink))}" target="_blank" rel="noopener noreferrer" class="crm-location-map">${escapeHtml(t('loc.openMap'))}</a>`
+                            : '';
+                        return `
+                            <article class="crm-location-card">
+                                <span class="crm-location-type">${escapeHtml(typeLabel)}</span>
+                                <h4>${escapeHtml(loc.name)}</h4>
+                                <div class="crm-location-meta"><strong>${escapeHtml(t('loc.addrLabel'))}</strong> ${escapeHtml(loc.displayLine)}</div>
+                                <div class="crm-location-meta"><strong>${escapeHtml(t('loc.hoursLabel'))}</strong> ${escapeHtml(loc.workingHours)}</div>
+                                ${phonesLine}
+                                ${mapHtml}
+                            </article>
+                        `;
+                    })
+                    .join('');
             }
+        } else if (mainAddrEl) {
+            mainAddrEl.textContent = t('contacts.defaultAddr');
+        }
+    }
+
+    async function loadSiteContent() {
+        try {
+            const res = await fetch(`${API_BASE}/api/site-content`, { cache: 'no-store' });
+            if (!res.ok) return;
+            siteContentCache = await res.json();
+            applySiteContent();
         } catch {
-            // При недоступности сервера сохраняется статический контент лендинга
+            applySiteContent();
         }
     }
 
@@ -454,20 +1392,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('catalog-search');
     const inStockCheckbox = document.getElementById('catalog-instock');
 
-    // Выбранная пользователем фасовка для каждой карточки товара (productId -> variantId)
     const selectedVariantByProduct = new Map();
 
-    function populateFilterControls(filters) {
-        if (filtersInitialized || !filters) return;
-        filtersInitialized = true;
+    function renderFilterControls() {
+        const filters = catalogFiltersCache;
+        if (!filters) return;
 
         if (categoriesBar && Array.isArray(filters.categories)) {
             const buttonsHtml = [
-                `<button type="button" class="catalog-cat-btn ${activeCategorySlug === '' ? 'active' : ''}" data-category="">Все товары</button>`,
-                ...filters.categories.map(
-                    (c) =>
-                        `<button type="button" class="catalog-cat-btn ${activeCategorySlug === c.slug ? 'active' : ''}" data-category="${escapeHtml(c.slug)}">${escapeHtml(c.name)}</button>`
-                )
+                `<button type="button" class="catalog-cat-btn ${activeCategorySlug === '' ? 'active' : ''}" data-category="">${escapeHtml(t('catalog.allItems'))}</button>`,
+                ...filters.categories.map((c) => {
+                    const label = currentLang === 'en' ? CATEGORY_EN[c.slug] || c.name : c.name;
+                    return `<button type="button" class="catalog-cat-btn ${activeCategorySlug === c.slug ? 'active' : ''}" data-category="${escapeHtml(c.slug)}">${escapeHtml(label)}</button>`;
+                })
             ].join('');
             categoriesBar.innerHTML = buttonsHtml;
 
@@ -482,17 +1419,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (brandSelect && Array.isArray(filters.brands)) {
+            const prevVal = brandSelect.value;
             brandSelect.innerHTML = [
-                '<option value="">Все бренды</option>',
+                `<option value="">${escapeHtml(t('catalog.allBrands'))}</option>`,
                 ...filters.brands.map((b) => `<option value="${escapeHtml(b.slug)}">${escapeHtml(b.name)}</option>`)
             ].join('');
+            brandSelect.value = prevVal;
         }
 
         if (viscositySelect && Array.isArray(filters.viscosities)) {
+            const prevVal = viscositySelect.value;
             viscositySelect.innerHTML = [
-                '<option value="">Любая вязкость</option>',
+                `<option value="">${escapeHtml(t('catalog.allVisc'))}</option>`,
                 ...filters.viscosities.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`)
             ].join('');
+            if (prevVal) {
+                const hasPrev = Array.from(viscositySelect.options).some((o) => o.value === prevVal);
+                if (!hasPrev) {
+                    const extra = document.createElement('option');
+                    extra.value = prevVal;
+                    extra.textContent = prevVal;
+                    viscositySelect.appendChild(extra);
+                }
+                viscositySelect.value = prevVal;
+            }
         }
     }
 
@@ -513,74 +1463,76 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderCatalogCards(items) {
         if (!catalogGrid) return;
         if (!items || items.length === 0) {
-            catalogGrid.innerHTML =
-                '<div class="catalog-empty">По выбранным параметрам товары не найдены. Попробуйте сбросить фильтры или оставьте заявку на индивидуальный подбор ниже.</div>';
+            catalogGrid.innerHTML = `<div class="catalog-empty">${escapeHtml(t('catalog.empty'))}</div>`;
             return;
         }
 
+        const curr = t('currency.label');
+
         catalogGrid.innerHTML = items
-            .map((product) => {
-                const activeVariant = getActiveVariant(product);
-                const imgUrl = resolveMediaUrl(product.primaryImage?.thumbUrl || product.primaryImage?.url);
-                const variantInStock = activeVariant ? activeVariant.inStock : product.inStock;
+            .map((rawProduct) => {
+                const product = localizeProduct(rawProduct);
+                const activeVariant = getActiveVariant(rawProduct);
+                const imgUrl = resolveMediaUrl(rawProduct.primaryImage?.thumbUrl || rawProduct.primaryImage?.url);
+                const variantInStock = activeVariant ? activeVariant.inStock : rawProduct.inStock;
 
                 let discountBadge = '';
                 if (activeVariant && activeVariant.oldPrice && activeVariant.oldPrice > activeVariant.price) {
                     const pct = activeVariant.discountPercent
                         ? `-${Math.round(activeVariant.discountPercent)}%`
-                        : 'Скидка';
+                        : t('catalog.discount');
                     discountBadge = `<span class="catalog-discount-badge">${escapeHtml(pct)}</span>`;
                 }
 
                 const specsParts = [
-                    product.specifications?.api,
-                    product.specifications?.acea,
-                    product.specifications?.approvals
+                    rawProduct.specifications?.api,
+                    rawProduct.specifications?.acea,
+                    rawProduct.specifications?.approvals
                 ].filter(Boolean);
 
-                const variantsHtml = (product.variants || [])
+                const variantsHtml = (rawProduct.variants || [])
                     .map(
                         (v) => `
                         <button
                             type="button"
                             class="variant-pill ${activeVariant?.id === v.id ? 'active' : ''} ${!v.inStock ? 'unavailable' : ''}"
                             data-action="select-variant"
-                            data-product-id="${escapeHtml(product.id)}"
+                            data-product-id="${escapeHtml(rawProduct.id)}"
                             data-variant-id="${escapeHtml(v.id)}"
-                        >${escapeHtml(v.volume)}</button>
+                        >${escapeHtml(formatVolume(v.volume))}</button>
                     `
                     )
                     .join('');
 
                 return `
-                    <article class="catalog-card" data-product-card="${escapeHtml(product.id)}">
-                        <div class="catalog-card-media" data-action="open-modal" data-product-id="${escapeHtml(product.id)}">
+                    <article class="catalog-card" data-product-card="${escapeHtml(rawProduct.id)}">
+                        <div class="catalog-card-media" data-action="open-modal" data-product-id="${escapeHtml(rawProduct.id)}">
                             <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(product.name)}" loading="lazy">
                             <div class="catalog-badges-top">
                                 ${discountBadge}
                                 <span class="catalog-stock-badge ${variantInStock ? 'in-stock' : 'out-stock'}">
-                                    ${variantInStock ? 'В наличии' : 'Нет в наличии'}
+                                    ${escapeHtml(variantInStock ? t('catalog.inStockBadge') : t('catalog.outStockBadge'))}
                                 </span>
                             </div>
                         </div>
 
                         <div class="catalog-card-body">
                             <div class="catalog-meta-line">
-                                <span>${escapeHtml(product.brand?.name || '')}</span>
-                                ${product.viscosity ? `<span class="catalog-viscosity-tag">${escapeHtml(product.viscosity)}</span>` : ''}
+                                <span>${escapeHtml(rawProduct.brand?.name || '')}</span>
+                                ${rawProduct.viscosity ? `<span class="catalog-viscosity-tag">${escapeHtml(rawProduct.viscosity)}</span>` : ''}
                             </div>
 
-                            <h3 class="catalog-card-title" data-action="open-modal" data-product-id="${escapeHtml(product.id)}">
+                            <h3 class="catalog-card-title" data-action="open-modal" data-product-id="${escapeHtml(rawProduct.id)}">
                                 ${escapeHtml(product.name)}
                             </h3>
 
                             ${specsParts.length > 0 ? `<div class="catalog-specs-line">${escapeHtml(specsParts.join(' · '))}</div>` : ''}
 
                             ${
-                                product.variants?.length > 0
+                                rawProduct.variants?.length > 0
                                     ? `
                                 <div class="catalog-variants-wrap">
-                                    <span class="catalog-variants-label">Выберите фасовку:</span>
+                                    <span class="catalog-variants-label">${escapeHtml(t('catalog.selectPack'))}</span>
                                     <div class="catalog-variant-pills">${variantsHtml}</div>
                                 </div>
                             `
@@ -591,20 +1543,20 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <div class="catalog-price-box">
                                     ${
                                         activeVariant?.oldPrice
-                                            ? `<span class="catalog-old-price">${escapeHtml(activeVariant.oldPrice)} сомони</span>`
+                                            ? `<span class="catalog-old-price">${escapeHtml(activeVariant.oldPrice)} ${escapeHtml(curr)}</span>`
                                             : ''
                                     }
                                     <span class="catalog-current-price">
-                                        ${activeVariant ? escapeHtml(activeVariant.price) : '—'} <small>сомони</small>
+                                        ${activeVariant ? escapeHtml(activeVariant.price) : '—'} <small>${escapeHtml(curr)}</small>
                                     </span>
                                 </div>
                                 <button
                                     type="button"
                                     class="btn btn-carbon catalog-add-btn"
                                     data-action="add-to-lead"
-                                    data-product-id="${escapeHtml(product.id)}"
+                                    data-product-id="${escapeHtml(rawProduct.id)}"
                                 >
-                                    В заявку
+                                    ${escapeHtml(t('catalog.addBtn'))}
                                 </button>
                             </div>
                         </div>
@@ -614,9 +1566,17 @@ document.addEventListener('DOMContentLoaded', () => {
             .join('');
     }
 
-    let heroStockBadgeUpdated = false;
+    let totalInStockCount = 0;
     const heroStockBadge = document.getElementById('hero-live-stock-count');
     const heroSaeGrid = document.getElementById('hero-sae-grid');
+
+    function renderHeroStockPill() {
+        if (!heroStockBadge) return;
+        heroStockBadge.textContent =
+            totalInStockCount > 0
+                ? t('hero.inStockCount', { n: totalInStockCount })
+                : t('hero.inStockFallback');
+    }
 
     function syncHeroSaeActiveState() {
         if (!heroSaeGrid) return;
@@ -640,27 +1600,36 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!res.ok) throw new Error('Catalog error');
             const data = await res.json();
 
-            populateFilterControls(data.filters);
-            catalogItemsCache = data.items || [];
-
-            if (!heroStockBadgeUpdated && heroStockBadge && catalogItemsCache.length > 0) {
-                heroStockBadgeUpdated = true;
-                const inStockCount = catalogItemsCache.filter((item) => item.inStock).length;
-                heroStockBadge.textContent = `${inStockCount} поз. в наличии`;
+            if (!catalogFiltersCache && data.filters) {
+                catalogFiltersCache = data.filters;
+                renderFilterControls();
             }
+
+            catalogItemsCache = data.items || [];
+            catalogLoadedOk = true;
+
+            if (totalInStockCount === 0 && catalogItemsCache.length > 0) {
+                totalInStockCount = catalogItemsCache.filter((item) => item.inStock).length;
+            }
+            renderHeroStockPill();
 
             syncHeroSaeActiveState();
             renderCatalogCards(catalogItemsCache);
+            renderConfigurator();
         } catch {
-            catalogGrid.innerHTML =
-                '<div class="catalog-empty">Каталог обновляется. Вы можете оставить заявку на подбор продукции в форме ниже или позвонить нам напрямую.</div>';
+            catalogLoadedOk = false;
+            catalogGrid.innerHTML = `<div class="catalog-empty">${escapeHtml(t('catalog.offline'))}</div>`;
         }
     }
 
     heroSaeGrid?.addEventListener('click', (e) => {
-        const btn = e.target.closest('.spec-sae-btn');
+        const btn = e.target.closest('button.spec-sae-btn');
         if (!btn) return;
         const saeValue = btn.getAttribute('data-sae') || '';
+        if (CONFIG_PROFILES[saeValue]) {
+            cfgState.visc = saeValue;
+            renderConfigurator();
+        }
         if (viscositySelect) {
             const optionExists = Array.from(viscositySelect.options).some((opt) => opt.value === saeValue);
             if (!optionExists && saeValue) {
@@ -672,7 +1641,7 @@ document.addEventListener('DOMContentLoaded', () => {
             viscositySelect.value = viscositySelect.value === saeValue ? '' : saeValue;
             loadCatalog();
         }
-        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('warehouse-configurator')?.scrollIntoView({ behavior: 'smooth' });
     });
 
     let searchDebounce;
@@ -684,7 +1653,6 @@ document.addEventListener('DOMContentLoaded', () => {
     viscositySelect?.addEventListener('change', loadCatalog);
     inStockCheckbox?.addEventListener('change', loadCatalog);
 
-    // Делегирование кликов внутри каталога
     catalogGrid?.addEventListener('click', (e) => {
         const target = e.target.closest('[data-action]');
         if (!target) return;
@@ -701,13 +1669,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } else if (action === 'add-to-lead') {
             const variant = getActiveVariant(product);
-            addProductToLead(product, variant);
+            addProductToLead(product, variant, 1);
             target.classList.add('added');
-            const origText = target.textContent;
-            target.textContent = 'Добавлено ✓';
+            target.textContent = t('catalog.addedBtn');
             setTimeout(() => {
                 target.classList.remove('added');
-                target.textContent = origText;
+                target.textContent = t('catalog.addBtn');
             }, 1200);
         } else if (action === 'open-modal') {
             openProductModal(product);
@@ -715,7 +1682,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ---------------------------------------------------------
-    // 2.3. Модальное окно подробностей товара (WAI-ARIA Focus Trap + Escape)
+    // 2.3. Модальное окно подробностей товара
     // ---------------------------------------------------------
     const productModal = document.getElementById('product-modal');
     const productModalBody = document.getElementById('product-modal-body');
@@ -725,6 +1692,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeProductModal() {
         if (!productModal || productModal.hidden) return;
         productModal.hidden = true;
+        openModalProductId = null;
         document.body.style.overflow = '';
         if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
             lastModalTrigger.focus();
@@ -769,26 +1737,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    function openProductModal(product) {
+    function openProductModal(rawProduct, preserveTrigger = false) {
         if (!productModal || !productModalBody) return;
-        const activeVariant = getActiveVariant(product);
-        const images = product.images?.length
-            ? product.images
-            : product.primaryImage
-              ? [product.primaryImage]
+        openModalProductId = rawProduct.id;
+        const product = localizeProduct(rawProduct);
+        const activeVariant = getActiveVariant(rawProduct);
+        const curr = t('currency.label');
+        const images = rawProduct.images?.length
+            ? rawProduct.images
+            : rawProduct.primaryImage
+              ? [rawProduct.primaryImage]
               : [];
         const mainImgUrl = resolveMediaUrl(images[0]?.url);
 
         const specs = [
-            product.specifications?.api ? `<div><strong>API:</strong> ${escapeHtml(product.specifications.api)}</div>` : '',
-            product.specifications?.acea ? `<div><strong>ACEA:</strong> ${escapeHtml(product.specifications.acea)}</div>` : '',
-            product.specifications?.approvals ? `<div><strong>Допуски:</strong> ${escapeHtml(product.specifications.approvals)}</div>` : ''
+            rawProduct.specifications?.api ? `<div><strong>API:</strong> ${escapeHtml(rawProduct.specifications.api)}</div>` : '',
+            rawProduct.specifications?.acea ? `<div><strong>ACEA:</strong> ${escapeHtml(rawProduct.specifications.acea)}</div>` : '',
+            rawProduct.specifications?.approvals
+                ? `<div><strong>${escapeHtml(t('modal.approvals'))}</strong> ${escapeHtml(rawProduct.specifications.approvals)}</div>`
+                : ''
         ].filter(Boolean);
 
         const carsHtml =
             Array.isArray(product.suitableFor) && product.suitableFor.length > 0
                 ? `<div style="margin-top:14px;">
-                    <strong style="font-size:13px;">Подходит для техники и авто:</strong>
+                    <strong style="font-size:13px;">${escapeHtml(t('modal.suitableFor'))}</strong>
                     <div class="catalog-car-tags">
                         ${product.suitableFor.map((c) => `<span class="catalog-car-tag">${escapeHtml(c)}</span>`).join('')}
                     </div>
@@ -810,26 +1783,26 @@ document.addEventListener('DOMContentLoaded', () => {
         productModalBody.innerHTML = `
             <div class="catalog-modal-layout">
                 <div>
-                    <img id="modal-main-img" src="${escapeHtml(mainImgUrl)}" alt="${escapeHtml(product.name)}" style="width:100%;border-radius:6px;border:1px solid rgba(3,23,36,0.12);">
+                    <img id="modal-main-img" src="${escapeHtml(mainImgUrl)}" alt="${escapeHtml(product.name)}" style="width:100%;border-radius:6px;border:1px solid #dce2ea;">
                     ${thumbsHtml}
                 </div>
                 <div>
                     <div class="catalog-meta-line" style="margin-bottom:8px;">
-                        <span>${escapeHtml(product.brand?.name || '')}</span>
-                        ${product.viscosity ? `<span class="catalog-viscosity-tag">${escapeHtml(product.viscosity)}</span>` : ''}
+                        <span>${escapeHtml(rawProduct.brand?.name || '')}</span>
+                        ${rawProduct.viscosity ? `<span class="catalog-viscosity-tag">${escapeHtml(rawProduct.viscosity)}</span>` : ''}
                     </div>
-                    <h3 id="product-modal-title" style="font-size:28px;margin-bottom:12px;color:var(--c-navy-deep);">${escapeHtml(product.name)}</h3>
-                    <p style="font-size:15px;color:var(--text-dark);margin-bottom:16px;">${escapeHtml(product.description || '')}</p>
-                    ${specs.length > 0 ? `<div style="font-size:14px;color:var(--text-muted);display:grid;gap:4px;">${specs.join('')}</div>` : ''}
+                    <h3 id="product-modal-title" style="font-size:24px;margin-bottom:12px;color:#0f172a;">${escapeHtml(product.name)}</h3>
+                    <p style="font-size:15px;color:#334155;margin-bottom:16px;">${escapeHtml(product.description || '')}</p>
+                    ${specs.length > 0 ? `<div style="font-size:14px;color:#475569;display:grid;gap:4px;">${specs.join('')}</div>` : ''}
                     ${carsHtml}
-                    <div style="margin-top:22px;padding-top:16px;border-top:1px solid rgba(3,23,36,0.1);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                    <div style="margin-top:22px;padding-top:16px;border-top:1px solid #dce2ea;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                         <div class="catalog-price-box">
-                            ${activeVariant?.oldPrice ? `<span class="catalog-old-price">${escapeHtml(activeVariant.oldPrice)} сомони</span>` : ''}
+                            ${activeVariant?.oldPrice ? `<span class="catalog-old-price">${escapeHtml(activeVariant.oldPrice)} ${escapeHtml(curr)}</span>` : ''}
                             <span class="catalog-current-price">
-                                ${activeVariant ? `${escapeHtml(activeVariant.price)} <small>сомони (${escapeHtml(activeVariant.volume)})</small>` : ''}
+                                ${activeVariant ? `${escapeHtml(activeVariant.price)} <small>${escapeHtml(curr)} (${escapeHtml(formatVolume(activeVariant.volume))})</small>` : ''}
                             </span>
                         </div>
-                        <button type="button" class="btn btn-carbon btn-sm" id="modal-add-lead-btn">Добавить в заявку</button>
+                        <button type="button" class="btn btn-amber btn-sm" id="modal-add-lead-btn">${escapeHtml(t('modal.addBtn'))}</button>
                     </div>
                 </div>
             </div>
@@ -839,25 +1812,27 @@ document.addEventListener('DOMContentLoaded', () => {
             thumb.addEventListener('click', () => {
                 const mainImg = document.getElementById('modal-main-img');
                 if (mainImg) mainImg.setAttribute('src', thumb.getAttribute('data-full-src') || '');
-                productModalBody.querySelectorAll('.catalog-modal-thumbs img').forEach((t) => t.classList.remove('active'));
+                productModalBody.querySelectorAll('.catalog-modal-thumbs img').forEach((elThumb) => elThumb.classList.remove('active'));
                 thumb.classList.add('active');
             });
         });
 
         document.getElementById('modal-add-lead-btn')?.addEventListener('click', () => {
-            addProductToLead(product, activeVariant);
+            addProductToLead(rawProduct, activeVariant, 1);
             closeProductModal();
             document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
         });
 
-        lastModalTrigger = document.activeElement;
-        productModal.hidden = false;
-        document.body.style.overflow = 'hidden';
-        productModalClose?.focus();
+        if (!preserveTrigger) {
+            lastModalTrigger = document.activeElement;
+            productModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            productModalClose?.focus();
+        }
     }
 
     // ---------------------------------------------------------
-    // 2.4. Управление списком выбранных товаров и отправка в CRM + WhatsApp
+    // 2.4. Плавающий док спецификации и отправка в CRM + WhatsApp
     // ---------------------------------------------------------
     const selectedLeadBox = document.getElementById('selected-lead-box');
     const selectedLeadList = document.getElementById('selected-lead-list');
@@ -865,34 +1840,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearSelectedBtn = document.getElementById('clear-selected-btn');
     const floatingLeadBar = document.getElementById('floating-lead-bar');
     const floatingLeadSummary = document.getElementById('floating-lead-summary');
+    const floatingLeadCount = document.getElementById('floating-lead-count');
 
-    function addProductToLead(product, variant) {
+    function addProductToLead(product, variant, addQty = 1) {
+        const safeQty = Math.max(1, Number(addQty) || 1);
+        const isSyntheticId = String(product.id || '').startsWith('cfg-');
         const key = `${product.id}:${variant?.id || 'default'}`;
         const existing = selectedLeadItems.find((i) => i.key === key);
         if (existing) {
-            existing.quantity += 1;
+            existing.quantity += safeQty;
         } else {
             selectedLeadItems.push({
                 key,
-                productId: product.id,
-                variantId: variant?.id || undefined,
+                slug: product.slug || '',
+                productId: isSyntheticId ? undefined : product.id,
+                variantId: isSyntheticId ? undefined : variant?.id || undefined,
                 productName: product.name,
                 volume: variant?.volume || '',
                 price: variant ? Number(variant.price) : 0,
-                quantity: 1
+                quantity: safeQty
             });
         }
-        persistSelectedItems();
+        persistSelectedItems(true);
     }
 
-    function renderSelectedLeadItems() {
+    function renderSelectedLeadItems(animateDock = false) {
         const totalQty = selectedLeadItems.reduce((acc, i) => acc + i.quantity, 0);
-        const totalSum = selectedLeadItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
+        const totalSum = Math.round(selectedLeadItems.reduce((acc, i) => acc + i.price * i.quantity, 0) * 100) / 100;
+        const curr = t('currency.label');
+        const pcs = t('unit.pcs');
 
         if (floatingLeadBar && floatingLeadSummary) {
             if (totalQty > 0) {
                 floatingLeadBar.hidden = false;
-                floatingLeadSummary.textContent = `В заявке: ${totalQty} шт. на сумму ${Math.round(totalSum * 100) / 100} сомони`;
+                if (floatingLeadCount) {
+                    floatingLeadCount.textContent = String(totalQty);
+                    if (animateDock && !prefersReducedMotion) {
+                        floatingLeadCount.classList.remove('bump');
+                        void floatingLeadCount.offsetWidth;
+                        floatingLeadCount.classList.add('bump');
+                        setTimeout(() => floatingLeadCount.classList.remove('bump'), 280);
+                    }
+                }
+                floatingLeadSummary.textContent = t('dock.summary', { qty: totalQty, sum: totalSum });
             } else {
                 floatingLeadBar.hidden = true;
             }
@@ -906,24 +1896,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         selectedLeadBox.hidden = false;
         selectedLeadList.innerHTML = selectedLeadItems
-            .map(
-                (item) => `
-                <div class="selected-lead-item">
+            .map((item) => {
+                const displayName =
+                    currentLang === 'en' && item.slug && PRODUCT_EN[item.slug]?.name
+                        ? PRODUCT_EN[item.slug].name
+                        : item.productName;
+                const displayVol = formatVolume(item.volume);
+                return `
+                <li class="selected-lead-item">
                     <div class="selected-lead-item-info">
-                        <strong>${escapeHtml(item.productName)}</strong>
-                        <span>${item.volume ? `${escapeHtml(item.volume)} · ` : ''}${escapeHtml(item.price)} сомони / шт.</span>
+                        <strong>${escapeHtml(displayName)}</strong>
+                        <span>${displayVol ? `${escapeHtml(displayVol)} · ` : ''}${escapeHtml(item.price)} ${escapeHtml(curr)} / ${escapeHtml(pcs)}</span>
                     </div>
                     <div class="selected-lead-controls">
                         <button type="button" class="qty-step-btn" data-qty-key="${escapeHtml(item.key)}" data-delta="-1">&minus;</button>
                         <strong>${escapeHtml(item.quantity)}</strong>
                         <button type="button" class="qty-step-btn" data-qty-key="${escapeHtml(item.key)}" data-delta="1">+</button>
                     </div>
-                </div>
-            `
-            )
+                </li>
+            `;
+            })
             .join('');
 
-        selectedLeadTotal.textContent = `Итого ориентировочно: ${Math.round(totalSum * 100) / 100} сомони`;
+        selectedLeadTotal.textContent = t('lead.approxTotal', { sum: totalSum });
     }
 
     selectedLeadList?.addEventListener('click', (e) => {
@@ -934,15 +1929,14 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedLeadItems = selectedLeadItems
             .map((item) => (item.key === key ? { ...item, quantity: item.quantity + delta } : item))
             .filter((item) => item.quantity > 0);
-        persistSelectedItems();
+        persistSelectedItems(true);
     });
 
     clearSelectedBtn?.addEventListener('click', () => {
         selectedLeadItems = [];
-        persistSelectedItems();
+        persistSelectedItems(false);
     });
 
-    // Отправка формы: сохранение в CRM (POST /api/leads + Telegram) + кнопка WhatsApp
     const leadForm = document.getElementById('lead-form');
     const submitBtn = document.getElementById('lead-submit-btn');
     const resultBox = document.getElementById('form-result-box');
@@ -960,7 +1954,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(leadForm);
             const getVal = (name) => (formData.get(name) || '').toString().trim();
 
-            const name = getVal('name') || 'Клиент с сайта';
+            const name = getVal('name') || (currentLang === 'en' ? 'Website Client' : 'Клиент с сайта');
             const company = getVal('company');
             const phone = getVal('phone');
             const email = getVal('email');
@@ -969,6 +1963,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const honeypot = getVal('website');
 
             const commentParts = [];
+            if (currentLang === 'en') commentParts.push('Lang: EN');
             if (company) commentParts.push(`Компания: ${company}`);
             if (email) commentParts.push(`Email: ${email}`);
             if (direction) commentParts.push(`Направление: ${direction}`);
@@ -977,34 +1972,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const itemsSnapshot = [...selectedLeadItems];
 
-            // Формируем готовое сообщение для кнопки WhatsApp
-            const waLines = [
-                'Заявка с сайта PRIMARY OIL L.L.C.',
-                '',
-                `Имя: ${name}`,
-                company ? `Компания: ${company}` : null,
-                `Телефон: ${phone}`,
-                email ? `Почта: ${email}` : null,
-                direction ? `Направление: ${direction}` : null
-            ].filter(Boolean);
+            const waLines =
+                currentLang === 'en'
+                    ? [
+                          'Quote Request — PRIMARY OIL L.L.C.',
+                          '',
+                          `Name: ${name}`,
+                          company ? `Company: ${company}` : null,
+                          `Phone: ${phone}`,
+                          email ? `Email: ${email}` : null,
+                          direction ? `Direction: ${direction}` : null
+                      ].filter(Boolean)
+                    : [
+                          'Заявка с сайта PRIMARY OIL L.L.C.',
+                          '',
+                          `Имя: ${name}`,
+                          company ? `Компания: ${company}` : null,
+                          `Телефон: ${phone}`,
+                          email ? `Почта: ${email}` : null,
+                          direction ? `Направление: ${direction}` : null
+                      ].filter(Boolean);
 
             if (itemsSnapshot.length > 0) {
-                waLines.push('', 'Выбранные товары:');
+                waLines.push('', currentLang === 'en' ? 'Selected items:' : 'Выбранные товары:');
                 itemsSnapshot.forEach((it) => {
+                    const vol = formatVolume(it.volume);
                     waLines.push(
-                        `- ${it.productName}${it.volume ? ` (${it.volume})` : ''} x ${it.quantity} шт. (${it.price} TJS)`
+                        `- ${it.productName}${vol ? ` (${vol})` : ''} x ${it.quantity} (${it.price} TJS)`
                     );
                 });
             }
             if (rawComment) {
-                waLines.push('', `Комментарий: ${rawComment}`);
+                waLines.push('', `${currentLang === 'en' ? 'Note' : 'Комментарий'}: ${rawComment}`);
             }
 
             const whatsappUrl = `https://wa.me/${crmWhatsappNumber}?text=${encodeURIComponent(waLines.join('\n'))}`;
 
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.textContent = 'Отправка заявки...';
+                submitBtn.textContent = t('form.submitting');
             }
             if (resultBox) {
                 resultBox.hidden = true;
@@ -1032,44 +2038,113 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
-                    throw new Error(data.error || 'Не удалось сохранить заявку');
+                    throw new Error(data.error || t('form.errorFallback'));
                 }
 
-                // Заявка сохранена в CRM и отправлена в Telegram
                 selectedLeadItems = [];
-                persistSelectedItems();
+                persistSelectedItems(false);
                 leadForm.reset();
 
                 if (resultBox && formStatus && whatsappBtn) {
                     resultBox.hidden = false;
-                    formStatus.textContent =
-                        data.message || 'Спасибо! Ваша заявка сохранена — менеджер свяжется с вами в ближайшее время.';
+                    formStatus.textContent = currentLang === 'en' ? t('form.success') : data.message || t('form.success');
                     whatsappBtn.setAttribute('href', whatsappUrl);
                     whatsappBtn.hidden = false;
                 }
             } catch (err) {
-                // Если сервер временно выключен — всё равно даём клиенту отправить заявку в WhatsApp
                 if (resultBox && formStatus && whatsappBtn) {
                     resultBox.hidden = false;
                     resultBox.classList.add('is-error');
                     formStatus.textContent =
-                        err instanceof Error && err.message
-                            ? `${err.message}. Вы также можете сразу отправить готовую заявку в WhatsApp:`
-                            : 'Связь с сервером недоступна. Нажмите кнопку ниже, чтобы отправить готовую заявку в WhatsApp:';
+                        err instanceof Error && err.message && currentLang === 'ru'
+                            ? t('form.errorWithWa', { msg: err.message })
+                            : t('form.errorFallback');
                     whatsappBtn.setAttribute('href', whatsappUrl);
                     whatsappBtn.hidden = false;
                 }
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Отправить заявку';
+                    submitBtn.textContent = t('form.submit');
                 }
             }
         });
     }
 
+    // =========================================================
+    // 3. Применение выбранного языка ко всей странице
+    // =========================================================
+    function applyLanguage(lang, persist = true) {
+        currentLang = lang === 'en' ? 'en' : 'ru';
+        document.documentElement.lang = currentLang;
+        document.title = t('meta.title');
+        document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.desc'));
+
+        if (persist) {
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+            } catch {
+                // ignore storage errors
+            }
+        }
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+            const active = btn.getAttribute('data-lang-btn') === currentLang;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (key) el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (key) el.setAttribute('placeholder', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-aria');
+            if (key) el.setAttribute('aria-label', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-alt');
+            if (key) el.setAttribute('alt', t(key));
+        });
+
+        applySiteContent();
+        renderHeroStockPill();
+        renderFilterControls();
+        if (catalogLoadedOk) {
+            renderCatalogCards(catalogItemsCache);
+        }
+        renderConfigurator();
+        renderSelectedLeadItems(false);
+
+        if (openModalProductId && productModal && !productModal.hidden) {
+            const openProd = catalogItemsCache.find((p) => p.id === openModalProductId);
+            if (openProd) openProductModal(openProd, true);
+        }
+
+        requestAnimationFrame(() => {
+            updateSegGlider(viscTrackEl);
+            updateSegGlider(packTrackEl);
+        });
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const nextLang = btn.getAttribute('data-lang-btn') || 'ru';
+            if (nextLang !== currentLang) {
+                applyLanguage(nextLang, true);
+            }
+        });
+    });
+
     // Инициализация при открытии страницы
-    renderSelectedLeadItems();
+    applyLanguage(currentLang, false);
     loadSiteContent();
     loadCatalog();
 });
