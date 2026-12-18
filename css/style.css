@@ -1053,6 +1053,378 @@ h2 {
 .catalog-add-btn.added { background: var(--c-ok); border-color: var(--c-ok); }
 
 /* =========================================================
+   Company Profile & Intended Use of Products (Compliance)
+   ========================================================= */
+.profile-section {
+  background: var(--c-paper);
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.profile-section-head {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.profile-doc-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-amber-hover);
+  margin-bottom: 6px;
+}
+
+.profile-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.82fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.profile-block {
+  background: var(--c-paper);
+}
+
+.profile-block h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.profile-block > p {
+  font-size: 15px;
+  color: var(--c-muted);
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+.profile-block > p + p {
+  margin-top: 10px;
+}
+
+.profile-pillars-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--c-rule);
+  border: 1px solid var(--c-rule);
+}
+
+.profile-pillar {
+  background: var(--c-stone);
+  padding: 20px 18px;
+}
+
+.profile-pillar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.profile-pillar p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+.profile-credentials {
+  background: var(--c-stone);
+  border: 1px solid var(--c-rule);
+  padding: 24px;
+}
+
+.profile-dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.profile-dl > div {
+  padding-top: 11px;
+  border-top: 1px solid var(--c-rule);
+}
+
+.profile-dl > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.profile-dl dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+.profile-dl dd {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-ink);
+  line-height: 1.45;
+}
+
+.profile-email-link {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--c-amber-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.profile-experience-band {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--c-rule);
+}
+
+.profile-exp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.profile-exp-head h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.profile-exp-head p {
+  max-width: 52ch;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.profile-exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--c-rule);
+  border: 1px solid var(--c-rule);
+}
+
+.profile-exp-card {
+  background: var(--c-paper);
+  padding: 22px 20px;
+}
+
+.profile-exp-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-amber-hover);
+}
+
+.profile-exp-card h4 {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.profile-exp-card p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+/* Intended Use of Products (Italmatch Chemicals POLARTECH) */
+.intended-use-section {
+  background: var(--c-carbon);
+  color: #ffffff;
+  border-bottom: 1px solid var(--c-rule-dark);
+}
+
+.intended-use-sheet {
+  border: 1px solid var(--c-rule-dark);
+  background: var(--c-carbon-2);
+  padding: 36px;
+}
+
+.intended-use-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--c-rule-dark);
+}
+
+.intended-use-header h2 {
+  color: #ffffff;
+}
+
+.intended-use-header .profile-doc-tag {
+  color: #eab349;
+}
+
+.iu-total-badge {
+  background: var(--c-carbon);
+  border: 1px solid rgba(201, 138, 24, 0.5);
+  padding: 12px 18px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.iu-total-badge span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-muted-light);
+}
+
+.iu-total-badge strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #eab349;
+  font-variant-numeric: tabular-nums;
+}
+
+.intended-use-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.iu-intro {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 18px;
+}
+
+.iu-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--c-rule-dark);
+  background: var(--c-carbon);
+  font-size: 14px;
+}
+
+.iu-table th,
+.iu-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--c-rule-dark);
+  text-align: left;
+  vertical-align: top;
+}
+
+.iu-table thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-muted-light);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.iu-table tbody td {
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.45;
+}
+
+.iu-table tbody td strong {
+  font-family: var(--font-mono);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.iu-qty-cell {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #eab349 !important;
+}
+
+.iu-table tfoot td {
+  background: rgba(201, 138, 24, 0.12);
+  border-bottom: 0;
+  color: #ffffff;
+}
+
+.iu-details-col {
+  display: grid;
+  gap: 18px;
+}
+
+.iu-detail-item {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--c-rule-dark);
+}
+
+.iu-detail-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.iu-detail-item h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.iu-detail-item p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.served-sectors-box {
+  margin-top: 16px;
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule);
+  padding: 18px 20px;
+}
+
+.served-sectors-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-muted);
+  margin-bottom: 10px;
+}
+
+.served-sectors-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.served-sectors-list li {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-ink);
+  padding-left: 12px;
+  position: relative;
+}
+
+.served-sectors-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  background: var(--c-amber);
+}
+
+/* =========================================================
    Editorial Dossier (Warehouse Photo + Mercedes-Benz + 4 Directions)
    ========================================================= */
 .dossier-section {
@@ -1445,7 +1817,9 @@ h2 {
 @media (max-width: 1024px) {
   .nav-menu, .header-phone { display: none; }
   .burger-menu { display: block; }
-  .dossier-grid, .directory-layout, .closing-grid { grid-template-columns: 1fr; }
+  .dossier-grid, .directory-layout, .closing-grid, .profile-main-grid, .intended-use-grid { grid-template-columns: 1fr; }
+  .profile-pillars-grid, .profile-exp-grid { grid-template-columns: 1fr; }
+  .profile-exp-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .catalog-grid, .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-filters-row { grid-template-columns: 1fr 1fr; }
   .tabs-bar { flex-direction: row; flex-wrap: wrap; border-top: 0; gap: 6px; }
@@ -1457,9 +1831,12 @@ h2 {
   .section { padding: 52px 0; }
   .header-cta { display: none; }
   .hero-scrim { background: rgba(17, 20, 24, 0.82); }
-  .section-head-simple { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .calc-selectors, .calc-summary, .cta-form-card, .catalog-modal-card { padding: 20px; }
-  .seg-track, .seg-track-pack { grid-template-columns: repeat(2, 1fr); }
+  .section-head-simple, .intended-use-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .iu-total-badge { width: 100%; text-align: left; }
+  .calc-selectors, .calc-summary, .cta-form-card, .catalog-modal-card, .intended-use-sheet, .profile-credentials { padding: 20px; }
+  .iu-table th, .iu-table td { padding: 10px; font-size: 13px; }
+  .seg-track, .seg-track-pack, .served-sectors-list { grid-template-columns: repeat(2, 1fr); }
+  .served-sectors-list { grid-template-columns: 1fr; }
   .catalog-grid, .market-grid, .brand-strip, .contact-strip, .footer-layout, .form-grid, .catalog-filters-row, .catalog-modal-layout { grid-template-columns: 1fr; }
   .direction-row { flex-direction: column; gap: 8px; }
   .direction-action { margin-top: 0; }

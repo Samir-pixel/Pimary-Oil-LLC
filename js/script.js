@@ -14,14 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
             'header.closeMenu': 'Закрыть меню',
             'nav.mainAria': 'Основная навигация',
             'nav.mobileAria': 'Мобильная навигация',
+            'nav.profile': 'Профиль компании',
+            'nav.intendedUse': 'Intended Use',
             'nav.catalog': 'Каталог',
             'nav.calculator': 'Калькулятор тары',
-            'nav.standards': 'Стандарты и сферы',
+            'nav.standards': 'Отрасли и стандарты',
             'nav.assortment': 'Ассортимент',
             'nav.contacts': 'Контакты',
+            'mobile.profile': 'Профиль компании (Company Profile)',
+            'mobile.intendedUse': 'Назначение продукции (Intended Use)',
             'mobile.catalog': 'Каталог склада',
             'mobile.calculator': 'Калькулятор вязкости и тары',
-            'mobile.standards': 'Стандарты и сферы',
+            'mobile.standards': 'Промышленные отрасли и стандарты',
             'mobile.assortment': 'Ассортиментная матрица',
             'mobile.about': 'О компании',
             'mobile.contacts': 'Склады и контакты',
@@ -29,7 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             'hero.kicker': 'ҶДММ «Равғанҳои Хушсифат» · Душанбе, ул. Дж. Расулова, 45',
             'hero.defaultTitle': 'Импорт и дистрибуция смазочных материалов и спецхимии в Таджикистане',
-            'hero.defaultSubtitle': 'Местный импортёр и поставщик индустриальных и моторных масел, специальных смазочных материалов, химических присадок и фильтров. Прямые поставки от канистры до партий в бочках 200 л со склада 1 000 м² в Душанбе.',
+            'hero.defaultSubtitle': 'Местный импортёр и B2B-поставщик индустриальных и моторных масел, специальных смазочных материалов, химических присадок и фильтров. Прямые поставки от канистры до партий в бочках 200 л со склада 1 000 м² в Душанбе.',
+            'hero.ctaProfile': 'Профиль компании',
             'hero.ctaCatalog': 'Открыть каталог',
             'hero.ctaCalc': 'Калькулятор партии',
             'hero.railLabel': 'Быстрый подбор по SAE / ISO',
@@ -81,26 +86,91 @@ document.addEventListener('DOMContentLoaded', () => {
             'unit.pcs': 'шт.',
             'unit.liters': 'л',
 
+            'profile.kicker': 'Корпоративный и промышленный профиль',
+            'profile.title': 'Company Profile — PRIMARY OIL L.L.C.',
+            'profile.lead': 'Основана в 2005 году в Республике Таджикистан. Местный импортёр и B2B-поставщик индустриальных масел, специальных смазочных материалов и химических присадок.',
+            'profile.coreTitle': 'Основная деятельность и работа с промышленными предприятиями Таджикистана',
+            'profile.coreP1': 'PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») — частная торгово-дистрибьюторская компания, основанная в 2005 году в Республике Таджикистан. Располагая собственным крытым складом площадью 1 000 м² в г. Душанбе (ул. Дж. Расулова, 45) и штатом из 18 специалистов, компания выступает местным импортёром, складским дистрибьютором и поставщиком индустриальных и автомобильных смазочных материалов, специальных смазок, химических присадок и систем фильтрации по всей территории страны.',
+            'profile.coreP2': 'Ключевое направление деятельности компании — системное B2B-обеспечение промышленных предприятий Республики Таджикистан, включая горнодобывающие и обогатительные комплексы, металлургические и металлообрабатывающие производства, механические цеха, предприятия химической промышленности и стройматериалов, производственные линии, агрокомплексы и парки тяжёлой техники:',
+            'profile.pillar1Title': 'Индустриальные масла (бочки 200 л и партии)',
+            'profile.pillar1Text': 'Противоизносные гидравлические масла (HLP / HVLP, ISO VG 32–68), индустриальные редукторные масла (CLP 150–320), компрессорные и циркуляционные масла, а также масляные и водосмешиваемые СОЖ для металлорежущих станков, прессов, прокатных и технологических линий.',
+            'profile.pillar2Title': 'Специальные смазочные материалы',
+            'profile.pillar2Text': 'Высоконагруженные литиево-комплексные и молибденовые (MoS2) смазки EP-2 / EP-3, высокотемпературные полимочевинные и водостойкие составы, а также дизельные масла UHPD для карьерных самосвалов, буровых установок, дробильно-размольных комплексов и промышленных узлов трения.',
+            'profile.pillar3Title': 'Химические присадки и специальная химия',
+            'profile.pillar3Text': 'Промышленные пакеты присадок и функциональные компоненты для СОЖ и смазочных материалов — эмульгаторы, ингибиторы коррозии чёрных и цветных металлов, смазывающие и противозадирные / противоизносные (EP/AW) присадки в промышленной бочковой таре строго по техническим спецификациям производителей.',
+            'profile.credTitle': 'Реквизиты и документы компании',
+            'profile.dtLegal': 'Юридическое лицо',
+            'profile.dtEst': 'Год основания',
+            'profile.ddEst': '2005 · Республика Таджикистан',
+            'profile.dtAddr': 'Юридический адрес и склад',
+            'profile.ddAddr': 'Республика Таджикистан, г. Душанбе, ул. Дж. Расулова, 45',
+            'profile.dtFacility': 'Складская инфраструктура',
+            'profile.ddFacility': 'Крытый склад 1 000 м² (бочковая и канистровая тара) · 18 сотрудников · поставки по всему Таджикистану',
+            'profile.dtEmail': 'Единый официальный email',
+            'profile.dtPhone': 'Телефоны',
+            'profile.dtDocs': 'Пакет документов компании',
+            'profile.ddDocs': 'Свидетельство о государственной регистрации в Республике Таджикистан, актуальный Company Profile, официальный RFQ и подписанное письмо о конечном использовании на фирменном бланке.',
+            'profile.expTitle': 'Опыт работы, портфель брендов и промышленные поставки',
+            'profile.expLead': 'Непрерывно работая на рынке смазочных материалов и специальной химии Таджикистана с 2005 года, PRIMARY OIL L.L.C. сочетает дистрибуцию международных брендов с прямыми промышленными поставками.',
+            'profile.expBrandLabel': 'Международные бренды смазочных материалов',
+            'profile.expBrandTitle': 'Mobil 1 · Liqui Moly · Motul · North Sea Lubricants',
+            'profile.expBrandText': 'Многолетний опыт коммерческих поставок оригинальных синтетических и индустриальных масел по Таджикистану наряду с продукцией ALCO Filters и маслораздаточным оборудованием RAASM и SAMOA Industrial. Точные периоды сотрудничества по каждому бренду зафиксированы в корпоративной договорной документации.',
+            'profile.expMbLabel': 'Подтверждённый дилерский опыт · 2018–2023',
+            'profile.expMbTitle': 'Официальный сервисный центр Mercedes-Benz (2018–2023)',
+            'profile.expMbText': 'Пятилетний подтверждённый опыт поставок оригинальных масел и технических жидкостей для авторизованного сервисного центра Mercedes-Benz в Душанбе по допускам MB-Approval 229.5, 229.51 и 236.14 с прослеживаемостью партий.',
+            'profile.expIndLabel': 'Промышленные потребители · с 2005 года',
+            'profile.expIndTitle': 'Промпредприятия, горнодобыча и металлообработка',
+            'profile.expIndText': 'Прямые поставки бочковых партий индустриальных масел, специальных смазок и химических компонентов промышленным предприятиям Таджикистана: горнорудным и обогатительным участкам, металлургическим и механическим цехам, химическим и строительным производствам.',
+
+            'iu.kicker': 'Раскрытие информации для производителя · Italmatch Chemicals',
+            'iu.title': 'Intended Use of Products — Назначение продукции POLARTECH',
+            'iu.totalBadgeLabel': 'Объём закупаемой партии',
+            'iu.totalBadgeVal': 'Всего — 80 бочек',
+            'iu.intro': 'PRIMARY OIL L.L.C. приобретает оригинальную продукцию Italmatch Chemicals линейки POLARTECH для поставок и гражданского промышленного применения на территории Республики Таджикистан:',
+            'iu.thProduct': 'Наименование продукта',
+            'iu.thQty': 'Количество',
+            'iu.thPurpose': 'Промышленное назначение',
+            'iu.qty8121': '64 бочки',
+            'iu.func8121': 'Пакет эмульгатора и ингибитора коррозии для водосмешиваемых и полусинтетических смазочно-охлаждающих жидкостей (СОЖ)',
+            'iu.qty8310': '16 бочек',
+            'iu.func8310': 'Специальная промышленная присадка для металлообработки и технических жидкостей согласно спецификации Italmatch Chemicals',
+            'iu.totalRowLabel': 'Всего',
+            'iu.qtyTotal': '80 бочек',
+            'iu.totalWeightNote': 'Ориентировочно ~16 000 кг нетто (в зависимости от подтверждённого веса нетто бочки)',
+            'iu.roleTitle': 'Статус PRIMARY OIL L.L.C. и фактические конечные потребители',
+            'iu.roleText': 'PRIMARY OIL L.L.C. не осуществляет собственного химического синтеза и не использует данные продукты во внутренних производственных процессах. PRIMARY OIL L.L.C. выступает местным импортёром, коммерческим покупателем и поставщиком в Республике Таджикистан (приёмка и хранение заводских бочек осуществляются на складе 1 000 м² по адресу: г. Душанбе, ул. Дж. Расулова, 45), а фактическое конечное применение осуществляется промышленными потребителями — металлургическими, машиностроительными, металлообрабатывающими цехами и производственными предприятиями Таджикистана.',
+            'iu.taskTitle': 'Конкретные промышленные задачи и область применения',
+            'iu.taskText': 'Продукция приобретается для задач промышленной металлообработки и эксплуатации станочного оборудования на предприятиях Таджикистана: приготовления и обслуживания водосмешиваемых и полусинтетических СОЖ, стабилизации эмульсий, защиты чёрных и конструкционных металлов от коррозии и снижения износа при операциях резания, шлифования, штамповки и формования металла в строгом соответствии с техническими регламентами Italmatch Chemicals.',
+            'iu.verifTitle': 'Подтверждение конечного использования и документация',
+            'iu.verifText': 'На данном этапе PRIMARY OIL L.L.C. предоставляет свидетельство о государственной регистрации, обновлённый Company Profile, официальный запрос котировки (RFQ) и письменное подтверждение назначения продукции на фирменном бланке за подписью уполномоченного представителя (единый контактный адрес: lubricants.tj@gmail.com). При запросе дополнительной информации со стороны производителя перечень документов согласуется в установленном порядке. Продукция предназначена исключительно для гражданского промышленного применения в Республике Таджикистан.',
+
             'dossier.imgAlt': 'Терминал хранения и отгрузки смазочных материалов Primary Oil в Душанбе',
             'dossier.statFounded': 'год основания',
             'dossier.statAreaVal': '1 000 м²',
             'dossier.statArea': 'крытый склад',
             'dossier.statTeam': 'специалистов',
-            'dossier.title': 'Опыт поставок для официального сервиса Mercedes-Benz (2018–2023)',
-            'dossier.lead': 'Пять лет обеспечения дилерской сервисной зоны маслами и расходниками по спецификациям MB-Approval 229.5, 229.51 и 236.14. Этот же входной контроль партий действует для всех клиентов Primary Oil.',
-            'dir.autoTitle': 'Легковой и коммерческий транспорт',
-            'dir.autoDesc': 'Синтетические моторные масла, жидкости АКПП, антифризы G12+ и тормозные составы DOT 4 для автопарков и СТО.',
+            'dossier.sectorsLabel': 'Отрасли промышленности Таджикистана',
+            'dossier.sec1': 'Горнодобывающая промышленность',
+            'dossier.sec2': 'Металлургия и металлообработка',
+            'dossier.sec3': 'Химическая промышленность',
+            'dossier.sec4': 'Производственные и станочные цеха',
+            'dossier.sec5': 'Строительство и тяжёлые автопарки',
+            'dossier.sec6': 'Агропромышленные предприятия',
+            'dossier.title': 'Инфраструктура промышленных поставок и стандарты контроля',
+            'dossier.lead': 'Со склада 1 000 м² в Душанбе PRIMARY OIL L.L.C. обеспечивает предприятия Таджикистана бочковыми партиями индустриальных масел, специальных смазок и химических присадок, опираясь на пятилетний опыт поставок для официального сервиса Mercedes-Benz (2018–2023, MB-Approval 229.5 / 229.51 / 236.14).',
+            'dir.autoTitle': 'Коммерческие автопарки и легковой транспорт',
+            'dir.autoDesc': 'Синтетические моторные масла, жидкости АКПП, антифризы G12+ и тормозные составы DOT 4 для автопарков и сервисных зон.',
             'dir.autoBtn': 'Смотреть 5W-30',
-            'dir.miningTitle': 'Горная и карьерная техника',
-            'dir.miningDesc': 'Дизельные масла увеличенного интервала и молибденовые смазки для самосвалов, буровых и дробильных комплексов.',
+            'dir.miningTitle': 'Горнорудное, карьерное и металлургическое оборудование',
+            'dir.miningDesc': 'Дизельные масла увеличенного интервала UHPD и молибденовые смазки EP-2 для самосвалов, буровых, мельниц и дробильных комплексов.',
             'dir.miningBtn': 'Смотреть 15W-40',
             'dir.indCode': 'HLP / HVLP · ISO VG 32–68 · Хим. присадки · 200 л',
             'dir.indTitle': 'Промышленные предприятия, гидравлика и химприсадки',
-            'dir.indDesc': 'Поставки промышленным предприятиям и цехам Таджикистана индустриальных, гидравлических и редукторных масел, компонентов СОЖ и специальных химических присадок в бочках 200 л.',
+            'dir.indDesc': 'Поставки промышленным предприятиям и станочным цехам Таджикистана гидравлических, редукторных и компрессорных масел, компонентов СОЖ, ингибиторов коррозии, эмульгаторов и химприсадок в бочках 200 л.',
             'dir.indBtn': 'Смотреть VG 46',
             'dir.filtCode': 'ALCO Filters · Biaobang · 450 мл',
-            'dir.filtTitle': 'Фильтрация и сервисная автохимия',
-            'dir.filtDesc': 'Европейские масляные, воздушные и салонные фильтры для пылевых условий региона и аэрозольная химия.',
+            'dir.filtTitle': 'Промышленная и автомобильная фильтрация',
+            'dir.filtDesc': 'Европейские масляные, воздушные и салонные фильтры для высокопылевых условий региона и сервисные составы.',
             'dir.filtBtn': 'Открыть фильтры',
 
             'brands.aria': 'Портфель брендов',
@@ -237,9 +307,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             'footer.desc': 'ҶДММ «Равғанҳои Хушсифат» — импортёр и поставщик индустриальных и автомобильных смазочных материалов, спецхимии и фильтрации в Республике Таджикистан с 2005 года.',
             'footer.sections': 'Разделы',
+            'footer.profile': 'Профиль компании',
+            'footer.intendedUse': 'Intended Use of Products',
             'footer.catalog': 'Каталог склада',
             'footer.calc': 'Калькулятор тары',
-            'footer.standards': 'Стандарты и сферы',
+            'footer.standards': 'Отрасли и стандарты',
             'footer.assortment': 'Ассортиментная матрица',
             'footer.about': 'О компании',
             'footer.contactsLink': 'Контакты',
@@ -264,14 +336,18 @@ document.addEventListener('DOMContentLoaded', () => {
             'header.closeMenu': 'Close menu',
             'nav.mainAria': 'Primary navigation',
             'nav.mobileAria': 'Mobile navigation',
+            'nav.profile': 'Company Profile',
+            'nav.intendedUse': 'Intended Use',
             'nav.catalog': 'Catalog',
             'nav.calculator': 'Batch Calculator',
-            'nav.standards': 'Standards & Sectors',
+            'nav.standards': 'Industrial Sectors',
             'nav.assortment': 'Product Range',
             'nav.contacts': 'Contacts',
+            'mobile.profile': 'Company Profile',
+            'mobile.intendedUse': 'Intended Use of Products',
             'mobile.catalog': 'Warehouse Catalog',
             'mobile.calculator': 'Viscosity & Batch Calculator',
-            'mobile.standards': 'Standards & Sectors',
+            'mobile.standards': 'Industrial Sectors & Standards',
             'mobile.assortment': 'Product Matrix',
             'mobile.about': 'About Company',
             'mobile.contacts': 'Warehouses & Contacts',
@@ -279,7 +355,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             'hero.kicker': 'PRIMARY OIL L.L.C. · 45 J. Rasulov St., Dushanbe',
             'hero.defaultTitle': 'Industrial & Automotive Lubricants and Specialty Chemicals in Tajikistan',
-            'hero.defaultSubtitle': 'Established local importer and supplier of industrial oils, specialty chemical additives, OEM motor lubricants, and filtration. Direct B2B dispatch from canisters to 200 L drums from our 1,000 m² Dushanbe warehouse.',
+            'hero.defaultSubtitle': 'Established local importer and B2B supplier of industrial oils, specialty lubricants, chemical additives, OEM motor oils, and filtration. Direct dispatch from canisters to 200 L drums from our 1,000 m² Dushanbe warehouse.',
+            'hero.ctaProfile': 'Company Profile',
             'hero.ctaCatalog': 'Browse Catalog',
             'hero.ctaCalc': 'Batch Calculator',
             'hero.railLabel': 'Quick filter by SAE / ISO',
@@ -331,26 +408,91 @@ document.addEventListener('DOMContentLoaded', () => {
             'unit.pcs': 'pcs',
             'unit.liters': 'L',
 
+            'profile.kicker': 'Corporate & Industrial Presentation',
+            'profile.title': 'Company Profile — PRIMARY OIL L.L.C.',
+            'profile.lead': 'Established in 2005 in Dushanbe, Republic of Tajikistan. Local importer and B2B supplier of industrial oils, specialty lubricants, and chemical additives.',
+            'profile.coreTitle': 'Principal Business & Industrial Supply in Tajikistan',
+            'profile.coreP1': 'PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») is a private trading and distribution company founded in 2005 in the Republic of Tajikistan. Operating from its own 1,000 m² indoor warehouse at 45 J. Rasulov Street, Dushanbe, with a team of 18 specialists, the company acts as a local importer, stockholding distributor, and B2B supplier of industrial lubricants, specialty lubricants, chemical additives, automotive oils, and filtration systems across Tajikistan.',
+            'profile.coreP2': 'A central pillar of the company’s operations is long-term B2B supply to industrial enterprises across the Republic of Tajikistan — including mining and mineral-processing plants, metallurgical and metalworking facilities, machining workshops, chemical and building-material producers, manufacturing lines, agricultural enterprises, and heavy construction fleets:',
+            'profile.pillar1Title': 'Industrial Oils (200 L Drums & Bulk)',
+            'profile.pillar1Text': 'Anti-wear hydraulic oils (HLP / HVLP, ISO VG 32–68), industrial gear oils (CLP 150–320), screw and reciprocating compressor oils, circulating oils, and neat or water-mix metalworking fluids for machine tools, hydraulic presses, rolling and processing lines.',
+            'profile.pillar2Title': 'Specialty Lubricants & Greases',
+            'profile.pillar2Text': 'Heavy-load lithium-complex and molybdenum disulfide (MoS2) EP-2 / EP-3 greases, high-temperature polyurea formulations, water-resistant greases, and extended-drain UHPD lubricants engineered for quarry dump trucks, drilling rigs, crushers, kilns, and heavily loaded industrial bearings.',
+            'profile.pillar3Title': 'Chemical Additives & Specialty Chemicals',
+            'profile.pillar3Text': 'Industrial additive packages and functional components for metalworking fluids and lubricants — including emulsifiers, ferrous and multi-metal corrosion inhibitors, lubricity agents, and extreme-pressure / anti-wear (EP/AW) packages supplied in industrial drums strictly per manufacturer specifications.',
+            'profile.credTitle': 'Company Credentials & Documents',
+            'profile.dtLegal': 'Legal entity',
+            'profile.dtEst': 'Year established',
+            'profile.ddEst': '2005 · Republic of Tajikistan',
+            'profile.dtAddr': 'Registered & warehouse address',
+            'profile.ddAddr': '45 J. Rasulov Street, Dushanbe, Republic of Tajikistan',
+            'profile.dtFacility': 'Storage infrastructure',
+            'profile.ddFacility': '1,000 m² indoor drum & canister warehouse · 18 staff · nationwide delivery',
+            'profile.dtEmail': 'Unified official email',
+            'profile.dtPhone': 'Telephone',
+            'profile.dtDocs': 'Corporate & compliance package',
+            'profile.ddDocs': 'State Registration Certificate of the Republic of Tajikistan, updated Company Profile, official RFQ, and signed End-Use Statement on company letterhead.',
+            'profile.expTitle': 'Track Record, Brand Portfolio & Industrial Experience',
+            'profile.expLead': 'Operating continuously in the Tajik lubricant and specialty chemical market since 2005, PRIMARY OIL L.L.C. combines international brand distribution with technical B2B supply to industrial operators.',
+            'profile.expBrandLabel': 'International Lubricant Brands',
+            'profile.expBrandTitle': 'Mobil 1 · Liqui Moly · Motul · North Sea Lubricants',
+            'profile.expBrandText': 'Sustained commercial supply of original synthetic and mineral lubricants, hydraulic and gear oils across Tajikistan alongside ALCO Filters, RAASM, and SAMOA Industrial lubrication equipment. Exact supply periods per brand are maintained in corporate supply records and confirmed in official partner documentation.',
+            'profile.expMbLabel': 'Verified OEM Service Supply · 2018–2023',
+            'profile.expMbTitle': 'Official Mercedes-Benz Service Center (2018–2023)',
+            'profile.expMbText': 'Five-year documented track record supplying genuine lubricants and technical fluids to the authorized Mercedes-Benz service center in Dushanbe under MB-Approval 229.5, 229.51, and 236.14, with strict batch traceability and incoming quality control.',
+            'profile.expIndLabel': 'B2B Industrial Customers · Since 2005',
+            'profile.expIndTitle': 'Industrial Plants, Mining & Metalworking',
+            'profile.expIndText': 'Direct drum-lot and specification-matched deliveries to industrial enterprises in Tajikistan across mining and ore-processing projects, metallurgical and metalworking plants, chemical and construction-material facilities, manufacturing workshops, and heavy commercial fleets.',
+
+            'iu.kicker': 'Manufacturer Compliance & End-Use Disclosure · Italmatch Chemicals',
+            'iu.title': 'Intended Use of Products',
+            'iu.totalBadgeLabel': 'Planned Drum Allocation',
+            'iu.totalBadgeVal': '80 Drums Total',
+            'iu.intro': 'PRIMARY OIL L.L.C. intends to purchase the following original Italmatch Chemicals POLARTECH products for supply and civil industrial application within the Republic of Tajikistan:',
+            'iu.thProduct': 'Product Grade',
+            'iu.thQty': 'Quantity',
+            'iu.thPurpose': 'Industrial Function',
+            'iu.qty8121': '64 drums',
+            'iu.func8121': 'Emulsifier & corrosion-inhibitor additive package for water-mix / semi-synthetic metalworking fluids',
+            'iu.qty8310': '16 drums',
+            'iu.func8310': 'Specialty industrial metalworking & lubricant additive per Italmatch technical specification',
+            'iu.totalRowLabel': 'Total',
+            'iu.qtyTotal': '80 drums',
+            'iu.totalWeightNote': 'Approx. 16,000 kg (subject to confirmed drum net weight)',
+            'iu.roleTitle': 'Role of PRIMARY OIL L.L.C. & Actual End Consumers',
+            'iu.roleText': 'PRIMARY OIL L.L.C. does not operate internal chemical synthesis or consume these additives in own manufacturing processes. PRIMARY OIL L.L.C. acts strictly as the local importer of record, commercial purchaser, and B2B supplier in the Republic of Tajikistan (receiving and storing sealed drums at its 1,000 m² warehouse at 45 J. Rasulov Street, Dushanbe). Actual end use is carried out by industrial consumers — metallurgical plants, mechanical and machining workshops, and industrial manufacturing enterprises in the Republic of Tajikistan.',
+            'iu.taskTitle': 'Specific Industrial Tasks & Area of Application',
+            'iu.taskText': 'The products are acquired for civil industrial metalworking and technical fluid applications across industrial enterprises in Tajikistan: preparation and maintenance of water-mix and semi-synthetic metalworking fluids (MWF), emulsion stabilization, multi-metal and ferrous corrosion protection, and boundary lubrication on metal-cutting, grinding, stamping, and forming equipment, strictly in accordance with Italmatch Chemicals technical data sheets and recommended uses.',
+            'iu.verifTitle': 'End-Use Verification & Official Documentation',
+            'iu.verifText': 'At this stage, PRIMARY OIL L.L.C. provides its State Registration Certificate, updated Company Profile, official RFQ, and a signed written End-Use Statement on company letterhead executed by an authorized representative (contact email: lubricants.tj@gmail.com). Should the manufacturer request supplementary end-user verification, additional documentation will be coordinated as required. Goods are strictly for civil industrial use inside the Republic of Tajikistan.',
+
             'dossier.imgAlt': 'Primary Oil lubricant storage and dispatch warehouse in Dushanbe',
             'dossier.statFounded': 'established',
             'dossier.statAreaVal': '1,000 m²',
             'dossier.statArea': 'indoor warehouse',
             'dossier.statTeam': 'specialists',
-            'dossier.title': 'Official Mercedes-Benz Service Supplier (2018–2023)',
-            'dossier.lead': 'Five years supplying authorized dealer service bays with genuine lubricants and consumables under MB-Approval 229.5, 229.51, and 236.14. The same batch verification applies to every Primary Oil client.',
-            'dir.autoTitle': 'Passenger & Commercial Vehicles',
-            'dir.autoDesc': 'Synthetic motor oils, ATF fluids, G12+ coolants, and high-boiling DOT 4 brake fluids for fleets and workshops.',
+            'dossier.sectorsLabel': 'Industrial Sectors Served in Tajikistan',
+            'dossier.sec1': 'Mining & Mineral Processing',
+            'dossier.sec2': 'Metallurgy & Metalworking',
+            'dossier.sec3': 'Chemical & Process Industry',
+            'dossier.sec4': 'Manufacturing & Machine Shops',
+            'dossier.sec5': 'Construction & Heavy Fleets',
+            'dossier.sec6': 'Agricultural Complexes',
+            'dossier.title': 'Industrial Supply Infrastructure & Technical Standards',
+            'dossier.lead': 'From our 1,000 m² indoor warehouse in Dushanbe, PRIMARY OIL L.L.C. supplies drum-lot industrial oils, specialty greases, and chemical additives to industrial enterprises across Tajikistan, backed by five years of official Mercedes-Benz service supply (2018–2023, MB-Approval 229.5 / 229.51 / 236.14).',
+            'dir.autoTitle': 'Commercial Fleets & Passenger Vehicles',
+            'dir.autoDesc': 'Synthetic OEM motor oils, automatic transmission fluids, G12+ coolants, and DOT 4 brake fluids for corporate fleets and service centers.',
             'dir.autoBtn': 'View 5W-30',
-            'dir.miningTitle': 'Mining & Quarry Equipment',
-            'dir.miningDesc': 'Extended-drain UHPD diesel oils and molybdenum EP-2 greases for dump trucks, rigs, and crushers.',
+            'dir.miningTitle': 'Mining, Quarry & Metallurgical Equipment',
+            'dir.miningDesc': 'Extended-drain UHPD diesel oils and heavy-load molybdenum EP-2 greases for quarry dump trucks, drilling rigs, mills, and crushing complexes.',
             'dir.miningBtn': 'View 15W-40',
             'dir.indCode': 'HLP / HVLP · ISO VG 32–68 · Specialty Additives · 200 L',
             'dir.indTitle': 'Industrial Enterprises, Hydraulics & Chemical Additives',
-            'dir.indDesc': 'Supplying industrial plants and workshops in Tajikistan with hydraulic, gear, and compressor oils, metalworking fluid components, corrosion inhibitors, and specialty chemical additives in 200 L drums.',
+            'dir.indDesc': 'Supplying industrial plants and machining workshops in Tajikistan with hydraulic, gear, and compressor oils, metalworking fluid components, corrosion inhibitors, emulsifiers, and specialty chemical additives in 200 L drums.',
             'dir.indBtn': 'View VG 46',
             'dir.filtCode': 'ALCO Filters · Biaobang · 450 ml',
-            'dir.filtTitle': 'Filtration & Service Aerosols',
-            'dir.filtDesc': 'European oil, air, and cabin filters engineered for dusty mountain conditions, plus workshop sprays.',
+            'dir.filtTitle': 'Industrial & Automotive Filtration',
+            'dir.filtDesc': 'European oil, air, and cabin filtration engineered for high-dust mountain conditions, alongside workshop maintenance sprays.',
             'dir.filtBtn': 'Browse filters',
 
             'brands.aria': 'Brand portfolio',
@@ -487,9 +629,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             'footer.desc': 'PRIMARY OIL L.L.C. — established importer and supplier of industrial & automotive lubricants, specialty chemicals, and filtration in the Republic of Tajikistan since 2005.',
             'footer.sections': 'Sections',
+            'footer.profile': 'Company Profile',
+            'footer.intendedUse': 'Intended Use of Products',
             'footer.catalog': 'Warehouse Catalog',
             'footer.calc': 'Batch Calculator',
-            'footer.standards': 'Standards & Sectors',
+            'footer.standards': 'Industrial Sectors',
             'footer.assortment': 'Product Matrix',
             'footer.about': 'About Company',
             'footer.contactsLink': 'Contacts',
@@ -740,32 +884,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const email = text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/)?.[0] || '';
         if (!email) return `<span>${escapeHtml(text)}</span>`;
         const link = `<a href="${escapeHtml(safeHref(`mailto:${email}`))}">${escapeHtml(email)}</a>`;
-        const isPrimaryCorp = email.toLowerCase() === 'primaryoil@outlook.com';
         const writtenLabel = text.replace(email, '').replace(/\s+/g, ' ').trim();
-        const label = isPrimaryCorp ? t('contacts.corpBadge') : writtenLabel;
-        return label
-            ? `<span class="corp-mail-row"><span class="corp-mail-badge">${escapeHtml(label)}</span> ${link}</span>`
+        return writtenLabel
+            ? `<span class="corp-mail-row"><span class="corp-mail-badge">${escapeHtml(writtenLabel)}</span> ${link}</span>`
             : link;
-    };
-
-    const ensureCorporateEmailCaption = () => {
-        const badgeLabel = t('contacts.corpBadge');
-        document.querySelectorAll('a[href*="primaryoil@outlook.com"]').forEach((anchor) => {
-            if (anchor.closest('.contact-btn')) return;
-            const parent = anchor.parentElement;
-            if (!parent) return;
-            const existingBadge = parent.querySelector('.corp-mail-badge');
-            if (existingBadge) {
-                existingBadge.textContent = badgeLabel;
-                return;
-            }
-            const badge = document.createElement('span');
-            badge.className = 'corp-mail-badge';
-            badge.textContent = badgeLabel;
-            parent.classList.add('corp-mail-row');
-            parent.insertBefore(badge, anchor);
-            parent.insertBefore(document.createTextNode(' '), anchor);
-        });
     };
 
     const resolveMediaUrl = (url) => {
@@ -1157,9 +1279,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (/Выгода 10%/i.test(title)) {
             title = 'Save 10% on 4 L North Sea Wave Power 5W-30';
             description = 'Seasonal online price: 324 TJS instead of 360 TJS.';
-        } else if (/Спеццена на бочки 200/i.test(title)) {
-            title = 'Fleet pricing on 200 L drums for workshops & operators';
-            description = 'Discounted wholesale rates on heavy-duty diesel and hydraulic oils in 200 L drums.';
+        } else if (/бочки 200/i.test(title)) {
+            title = 'Wholesale pricing on 200 L drums for industrial enterprises & fleets';
+            description = 'Contract and drum-lot rates on industrial hydraulic, gear, and heavy-duty diesel oils in 200 L drums.';
             badgeText = '200 L Drums';
         }
         return { ...p, title, description, badgeText };
@@ -1225,9 +1347,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const phones = Array.isArray(data?.contacts?.phones) ? data.contacts.phones : [];
-        const emails = (Array.isArray(data?.contacts?.emails) ? data.contacts.emails : []).filter(
-            (em) => !/primaryoil@outlook\.com/i.test(String(em))
-        );
+        const emails = ['lubricants.tj@gmail.com'];
         if (data?.contacts?.whatsappPhone) {
             crmWhatsappNumber = String(data.contacts.whatsappPhone).replace(/\D/g, '') || crmWhatsappNumber;
         }

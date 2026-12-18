@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=studio1">
+    <link rel="stylesheet" href="css/style.css?v=profile1">
 </head>
 <body>
 
@@ -26,10 +26,11 @@
             </a>
 
             <nav class="nav-menu" aria-label="Primary navigation" data-i18n-aria="nav.mainAria">
-                <a href="#catalog" class="nav-link" data-i18n="nav.catalog">Catalog</a>
-                <a href="#warehouse-configurator" class="nav-link" data-i18n="nav.calculator">Batch Calculator</a>
-                <a href="#trust" class="nav-link" data-i18n="nav.standards">Standards &amp; Sectors</a>
+                <a href="#company-profile" class="nav-link" data-i18n="nav.profile">Company Profile</a>
+                <a href="#intended-use" class="nav-link" data-i18n="nav.intendedUse">Intended Use</a>
+                <a href="#trust" class="nav-link" data-i18n="nav.standards">Industrial Sectors</a>
                 <a href="#niches" class="nav-link" data-i18n="nav.assortment">Product Range</a>
+                <a href="#catalog" class="nav-link" data-i18n="nav.catalog">Catalog</a>
                 <a href="#contacts" class="nav-link" data-i18n="nav.contacts">Contacts</a>
             </nav>
 
@@ -61,16 +62,17 @@
                     <button class="close-menu" id="close-menu" type="button" aria-label="Close menu" data-i18n-aria="header.closeMenu"></button>
                 </div>
             </div>
-            <nav class="mobile-nav" aria-label="Мобильная навигация" data-i18n-aria="nav.mobileAria">
-                <a href="#catalog" data-i18n="mobile.catalog">Каталог склада</a>
-                <a href="#warehouse-configurator" data-i18n="mobile.calculator">Калькулятор вязкости и тары</a>
-                <a href="#trust" data-i18n="mobile.standards">Стандарты и сферы</a>
-                <a href="#niches" data-i18n="mobile.assortment">Ассортиментная матрица</a>
-                <a href="#about" data-i18n="mobile.about">О компании</a>
-                <a href="#contacts" data-i18n="mobile.contacts">Склады и контакты</a>
+            <nav class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria="nav.mobileAria">
+                <a href="#company-profile" data-i18n="mobile.profile">Company Profile</a>
+                <a href="#intended-use" data-i18n="mobile.intendedUse">Intended Use of Products</a>
+                <a href="#trust" data-i18n="mobile.standards">Industrial Sectors &amp; Standards</a>
+                <a href="#niches" data-i18n="mobile.assortment">Product Matrix</a>
+                <a href="#catalog" data-i18n="mobile.catalog">Warehouse Catalog</a>
+                <a href="#warehouse-configurator" data-i18n="mobile.calculator">Viscosity &amp; Batch Calculator</a>
+                <a href="#contacts" data-i18n="mobile.contacts">Warehouses &amp; Contacts</a>
             </nav>
             <div class="mobile-actions">
-                <a href="#contact-form" class="btn btn-amber btn-block" data-i18n="mobile.cta">Запросить коммерческое предложение</a>
+                <a href="#contact-form" class="btn btn-amber btn-block" data-i18n="mobile.cta">Request Commercial Quote</a>
             </div>
         </div>
     </div>
@@ -87,13 +89,13 @@
 
         <div class="container hero-inner">
             <div class="hero-content">
-                <p class="hero-kicker" data-i18n="hero.kicker">ҶДММ «Равғанҳои Хушсифат» · Душанбе, ул. Дж. Расулова, 45</p>
-                <h1 class="hero-title" id="crm-hero-title">Импорт и дистрибуция смазочных материалов в Таджикистане</h1>
-                <p class="hero-subtitle" id="crm-hero-subtitle">Моторные и индустриальные масла, фильтрация и автохимия с соблюдением OEM-допусков. Прямая отгрузка от сервисной канистры до партий в 200-литровых бочках со склада 1 000 м².</p>
+                <p class="hero-kicker" data-i18n="hero.kicker">PRIMARY OIL L.L.C. · 45 J. Rasulov St., Dushanbe</p>
+                <h1 class="hero-title" id="crm-hero-title">Industrial &amp; Automotive Lubricants and Specialty Chemicals in Tajikistan</h1>
+                <p class="hero-subtitle" id="crm-hero-subtitle">Established local importer and B2B supplier of industrial oils, specialty lubricants, chemical additives, OEM motor oils, and filtration. Direct dispatch from canisters to 200 L drums from our 1,000 m² Dushanbe warehouse.</p>
 
                 <div class="hero-ctas">
-                    <a href="#catalog" class="btn btn-amber btn-lg" data-i18n="hero.ctaCatalog">Открыть каталог</a>
-                    <a href="#warehouse-configurator" class="btn btn-ghost-light btn-lg" data-i18n="hero.ctaCalc">Калькулятор партии</a>
+                    <a href="#company-profile" class="btn btn-amber btn-lg" data-i18n="hero.ctaProfile">Company Profile</a>
+                    <a href="#catalog" class="btn btn-ghost-light btn-lg" data-i18n="hero.ctaCatalog">Browse Catalog</a>
                 </div>
             </div>
 
@@ -117,76 +119,169 @@
         </div>
     </section>
 
-    <!-- Procurement Workspace: Batch Calculator -->
-    <section class="section procurement-section" id="warehouse-configurator">
+    <!-- Company Profile: Core Industrial Business, Credentials & Experience -->
+    <section class="section profile-section" id="company-profile">
         <div class="container">
-            <div class="section-head-simple">
-                <h2 data-i18n="calc.title">Калькулятор партии</h2>
-                <p class="section-lead-compact" data-i18n="calc.lead">Быстрый расчёт стоимости по классу вязкости и формату тары.</p>
+            <div class="section-head-simple profile-section-head">
+                <div>
+                    <span class="profile-doc-tag" data-i18n="profile.kicker">Corporate &amp; Industrial Presentation</span>
+                    <h2 data-i18n="profile.title">Company Profile — PRIMARY OIL L.L.C.</h2>
+                </div>
+                <p class="section-lead-compact" data-i18n="profile.lead">Established in 2005 in Dushanbe, Republic of Tajikistan. Local importer and B2B supplier of industrial oils, specialty lubricants, and chemical additives.</p>
             </div>
 
-            <div class="calc-card">
-                <div class="calc-selectors">
-                    <div class="calc-group">
-                        <div class="cfg-label-row">
-                            <span class="cfg-label" data-i18n="calc.viscosity">Вязкость</span>
-                            <span class="cfg-code-hint" id="cfg-temp-hint">Всесезонная синтетика</span>
+            <div class="profile-main-grid">
+                <!-- Core Business: Industrial Enterprises of Tajikistan -->
+                <article class="profile-block profile-block-wide">
+                    <h3 data-i18n="profile.coreTitle">Principal Business &amp; Industrial Supply in Tajikistan</h3>
+                    <p data-i18n="profile.coreP1">PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат») is a private trading and distribution company founded in 2005 in the Republic of Tajikistan. Operating from its own 1,000 m² indoor warehouse at 45 J. Rasulov Street, Dushanbe, with a team of 18 specialists, the company acts as a local importer, stockholding distributor, and B2B supplier of industrial lubricants, specialty lubricants, chemical additives, automotive oils, and filtration systems across Tajikistan.</p>
+                    <p data-i18n="profile.coreP2">A central pillar of the company’s operations is long-term B2B supply to industrial enterprises across the Republic of Tajikistan — including mining and mineral-processing plants, metallurgical and metalworking facilities, machining workshops, chemical and building-material producers, manufacturing lines, agricultural enterprises, and heavy construction fleets:</p>
+
+                    <div class="profile-pillars-grid">
+                        <div class="profile-pillar">
+                            <strong data-i18n="profile.pillar1Title">Industrial Oils (200 L Drums &amp; Bulk)</strong>
+                            <p data-i18n="profile.pillar1Text">Anti-wear hydraulic oils (HLP / HVLP, ISO VG 32–68), industrial gear oils (CLP 150–320), screw and reciprocating compressor oils, circulating oils, and neat or water-mix metalworking fluids for machine tools, hydraulic presses, rolling and processing lines.</p>
                         </div>
-                        <div class="seg-track" id="cfg-viscosity-track" role="radiogroup" aria-label="Класс вязкости" data-i18n-aria="calc.viscosityAria">
-                            <span class="seg-glider" aria-hidden="true"></span>
-                            <button type="button" class="seg-btn" data-cfg-visc="0W-20">0W-20</button>
-                            <button type="button" class="seg-btn active" data-cfg-visc="5W-30">5W-30</button>
-                            <button type="button" class="seg-btn" data-cfg-visc="5W-40">5W-40</button>
-                            <button type="button" class="seg-btn" data-cfg-visc="10W-40">10W-40</button>
-                            <button type="button" class="seg-btn" data-cfg-visc="15W-40">15W-40</button>
-                            <button type="button" class="seg-btn" data-cfg-visc="ATF Dexron VI">ATF VI</button>
-                            <button type="button" class="seg-btn" data-cfg-visc="ISO VG 46">ISO VG 46</button>
+                        <div class="profile-pillar">
+                            <strong data-i18n="profile.pillar2Title">Specialty Lubricants &amp; Greases</strong>
+                            <p data-i18n="profile.pillar2Text">Heavy-load lithium-complex and molybdenum disulfide (MoS2) EP-2 / EP-3 greases, high-temperature polyurea formulations, water-resistant greases, and extended-drain UHPD lubricants engineered for quarry dump trucks, drilling rigs, crushers, kilns, and heavily loaded industrial bearings.</p>
+                        </div>
+                        <div class="profile-pillar">
+                            <strong data-i18n="profile.pillar3Title">Chemical Additives &amp; Specialty Chemicals</strong>
+                            <p data-i18n="profile.pillar3Text">Industrial additive packages and functional components for metalworking fluids and lubricants — including emulsifiers, ferrous and multi-metal corrosion inhibitors, lubricity agents, and extreme-pressure / anti-wear (EP/AW) packages supplied in industrial drums strictly per manufacturer specifications.</p>
                         </div>
                     </div>
+                </article>
 
-                    <div class="calc-group">
-                        <div class="cfg-label-row">
-                            <span class="cfg-label" data-i18n="calc.packaging">Тара</span>
-                            <span class="cfg-code-hint" id="cfg-pack-hint">Для регламентного ТО</span>
+                <!-- Corporate Credentials & Documents -->
+                <aside class="profile-block profile-credentials">
+                    <h3 data-i18n="profile.credTitle">Company Credentials &amp; Documents</h3>
+                    <dl class="profile-dl">
+                        <div>
+                            <dt data-i18n="profile.dtLegal">Legal entity</dt>
+                            <dd>PRIMARY OIL L.L.C. (ҶДММ «Равғанҳои Хушсифат»)</dd>
                         </div>
-                        <div class="seg-track seg-track-pack" id="cfg-pack-track" role="radiogroup" aria-label="Формат тары" data-i18n-aria="calc.packagingAria">
-                            <span class="seg-glider" aria-hidden="true"></span>
-                            <button type="button" class="seg-btn" data-cfg-pack="1l" data-i18n="pack.1l">1 л</button>
-                            <button type="button" class="seg-btn active" data-cfg-pack="4l" data-i18n="pack.4lRange">4–5 л</button>
-                            <button type="button" class="seg-btn" data-cfg-pack="20l" data-i18n="pack.20l">20 л</button>
-                            <button type="button" class="seg-btn" data-cfg-pack="200l" data-i18n="pack.200l">Бочка 200 л</button>
+                        <div>
+                            <dt data-i18n="profile.dtEst">Year established</dt>
+                            <dd data-i18n="profile.ddEst">2005 · Republic of Tajikistan</dd>
                         </div>
+                        <div>
+                            <dt data-i18n="profile.dtAddr">Registered &amp; warehouse address</dt>
+                            <dd data-i18n="profile.ddAddr">45 J. Rasulov Street, Dushanbe, Republic of Tajikistan</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="profile.dtFacility">Storage infrastructure</dt>
+                            <dd data-i18n="profile.ddFacility">1,000 m² indoor drum &amp; canister warehouse · 18 staff · nationwide delivery</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="profile.dtEmail">Unified official email</dt>
+                            <dd><a href="mailto:lubricants.tj@gmail.com" class="profile-email-link">lubricants.tj@gmail.com</a></dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="profile.dtPhone">Telephone</dt>
+                            <dd><a href="tel:+992918613500">+992 918 61 35 00</a> · <a href="tel:+992900003500">+992 900 00 35 00</a></dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="profile.dtDocs">Corporate &amp; compliance package</dt>
+                            <dd data-i18n="profile.ddDocs">State Registration Certificate of the Republic of Tajikistan, updated Company Profile, official RFQ, and signed End-Use Statement on company letterhead.</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+
+            <!-- Experience & Brand Cooperation -->
+            <div class="profile-experience-band">
+                <div class="profile-exp-head">
+                    <h3 data-i18n="profile.expTitle">Track Record, Brand Portfolio &amp; Industrial Experience</h3>
+                    <p data-i18n="profile.expLead">Operating continuously in the Tajik lubricant and specialty chemical market since 2005, PRIMARY OIL L.L.C. combines international brand distribution with technical B2B supply to industrial operators.</p>
+                </div>
+
+                <div class="profile-exp-grid">
+                    <div class="profile-exp-card">
+                        <span class="profile-exp-label" data-i18n="profile.expBrandLabel">International Lubricant Brands</span>
+                        <h4 data-i18n="profile.expBrandTitle">Mobil 1 · Liqui Moly · Motul · North Sea Lubricants</h4>
+                        <p data-i18n="profile.expBrandText">Sustained commercial supply of original synthetic and mineral lubricants, hydraulic and gear oils across Tajikistan alongside ALCO Filters, RAASM, and SAMOA Industrial lubrication equipment. Exact supply periods per brand are maintained in corporate supply records and confirmed in official partner documentation.</p>
+                    </div>
+
+                    <div class="profile-exp-card">
+                        <span class="profile-exp-label" data-i18n="profile.expMbLabel">Verified OEM Service Supply · 2018–2023</span>
+                        <h4 data-i18n="profile.expMbTitle">Official Mercedes-Benz Service Center (2018–2023)</h4>
+                        <p data-i18n="profile.expMbText">Five-year documented track record supplying genuine lubricants and technical fluids to the authorized Mercedes-Benz service center in Dushanbe under MB-Approval 229.5, 229.51, and 236.14, with strict batch traceability and incoming quality control.</p>
+                    </div>
+
+                    <div class="profile-exp-card">
+                        <span class="profile-exp-label" data-i18n="profile.expIndLabel">B2B Industrial Customers · Since 2005</span>
+                        <h4 data-i18n="profile.expIndTitle">Industrial Plants, Mining &amp; Metalworking</h4>
+                        <p data-i18n="profile.expIndText">Direct drum-lot and specification-matched deliveries to industrial enterprises in Tajikistan across mining and ore-processing projects, metallurgical and metalworking plants, chemical and construction-material facilities, manufacturing workshops, and heavy commercial fleets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedicated Compliance Section: Intended Use of Products (Italmatch Chemicals POLARTECH) -->
+    <section class="section intended-use-section" id="intended-use">
+        <div class="container">
+            <div class="intended-use-sheet">
+                <div class="intended-use-header">
+                    <div>
+                        <span class="profile-doc-tag" data-i18n="iu.kicker">Manufacturer Compliance &amp; End-Use Disclosure · Italmatch Chemicals</span>
+                        <h2 data-i18n="iu.title">Intended Use of Products</h2>
+                    </div>
+                    <div class="iu-total-badge">
+                        <span data-i18n="iu.totalBadgeLabel">Planned Drum Allocation</span>
+                        <strong data-i18n="iu.totalBadgeVal">80 Drums Total</strong>
                     </div>
                 </div>
 
-                <div class="calc-summary">
-                    <div class="calc-product-meta">
-                        <div class="calc-product-head">
-                            <span class="cfg-matched-brand" id="cfg-product-brand">North Sea Lubricants, Нидерланды</span>
-                            <span class="cfg-stock-pill" id="cfg-stock-pill" data-i18n="calc.inStock">На складе</span>
-                        </div>
-                        <h3 class="cfg-matched-title" id="cfg-product-name">Wave Power SM 5W-30</h3>
-                        <div class="cfg-spec-codes" id="cfg-product-specs">API SP/SN · ACEA C3 · MB 229.51 · VW 504/507</div>
+                <div class="intended-use-grid">
+                    <div class="iu-spec-col">
+                        <p class="iu-intro" data-i18n="iu.intro">PRIMARY OIL L.L.C. intends to purchase the following original Italmatch Chemicals POLARTECH products for supply and civil industrial application within the Republic of Tajikistan:</p>
+
+                        <table class="iu-table" aria-label="POLARTECH product quantities">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="iu.thProduct">Product Grade</th>
+                                    <th data-i18n="iu.thQty">Quantity</th>
+                                    <th data-i18n="iu.thPurpose">Industrial Function</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>POLARTECH 8121</strong></td>
+                                    <td class="iu-qty-cell" data-i18n="iu.qty8121">64 drums</td>
+                                    <td data-i18n="iu.func8121">Emulsifier &amp; corrosion-inhibitor additive package for water-mix / semi-synthetic metalworking fluids</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>POLARTECH 8310</strong></td>
+                                    <td class="iu-qty-cell" data-i18n="iu.qty8310">16 drums</td>
+                                    <td data-i18n="iu.func8310">Specialty industrial metalworking &amp; lubricant additive per Italmatch technical specification</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><strong data-i18n="iu.totalRowLabel">Total</strong></td>
+                                    <td class="iu-qty-cell"><strong data-i18n="iu.qtyTotal">80 drums</strong></td>
+                                    <td data-i18n="iu.totalWeightNote">Approx. 16,000 kg (subject to confirmed drum net weight)</td>
+                                </tr>
+                            </tfoot>
+                        </table>
                     </div>
 
-                    <div class="calc-purchase-box">
-                        <div class="calc-qty-price">
-                            <div class="cfg-qty-box" aria-label="Количество единиц тары" data-i18n-aria="calc.qtyAria">
-                                <button type="button" class="cfg-qty-btn" id="cfg-qty-minus" aria-label="Уменьшить количество" data-i18n-aria="calc.qtyMinus">&minus;</button>
-                                <span class="cfg-qty-val" id="cfg-qty-val">1</span>
-                                <button type="button" class="cfg-qty-btn" id="cfg-qty-plus" aria-label="Увеличить количество" data-i18n-aria="calc.qtyPlus">+</button>
-                            </div>
-
-                            <div class="cfg-price-readout">
-                                <strong class="cfg-total-sum" id="cfg-total-price">340 <small>сомони</small></strong>
-                                <span class="cfg-unit-note" id="cfg-unit-price">4 л · 340 сомони/шт</span>
-                                <span class="sr-only" id="cfg-total-liters">4 л</span>
-                            </div>
+                    <div class="iu-details-col">
+                        <div class="iu-detail-item">
+                            <h3 data-i18n="iu.roleTitle">Role of PRIMARY OIL L.L.C. &amp; Actual End Consumers</h3>
+                            <p data-i18n="iu.roleText">PRIMARY OIL L.L.C. does not operate internal chemical synthesis or consume these additives in own manufacturing processes. PRIMARY OIL L.L.C. acts strictly as the local importer of record, commercial purchaser, and B2B supplier in the Republic of Tajikistan (receiving and storing sealed drums at its 1,000 m² warehouse at 45 J. Rasulov Street, Dushanbe). Actual end use is carried out by industrial consumers — metallurgical plants, mechanical and machining workshops, and industrial manufacturing enterprises in the Republic of Tajikistan.</p>
                         </div>
 
-                        <div class="cfg-actions">
-                            <button type="button" class="btn btn-amber" id="cfg-add-btn" data-i18n="calc.addBtn">Добавить в заявку</button>
-                            <button type="button" class="btn-text-link" id="cfg-filter-btn" data-i18n="calc.filterBtn">Показать в каталоге</button>
+                        <div class="iu-detail-item">
+                            <h3 data-i18n="iu.taskTitle">Specific Industrial Tasks &amp; Area of Application</h3>
+                            <p data-i18n="iu.taskText">The products are acquired for civil industrial metalworking and technical fluid applications across industrial enterprises in Tajikistan: preparation and maintenance of water-mix and semi-synthetic metalworking fluids (MWF), emulsion stabilization, multi-metal and ferrous corrosion protection, and boundary lubrication on metal-cutting, grinding, stamping, and forming equipment, strictly in accordance with Italmatch Chemicals technical data sheets and recommended uses.</p>
+                        </div>
+
+                        <div class="iu-detail-item iu-detail-compliance">
+                            <h3 data-i18n="iu.verifTitle">End-Use Verification &amp; Official Documentation</h3>
+                            <p data-i18n="iu.verifText">At this stage, PRIMARY OIL L.L.C. provides its State Registration Certificate, updated Company Profile, official RFQ, and a signed written End-Use Statement on company letterhead executed by an authorized representative (contact email: lubricants.tj@gmail.com). Should the manufacturer request supplementary end-user verification, additional documentation will be coordinated as required. Goods are strictly for civil industrial use inside the Republic of Tajikistan.</p>
                         </div>
                     </div>
                 </div>
@@ -194,49 +289,7 @@
         </div>
     </section>
 
-    <!-- Dynamic Banners & Promotions from CRM -->
-    <section class="crm-promos-section" id="crm-promos-section" hidden>
-        <div class="container">
-            <div class="crm-banners-list" id="crm-banners-list"></div>
-            <div class="crm-promotions-grid" id="crm-promotions-grid"></div>
-        </div>
-    </section>
-
-    <!-- Live Catalog Section -->
-    <section class="section catalog-section" id="catalog">
-        <div class="container">
-            <div class="section-head-simple">
-                <h2 data-i18n="catalog.title">Каталог склада в Душанбе</h2>
-                <p class="section-lead-compact" id="crm-delivery-info">Оригинальные моторные и индустриальные масла, фильтры и автохимия с доставкой по Таджикистану.</p>
-            </div>
-
-            <div class="catalog-toolbar">
-                <div class="catalog-categories" id="catalog-categories" role="tablist" aria-label="Категории товаров" data-i18n-aria="catalog.catsAria">
-                    <button type="button" class="catalog-cat-btn active" data-category="" data-i18n="catalog.allItems">Все товары</button>
-                </div>
-
-                <div class="catalog-filters-row">
-                    <input type="search" id="catalog-search" aria-label="Поиск по каталогу" data-i18n-aria="catalog.searchAria" data-i18n-placeholder="catalog.searchPlaceholder" class="form-control catalog-input" placeholder="Поиск по названию, SAE, допуску или марке авто...">
-                    <select id="catalog-brand" aria-label="Фильтр по бренду" data-i18n-aria="catalog.brandAria" class="form-control catalog-input">
-                        <option value="" data-i18n="catalog.allBrands">Все бренды</option>
-                    </select>
-                    <select id="catalog-viscosity" aria-label="Фильтр по вязкости" data-i18n-aria="catalog.viscAria" class="form-control catalog-input">
-                        <option value="" data-i18n="catalog.allVisc">Любая вязкость</option>
-                    </select>
-                    <label class="catalog-stock-toggle">
-                        <input type="checkbox" id="catalog-instock">
-                        <span data-i18n="catalog.inStockOnly">Только в наличии</span>
-                    </label>
-                </div>
-            </div>
-
-            <div class="catalog-grid" id="catalog-grid" aria-live="polite">
-                <div class="catalog-loading" data-i18n="catalog.loading">Загрузка актуального прайса со склада...</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Editorial Dossier: Mercedes-Benz Standard, Warehouse & 4 Supply Directions -->
+    <!-- Editorial Dossier: Warehouse, Industrial Sectors & 4 Supply Directions -->
     <section class="section dossier-section" id="trust">
         <div class="container">
             <div class="dossier-grid">
@@ -249,59 +302,71 @@
                         <figcaption class="dossier-stats">
                             <div>
                                 <strong>2005</strong>
-                                <span data-i18n="dossier.statFounded">год основания</span>
+                                <span data-i18n="dossier.statFounded">established</span>
                             </div>
                             <div>
-                                <strong data-i18n="dossier.statAreaVal">1 000 м²</strong>
-                                <span data-i18n="dossier.statArea">крытый склад</span>
+                                <strong data-i18n="dossier.statAreaVal">1,000 m²</strong>
+                                <span data-i18n="dossier.statArea">indoor warehouse</span>
                             </div>
                             <div>
                                 <strong>18</strong>
-                                <span data-i18n="dossier.statTeam">специалистов</span>
+                                <span data-i18n="dossier.statTeam">specialists</span>
                             </div>
                         </figcaption>
                     </figure>
+
+                    <div class="served-sectors-box">
+                        <span class="served-sectors-label" data-i18n="dossier.sectorsLabel">Industrial Sectors Served in Tajikistan</span>
+                        <ul class="served-sectors-list">
+                            <li data-i18n="dossier.sec1">Mining &amp; Mineral Processing</li>
+                            <li data-i18n="dossier.sec2">Metallurgy &amp; Metalworking</li>
+                            <li data-i18n="dossier.sec3">Chemical &amp; Process Industry</li>
+                            <li data-i18n="dossier.sec4">Manufacturing &amp; Machine Shops</li>
+                            <li data-i18n="dossier.sec5">Construction &amp; Heavy Fleets</li>
+                            <li data-i18n="dossier.sec6">Agricultural Complexes</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="dossier-content">
-                    <h2 data-i18n="dossier.title">Опыт поставок для официального сервиса Mercedes-Benz (2018–2023)</h2>
-                    <p class="dossier-lead" data-i18n="dossier.lead">Пять лет обеспечения дилерской сервисной зоны маслами и расходниками по спецификациям MB-Approval 229.5, 229.51 и 236.14. Этот же входной контроль партий действует для всех клиентов Primary Oil.</p>
+                    <h2 data-i18n="dossier.title">Industrial Supply Infrastructure &amp; Technical Standards</h2>
+                    <p class="dossier-lead" data-i18n="dossier.lead">From our 1,000 m² indoor warehouse in Dushanbe, PRIMARY OIL L.L.C. supplies drum-lot industrial oils, specialty greases, and chemical additives to industrial enterprises across Tajikistan, backed by five years of official Mercedes-Benz service supply (2018–2023, MB-Approval 229.5 / 229.51 / 236.14).</p>
 
                     <div class="directions-list" id="activities">
                         <div class="direction-row">
                             <div class="direction-info">
-                                <span class="direction-code">0W-20 · 5W-30 · 5W-40 · ATF VI</span>
-                                <h3 data-i18n="dir.autoTitle">Легковой и коммерческий транспорт</h3>
-                                <p data-i18n="dir.autoDesc">Синтетические моторные масла, жидкости АКПП, антифризы G12+ и тормозные составы DOT 4 для автопарков и СТО.</p>
-                            </div>
-                            <button type="button" class="direction-action" data-jump-visc="5W-30" data-i18n="dir.autoBtn">Смотреть 5W-30</button>
-                        </div>
-
-                        <div class="direction-row">
-                            <div class="direction-info">
-                                <span class="direction-code">15W-40 UHPD · API CI-4 / CK-4 · EP-2</span>
-                                <h3 data-i18n="dir.miningTitle">Горная и карьерная техника</h3>
-                                <p data-i18n="dir.miningDesc">Дизельные масла увеличенного интервала и молибденовые смазки для самосвалов, буровых и дробильных комплексов.</p>
-                            </div>
-                            <button type="button" class="direction-action" data-jump-visc="15W-40" data-i18n="dir.miningBtn">Смотреть 15W-40</button>
-                        </div>
-
-                        <div class="direction-row">
-                            <div class="direction-info">
                                 <span class="direction-code" data-i18n="dir.indCode">HLP / HVLP · ISO VG 32–68 · Specialty Additives · 200 L</span>
                                 <h3 data-i18n="dir.indTitle">Industrial Enterprises, Hydraulics &amp; Chemical Additives</h3>
-                                <p data-i18n="dir.indDesc">Supplying industrial plants and workshops in Tajikistan with hydraulic, gear, and compressor oils, metalworking fluid components, corrosion inhibitors, and specialty chemical additives in 200 L drums.</p>
+                                <p data-i18n="dir.indDesc">Supplying industrial plants and machining workshops in Tajikistan with hydraulic, gear, and compressor oils, metalworking fluid components, corrosion inhibitors, emulsifiers, and specialty chemical additives in 200 L drums.</p>
                             </div>
                             <button type="button" class="direction-action" data-jump-visc="ISO VG 46" data-i18n="dir.indBtn">View VG 46</button>
                         </div>
 
                         <div class="direction-row">
                             <div class="direction-info">
-                                <span class="direction-code" data-i18n="dir.filtCode">ALCO Filters · Biaobang · 450 мл</span>
-                                <h3 data-i18n="dir.filtTitle">Фильтрация и сервисная автохимия</h3>
-                                <p data-i18n="dir.filtDesc">Европейские масляные, воздушные и салонные фильтры для пылевых условий региона и аэрозольная химия.</p>
+                                <span class="direction-code">15W-40 UHPD · API CI-4 / CK-4 · MoS2 EP-2</span>
+                                <h3 data-i18n="dir.miningTitle">Mining, Quarry &amp; Metallurgical Equipment</h3>
+                                <p data-i18n="dir.miningDesc">Extended-drain UHPD diesel oils and heavy-load molybdenum EP-2 greases for quarry dump trucks, drilling rigs, mills, and crushing complexes.</p>
                             </div>
-                            <a href="#catalog" class="direction-action" data-jump-cat="filters" data-i18n="dir.filtBtn">Открыть фильтры</a>
+                            <button type="button" class="direction-action" data-jump-visc="15W-40" data-i18n="dir.miningBtn">View 15W-40</button>
+                        </div>
+
+                        <div class="direction-row">
+                            <div class="direction-info">
+                                <span class="direction-code">0W-20 · 5W-30 · 5W-40 · ATF VI</span>
+                                <h3 data-i18n="dir.autoTitle">Commercial Fleets &amp; Passenger Vehicles</h3>
+                                <p data-i18n="dir.autoDesc">Synthetic OEM motor oils, automatic transmission fluids, G12+ coolants, and DOT 4 brake fluids for corporate fleets and service centers.</p>
+                            </div>
+                            <button type="button" class="direction-action" data-jump-visc="5W-30" data-i18n="dir.autoBtn">View 5W-30</button>
+                        </div>
+
+                        <div class="direction-row">
+                            <div class="direction-info">
+                                <span class="direction-code" data-i18n="dir.filtCode">ALCO Filters · Biaobang · 450 ml</span>
+                                <h3 data-i18n="dir.filtTitle">Industrial &amp; Automotive Filtration</h3>
+                                <p data-i18n="dir.filtDesc">European oil, air, and cabin filtration engineered for high-dust mountain conditions, alongside workshop maintenance sprays.</p>
+                            </div>
+                            <a href="#catalog" class="direction-action" data-jump-cat="filters" data-i18n="dir.filtBtn">Browse filters</a>
                         </div>
                     </div>
                 </div>
@@ -344,22 +409,22 @@
 
             <div class="directory-layout">
                 <div class="directory-sidebar">
-                    <h2 data-i18n="tabs.heading">Товарные группы</h2>
-                    <div class="tabs-bar" role="tablist" aria-label="Товарные сегменты" data-i18n-aria="tabs.aria">
-                        <button type="button" class="tab-btn active" data-tab="tab-motor" data-i18n="tabs.motor">Моторные масла</button>
-                        <button type="button" class="tab-btn" data-tab="tab-heavy" data-i18n="tabs.heavy">Спецтехника и карьеры</button>
-                        <button type="button" class="tab-btn" data-tab="tab-transmission" data-i18n="tabs.transmission">Трансмиссионные</button>
-                        <button type="button" class="tab-btn" data-tab="tab-hydraulic" data-i18n="tabs.hydraulic">Гидравлика и цеха</button>
-                        <button type="button" class="tab-btn" data-tab="tab-grease" data-i18n="tabs.grease">Пластичные смазки</button>
-                        <button type="button" class="tab-btn" data-tab="tab-antifreeze" data-i18n="tabs.antifreeze">Антифризы</button>
-                        <button type="button" class="tab-btn" data-tab="tab-brake" data-i18n="tabs.brake">Тормозные жидкости</button>
-                        <button type="button" class="tab-btn" data-tab="tab-autochem" data-i18n="tabs.autochem">Присадки и промывки</button>
-                        <button type="button" class="tab-btn" data-tab="tab-aero" data-i18n="tabs.aero">Сервисные аэрозоли</button>
+                    <h2 data-i18n="tabs.heading">Product Groups</h2>
+                    <div class="tabs-bar" role="tablist" aria-label="Product segments" data-i18n-aria="tabs.aria">
+                        <button type="button" class="tab-btn active" data-tab="tab-hydraulic" data-i18n="tabs.hydraulic">Industrial &amp; Hydraulics</button>
+                        <button type="button" class="tab-btn" data-tab="tab-autochem" data-i18n="tabs.autochem">Specialty Chemicals &amp; Additives</button>
+                        <button type="button" class="tab-btn" data-tab="tab-heavy" data-i18n="tabs.heavy">Mining &amp; Heavy-Duty</button>
+                        <button type="button" class="tab-btn" data-tab="tab-grease" data-i18n="tabs.grease">Greases &amp; Pastes</button>
+                        <button type="button" class="tab-btn" data-tab="tab-motor" data-i18n="tabs.motor">Engine Oils</button>
+                        <button type="button" class="tab-btn" data-tab="tab-transmission" data-i18n="tabs.transmission">Transmission Fluids</button>
+                        <button type="button" class="tab-btn" data-tab="tab-antifreeze" data-i18n="tabs.antifreeze">Coolants &amp; Antifreeze</button>
+                        <button type="button" class="tab-btn" data-tab="tab-brake" data-i18n="tabs.brake">Brake Fluids</button>
+                        <button type="button" class="tab-btn" data-tab="tab-aero" data-i18n="tabs.aero">Service Aerosols</button>
                     </div>
                 </div>
 
                 <div class="directory-sheet">
-                    <div class="tab-panel active" id="tab-motor">
+                    <div class="tab-panel" id="tab-motor">
                         <div class="tab-panel-head">
                             <h3 data-i18n="panel.motorTitle">Моторные масла и фильтры</h3>
                             <span class="tab-spec-note" data-i18n="panel.motorSpec">API SP/SN · ACEA C3/A3/B4 · 1 л / 4 л / 5 л / 200 л</span>
@@ -399,7 +464,7 @@
                         </div>
                     </div>
 
-                    <div class="tab-panel" id="tab-hydraulic">
+                    <div class="tab-panel active" id="tab-hydraulic">
                         <div class="tab-panel-head">
                             <h3 data-i18n="panel.hydTitle">Industrial Lubricants &amp; Hydraulics</h3>
                             <span class="tab-spec-note">DIN 51524 Part 2 &amp; 3 · ISO VG 32 / 46 / 68 · 200 L Drums</span>
@@ -468,6 +533,125 @@
                         <div class="market-grid">
                             <div class="market-card"><strong data-i18n="panel.aero1Title">Очистители тормозов и дросселя</strong><small data-i18n="panel.aero1Sub">Быстрое испарение без остатка</small></div>
                             <div class="market-card"><strong data-i18n="panel.aero2Title">Проникающие и силиконовые</strong><small data-i18n="panel.aero2Sub">Резьбовые соединения и уплотнители</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Banners & Promotions from CRM -->
+    <section class="crm-promos-section" id="crm-promos-section" hidden>
+        <div class="container">
+            <div class="crm-banners-list" id="crm-banners-list"></div>
+            <div class="crm-promotions-grid" id="crm-promotions-grid"></div>
+        </div>
+    </section>
+
+    <!-- Live Catalog Section -->
+    <section class="section catalog-section" id="catalog">
+        <div class="container">
+            <div class="section-head-simple">
+                <h2 data-i18n="catalog.title">Dushanbe Warehouse Catalog</h2>
+                <p class="section-lead-compact" id="crm-delivery-info">Genuine industrial and automotive lubricants, filtration, and specialty chemicals dispatched across Tajikistan.</p>
+            </div>
+
+            <div class="catalog-toolbar">
+                <div class="catalog-categories" id="catalog-categories" role="tablist" aria-label="Product categories" data-i18n-aria="catalog.catsAria">
+                    <button type="button" class="catalog-cat-btn active" data-category="" data-i18n="catalog.allItems">All products</button>
+                </div>
+
+                <div class="catalog-filters-row">
+                    <input type="search" id="catalog-search" aria-label="Search catalog" data-i18n-aria="catalog.searchAria" data-i18n-placeholder="catalog.searchPlaceholder" class="form-control catalog-input" placeholder="Search by product name, SAE/ISO, approval, or equipment...">
+                    <select id="catalog-brand" aria-label="Filter by brand" data-i18n-aria="catalog.brandAria" class="form-control catalog-input">
+                        <option value="" data-i18n="catalog.allBrands">All brands</option>
+                    </select>
+                    <select id="catalog-viscosity" aria-label="Filter by viscosity" data-i18n-aria="catalog.viscAria" class="form-control catalog-input">
+                        <option value="" data-i18n="catalog.allVisc">Any viscosity</option>
+                    </select>
+                    <label class="catalog-stock-toggle">
+                        <input type="checkbox" id="catalog-instock">
+                        <span data-i18n="catalog.inStockOnly">In stock only</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid" aria-live="polite">
+                <div class="catalog-loading" data-i18n="catalog.loading">Loading live warehouse stock...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Procurement Workspace: Batch Calculator -->
+    <section class="section procurement-section" id="warehouse-configurator">
+        <div class="container">
+            <div class="section-head-simple">
+                <h2 data-i18n="calc.title">Batch Calculator</h2>
+                <p class="section-lead-compact" data-i18n="calc.lead">Instant cost estimate by viscosity grade and packaging size.</p>
+            </div>
+
+            <div class="calc-card">
+                <div class="calc-selectors">
+                    <div class="calc-group">
+                        <div class="cfg-label-row">
+                            <span class="cfg-label" data-i18n="calc.viscosity">Viscosity</span>
+                            <span class="cfg-code-hint" id="cfg-temp-hint">All-season synthetic</span>
+                        </div>
+                        <div class="seg-track" id="cfg-viscosity-track" role="radiogroup" aria-label="Viscosity grade" data-i18n-aria="calc.viscosityAria">
+                            <span class="seg-glider" aria-hidden="true"></span>
+                            <button type="button" class="seg-btn" data-cfg-visc="ISO VG 46">ISO VG 46</button>
+                            <button type="button" class="seg-btn" data-cfg-visc="15W-40">15W-40</button>
+                            <button type="button" class="seg-btn active" data-cfg-visc="5W-30">5W-30</button>
+                            <button type="button" class="seg-btn" data-cfg-visc="5W-40">5W-40</button>
+                            <button type="button" class="seg-btn" data-cfg-visc="10W-40">10W-40</button>
+                            <button type="button" class="seg-btn" data-cfg-visc="0W-20">0W-20</button>
+                            <button type="button" class="seg-btn" data-cfg-visc="ATF Dexron VI">ATF VI</button>
+                        </div>
+                    </div>
+
+                    <div class="calc-group">
+                        <div class="cfg-label-row">
+                            <span class="cfg-label" data-i18n="calc.packaging">Packaging</span>
+                            <span class="cfg-code-hint" id="cfg-pack-hint">Scheduled service</span>
+                        </div>
+                        <div class="seg-track seg-track-pack" id="cfg-pack-track" role="radiogroup" aria-label="Packaging size" data-i18n-aria="calc.packagingAria">
+                            <span class="seg-glider" aria-hidden="true"></span>
+                            <button type="button" class="seg-btn" data-cfg-pack="1l" data-i18n="pack.1l">1 L</button>
+                            <button type="button" class="seg-btn active" data-cfg-pack="4l" data-i18n="pack.4lRange">4–5 L</button>
+                            <button type="button" class="seg-btn" data-cfg-pack="20l" data-i18n="pack.20l">20 L</button>
+                            <button type="button" class="seg-btn" data-cfg-pack="200l" data-i18n="pack.200l">200 L Drum</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-summary">
+                    <div class="calc-product-meta">
+                        <div class="calc-product-head">
+                            <span class="cfg-matched-brand" id="cfg-product-brand">North Sea Lubricants, Netherlands</span>
+                            <span class="cfg-stock-pill" id="cfg-stock-pill" data-i18n="calc.inStock">In stock</span>
+                        </div>
+                        <h3 class="cfg-matched-title" id="cfg-product-name">Wave Power SM 5W-30</h3>
+                        <div class="cfg-spec-codes" id="cfg-product-specs">API SP/SN · ACEA C3 · MB 229.51 · VW 504/507</div>
+                    </div>
+
+                    <div class="calc-purchase-box">
+                        <div class="calc-qty-price">
+                            <div class="cfg-qty-box" aria-label="Package quantity" data-i18n-aria="calc.qtyAria">
+                                <button type="button" class="cfg-qty-btn" id="cfg-qty-minus" aria-label="Decrease quantity" data-i18n-aria="calc.qtyMinus">&minus;</button>
+                                <span class="cfg-qty-val" id="cfg-qty-val">1</span>
+                                <button type="button" class="cfg-qty-btn" id="cfg-qty-plus" aria-label="Increase quantity" data-i18n-aria="calc.qtyPlus">+</button>
+                            </div>
+
+                            <div class="cfg-price-readout">
+                                <strong class="cfg-total-sum" id="cfg-total-price">340 <small>TJS</small></strong>
+                                <span class="cfg-unit-note" id="cfg-unit-price">4 L · 340 TJS/pc</span>
+                                <span class="sr-only" id="cfg-total-liters">4 L</span>
+                            </div>
+                        </div>
+
+                        <div class="cfg-actions">
+                            <button type="button" class="btn btn-amber" id="cfg-add-btn" data-i18n="calc.addBtn">Add to quote</button>
+                            <button type="button" class="btn-text-link" id="cfg-filter-btn" data-i18n="calc.filterBtn">Show in catalog</button>
                         </div>
                     </div>
                 </div>
@@ -605,11 +789,12 @@
                 <div class="footer-nav">
                     <h4 data-i18n="footer.sections">Sections</h4>
                     <ul>
+                        <li><a href="#company-profile" data-i18n="footer.profile">Company Profile</a></li>
+                        <li><a href="#intended-use" data-i18n="footer.intendedUse">Intended Use of Products</a></li>
+                        <li><a href="#trust" data-i18n="footer.standards">Industrial Sectors</a></li>
+                        <li><a href="#niches" data-i18n="footer.assortment">Product Matrix</a></li>
                         <li><a href="#catalog" data-i18n="footer.catalog">Warehouse Catalog</a></li>
                         <li><a href="#warehouse-configurator" data-i18n="footer.calc">Batch Calculator</a></li>
-                        <li><a href="#trust" data-i18n="footer.standards">Standards &amp; Sectors</a></li>
-                        <li><a href="#niches" data-i18n="footer.assortment">Product Matrix</a></li>
-                        <li><a href="#about" data-i18n="footer.about">About Company</a></li>
                         <li><a href="#contacts" data-i18n="footer.contactsLink">Contacts</a></li>
                     </ul>
                 </div>
@@ -643,6 +828,6 @@
         </div>
     </div>
 
-    <script src="js/script.js?v=studio1"></script>
+    <script src="js/script.js?v=profile1"></script>
 </body>
 </html>
