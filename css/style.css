@@ -421,7 +421,8 @@ h2 {
   z-index: 0;
 }
 
-.hero-media picture {
+.hero-media picture,
+.hero-media > img {
   display: block;
   width: 100%;
   height: 100%;

@@ -21,12 +21,6 @@ async function main() {
     .webp({ quality: 95, smartSubsample: true, effort: 6 })
     .toFile(path.join(siteAssets, 'hero-oil.webp'));
 
-  await sharp(heroSrc)
-    .resize(2560, 1440, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
-    .sharpen({ sigma: 0.65, m1: 0.8, m2: 1.5 })
-    .jpeg({ quality: 94, chromaSubsampling: '4:4:4', mozjpeg: true })
-    .toFile(path.join(siteAssets, 'hero-oil.jpg'));
-
   // 2. Warehouse Terminal — 1800x1350 Retina 4:3 master
   const whSrc = path.join(srcDir, 'warehouse-terminal-dushanbe.jpg');
   await sharp(whSrc)
@@ -34,12 +28,6 @@ async function main() {
     .sharpen({ sigma: 0.65, m1: 0.8, m2: 1.5 })
     .webp({ quality: 95, smartSubsample: true, effort: 6 })
     .toFile(path.join(siteAssets, 'warehouse-drums.webp'));
-
-  await sharp(whSrc)
-    .resize(1800, 1350, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
-    .sharpen({ sigma: 0.65, m1: 0.8, m2: 1.5 })
-    .jpeg({ quality: 94, chromaSubsampling: '4:4:4', mozjpeg: true })
-    .toFile(path.join(siteAssets, 'warehouse-drums.jpg'));
 
   // 3. Promo Banner — 1920x1080 Retina 16:9 master
   const bannerSrc = path.join(srcDir, 'banner-north-sea-drums.jpg');
@@ -94,7 +82,7 @@ async function main() {
     const imgs = await prisma.productImage.findMany();
     for (const img of imgs) {
       const cleanUrl = `${img.url.split('?')[0]}?v=studio1`;
-      const cleanThumb = img.thumbUrl ? `${img.thumbUrl.split('?')[0]}?v=studio1` : null;
+      const cleanThumb = `${(img.thumbUrl || img.url).split('?')[0]}?v=studio1`;
       await prisma.productImage.update({
         where: { id: img.id },
         data: { url: cleanUrl, thumbUrl: cleanThumb },
