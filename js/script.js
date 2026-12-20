@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'nav.profile': 'Профиль компании',
             'nav.intendedUse': 'Intended Use',
             'nav.catalog': 'Каталог',
-            'nav.calculator': 'Калькулятор тары',
             'nav.standards': 'Отрасли и стандарты',
             'nav.assortment': 'Ассортимент',
             'nav.contacts': 'Контакты',
@@ -27,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'mobile.calculator': 'Калькулятор вязкости и тары',
             'mobile.standards': 'Промышленные отрасли и стандарты',
             'mobile.assortment': 'Ассортиментная матрица',
-            'mobile.about': 'О компании',
             'mobile.contacts': 'Склады и контакты',
             'mobile.cta': 'Запросить коммерческое предложение',
 
@@ -36,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'hero.defaultSubtitle': 'Местный импортёр и B2B-поставщик индустриальных и моторных масел, специальных смазочных материалов, химических присадок и фильтров. Прямые поставки от канистры до партий в бочках 200 л со склада 1 000 м² в Душанбе.',
             'hero.ctaProfile': 'Профиль компании',
             'hero.ctaCatalog': 'Открыть каталог',
-            'hero.ctaCalc': 'Калькулятор партии',
             'hero.railLabel': 'Быстрый подбор по SAE / ISO',
             'hero.inStockFallback': 'В наличии',
             'hero.inStockCount': '{n} поз. в наличии',
@@ -293,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             'contacts.phones': 'Телефоны',
             'contacts.emails': 'Электронная почта',
-            'contacts.corpBadge': 'корпоративная почта',
             'contacts.warehouse': 'Центральный склад',
             'contacts.defaultAddr': 'г. Душанбе, ул. Дж. Расулова, 45',
             'loc.warehouse': 'Склад',
@@ -313,7 +309,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'footer.calc': 'Калькулятор тары',
             'footer.standards': 'Отрасли и стандарты',
             'footer.assortment': 'Ассортиментная матрица',
-            'footer.about': 'О компании',
             'footer.contactsLink': 'Контакты',
             'footer.contactsTitle': 'Контакты',
             'footer.copy': '© 2026 PRIMARY OIL L.L.C. Республика Таджикистан, г. Душанбе.',
@@ -339,7 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'nav.profile': 'Company Profile',
             'nav.intendedUse': 'Intended Use',
             'nav.catalog': 'Catalog',
-            'nav.calculator': 'Batch Calculator',
             'nav.standards': 'Industrial Sectors',
             'nav.assortment': 'Product Range',
             'nav.contacts': 'Contacts',
@@ -349,7 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'mobile.calculator': 'Viscosity & Batch Calculator',
             'mobile.standards': 'Industrial Sectors & Standards',
             'mobile.assortment': 'Product Matrix',
-            'mobile.about': 'About Company',
             'mobile.contacts': 'Warehouses & Contacts',
             'mobile.cta': 'Request Commercial Quote',
 
@@ -358,7 +351,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'hero.defaultSubtitle': 'Established local importer and B2B supplier of industrial oils, specialty lubricants, chemical additives, OEM motor oils, and filtration. Direct dispatch from canisters to 200 L drums from our 1,000 m² Dushanbe warehouse.',
             'hero.ctaProfile': 'Company Profile',
             'hero.ctaCatalog': 'Browse Catalog',
-            'hero.ctaCalc': 'Batch Calculator',
             'hero.railLabel': 'Quick filter by SAE / ISO',
             'hero.inStockFallback': 'In stock',
             'hero.inStockCount': '{n} items in stock',
@@ -615,7 +607,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             'contacts.phones': 'Phones',
             'contacts.emails': 'Email',
-            'contacts.corpBadge': 'corporate email',
             'contacts.warehouse': 'Central Warehouse',
             'contacts.defaultAddr': '45 J. Rasulov St., Dushanbe',
             'loc.warehouse': 'Warehouse',
@@ -635,7 +626,6 @@ document.addEventListener('DOMContentLoaded', () => {
             'footer.calc': 'Batch Calculator',
             'footer.standards': 'Industrial Sectors',
             'footer.assortment': 'Product Matrix',
-            'footer.about': 'About Company',
             'footer.contactsLink': 'Contacts',
             'footer.contactsTitle': 'Contacts',
             'footer.copy': '© 2026 PRIMARY OIL L.L.C. Dushanbe, Republic of Tajikistan.',
@@ -891,7 +881,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const resolveMediaUrl = (url) => {
-        if (!url) return 'assets/logoil.webp';
+        if (!url) return 'assets/logo-mark.webp';
         if (/^https?:\/\//i.test(url)) return url;
         return `${API_BASE}${url.startsWith('/') ? '' : '/'}${url}`;
     };
